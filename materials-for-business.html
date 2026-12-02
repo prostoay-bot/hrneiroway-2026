@@ -20,7 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="./materials-for-business.css?v=20261116-mobile-audit">
+    <link rel="stylesheet" href="./materials-for-business.css?v=20261202-pricing">
     <link rel="stylesheet" href="/assets/css/site-analytics.css?v=20261103a">
   <script src="/assets/js/site-analytics.js?v=20261103a" defer></script>
   <link rel="stylesheet" href="/assets/css/site-typography.css?v=20261103a">
@@ -133,6 +133,7 @@
             <a class="mb-button mb-button--primary" href="#projects">Посмотреть примеры</a>
             <a class="mb-button mb-button--secondary" href="#contact">Обсудить материал</a>
           </div>
+          <p class="mb-hero__pricing"><a href="#pricing">От чего зависит стоимость</a></p>
         </div>
 
         <div class="mb-hero__visual" data-reveal>
@@ -471,9 +472,19 @@
           </div>
         </header>
         <div class="mb-faq__list">
-          <article class="mb-faq__item">
-            <h3>Сколько стоит оформление гайда или инструкции?</h3>
-            <p>Фиксированной цены нет: стоимость зависит от объёма материала, состояния исходников и того, нужна ли помощь со структурой и текстом. Пришлите черновик или кратко опишите задачу — я оценю работу и предложу подходящий формат.</p>
+          <article class="mb-faq__item mb-faq__item--pricing" id="pricing" aria-labelledby="mb-pricing-title">
+            <h3 id="mb-pricing-title">Сколько стоит оформление гайда или инструкции?</h3>
+            <div class="mb-pricing__answer">
+              <p>Стоимость рассчитывается индивидуально. На неё влияют:</p>
+              <ul class="mb-pricing__factors">
+                <li><strong>Объём материала</strong> — короткая памятка, подробный гайд или комплект документов</li>
+                <li><strong>Готовность исходников</strong> — согласованный текст, старый файл или разрозненные заметки и ссылки</li>
+                <li><strong>Состав работы</strong> — оформление готового текста либо разработка структуры, редактура и дизайн</li>
+              </ul>
+              <p>Если текст и структура уже готовы, я оцениваю оформление. Если информацию нужно собрать из нескольких источников — в расчёт входит и работа с содержанием.</p>
+              <p>Пришлите исходный материал или кратко опишите задачу — я предложу состав работ и рассчитаю стоимость.</p>
+              <a class="mb-button mb-button--primary mb-pricing__button" href="#contact">Обсудить стоимость</a>
+            </div>
           </article>
           <article class="mb-faq__item">
             <h3>Можно заказать только оформление, если текст уже готов?</h3>
