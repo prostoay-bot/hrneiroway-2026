@@ -173,3 +173,8 @@ html[data-gift-commerce="off"] .nw-order-button,html[data-gift-mode="client"] [d
  .nw-grid{row-gap:36px}
  .nw-dialog{width:min(460px,calc(100% - 24px));padding:16px}
 }
+
+#nw-extras-details label{display:grid;grid-template-columns:18px minmax(0,1fr) max-content;gap:8px}
+#nw-extras-details label:has(input[type="number"]){grid-template-columns:44px minmax(0,1fr) max-content}
+#nw-extras-details input[type="number"]{box-sizing:border-box;width:44px;height:44px;text-align:center;padding:0;border:1px solid var(--nw-brand-line);border-radius:8px;font:inherit;color:inherit}
+.nw-extra-price{white-space:nowrap;color:var(--nw-brand-wine);font-weight:650;font-size:.86em}

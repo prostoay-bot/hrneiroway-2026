@@ -26,23 +26,26 @@
       note.textContent = 'Заказать можно будет после утверждения цены.';
       return;
     }
-    const selected = [...options.querySelectorAll('input:checked')].map(input => cfg.extras[Number(input.value)]);
-    const hasQuote = selected.some(option => !isPrice(option.price));
+    const selected = [...options.querySelectorAll('input')].map(input => {
+      const option = cfg.extras[Number(input.dataset.extra)];
+      const count = option.perBlock ? Math.min(20, Math.max(0, Math.floor(input.valueAsNumber || 0))) : Number(input.checked);
+      return { ...option, count };
+    }).filter(option => option.count > 0);
     totalRow.hidden = selected.length === 0;
-    const full = base + selected.reduce((sum, option) => sum + (isPrice(option.price) ? option.price : 0), 0);
-    total.textContent = currency.format(full) + (hasQuote ? ' + дополнения' : '');
+    const full = base + selected.reduce((sum, option) => sum + option.price * option.count, 0);
+    total.textContent = currency.format(full);
     const lines = [
       'Здравствуйте! Хочу заказать персональную газету.',
       'Дизайн: «' + designs.get(active).name + '».',
       'Готовый шаблон с адаптацией текстов и заменой фото: ' + currency.format(base) + '.'
     ];
     if (activeTheme) lines.splice(2, 0, 'Оформление: «' + activeTheme + '».');
-    selected.forEach(o => lines.push(o.name + ': ' + (isPrice(o.price) ? currency.format(o.price) : 'согласуем стоимость') + '.'));
+    selected.forEach(o => lines.push(o.name + (o.perBlock ? ' × ' + o.count : '') + ': ' + currency.format(o.price * o.count) + '.'));
     if (date.value) lines.push('К какой дате нужна газета: ' + date.value.split('-').reverse().join('.') + '.');
-    lines.push(hasQuote ? 'Стоимость без дополнений по согласованию: ' + currency.format(full) + '.' : 'Итого: ' + currency.format(full) + '.');
+    lines.push('Предварительная стоимость: ' + currency.format(full) + '.');
     contact.href = 'https://t.me/Marina_x6?text=' + encodeURIComponent(lines.join('\n'));
     contact.hidden = false;
-    note.textContent = (hasQuote ? 'Цена дополнений не включена. ' : '') + 'Откроется черновик сообщения в Telegram. Оплата на сайте не списывается.';
+    note.textContent = 'Подтвержу окончательную стоимость после заявки. Кнопка откроет черновик в Telegram, без оплаты.';
   }
   function open(id, button, style) {
     if (!designs.has(id) || dialog.open || document.documentElement.dataset.giftCommerce === 'off') return;
@@ -55,20 +58,35 @@
     date.value = '';
     el('nw-extras-details').open = false;
     dialog.querySelector('.nw-included').open = false;
-    options.querySelectorAll('input').forEach(input => { input.checked = false; });
+    options.querySelectorAll('input').forEach(input => { if (input.type === 'number') input.value = '0'; else input.checked = false; });
     refresh();
     dialog.showModal();
   }
   cfg.extras.forEach((option, i) => {
-    if ((!isPrice(option.price) && option.price !== null) || typeof option.name !== 'string') return;
+    if (!isPrice(option.price) || typeof option.name !== 'string') return;
     const label = document.createElement('label');
     const input = document.createElement('input');
-    input.type = 'checkbox'; input.value = String(i);
-    label.append(input, document.createTextNode(option.name + (isPrice(option.price) ? ' · ' + currency.format(option.price) : '')));
+    input.dataset.extra = String(i);
+    input.type = option.perBlock ? 'number' : 'checkbox';
+    if (option.perBlock) {
+      input.min = '0'; input.max = '20'; input.step = '1'; input.value = '0';
+      input.inputMode = 'numeric';
+    }
+    const name = document.createElement('span');
+    name.textContent = option.name;
+    const price = document.createElement('span');
+    price.className = 'nw-extra-price';
+    price.textContent = '+' + currency.format(option.price) + (option.perBlock ? ' за блок' : '');
+    label.append(input, name, price);
     options.append(label);
   });
   el('nw-extras-details').hidden = !options.querySelector('input');
-  options.addEventListener('change', refresh);
+  options.addEventListener('input', refresh);
+  options.addEventListener('change', event => {
+    const input = event.target;
+    if (input.type === 'number') input.value = String(Math.min(20, Math.max(0, Math.floor(input.valueAsNumber || 0))));
+    refresh();
+  });
   date.addEventListener('input', refresh);
   designs.forEach((design, id) => {
     design.button.addEventListener('click', () => open(id, design.button));

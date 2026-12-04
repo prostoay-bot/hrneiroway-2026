@@ -9,7 +9,7 @@
       description: 'Персональная история любви по готовой концепции',
       image: '/assets/images/personal-gifts/love-new-light.jpg',
       demoUrl: '/gift-demos/love-story/',
-      basePrice: 799,
+      basePrice: 790,
       contact: 'Marina_x6',
       included: [
         'Персонализация: ваши имена и памятные даты',
