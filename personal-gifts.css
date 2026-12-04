@@ -23,3 +23,10 @@
 .jubilee-example .gift-card-order{min-height:44px}
 .jubilee-example .gift-card-order:hover{background:#660810;border-color:#660810}
 @media(max-width:600px){.jubilee-example .gift-card-order{width:100%}}
+
+/* Keep the quest demo and the enquiry distinct. */
+.quest-card-actions{gap:8px 18px}
+.quest-card-actions .example-link,.quest-card-actions .gift-card-order{min-height:44px}
+.quest-card-actions .example-link{display:inline-flex;align-items:center;gap:6px;color:#7e202b}
+.quest-card-actions .gift-card-order:hover{background:#660810;border-color:#660810}
+@media(max-width:600px){.quest-card-actions{display:grid;grid-template-columns:1fr;gap:4px}.quest-card-actions a{width:100%;justify-content:center;text-align:center}}
