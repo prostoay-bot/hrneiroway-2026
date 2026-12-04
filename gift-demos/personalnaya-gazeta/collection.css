@@ -178,3 +178,15 @@ html[data-gift-commerce="off"] .nw-order-button,html[data-gift-mode="client"] [d
 #nw-extras-details label:has(input[type="number"]){grid-template-columns:44px minmax(0,1fr) max-content}
 #nw-extras-details input[type="number"]{box-sizing:border-box;width:44px;height:44px;text-align:center;padding:0;border:1px solid var(--nw-brand-line);border-radius:8px;font:inherit;color:inherit}
 .nw-extra-price{white-space:nowrap;color:var(--nw-brand-wine);font-weight:650;font-size:.86em}
+
+/* In the two-column catalogue, keep each row's calls to action aligned. */
+@media(min-width:701px){
+ .nw-card{display:flex;flex-direction:column}
+ .nw-card-caption{display:flex;flex:1;flex-direction:column}
+ .nw-card .nw-occasion{max-width:none;text-wrap:wrap}
+ .nw-card .nw-actions{margin-top:auto;padding-top:16px}
+}
+
+@media(min-width:1240px){
+ .nw-collection .nw-top,.nw-collection .nw-main,.nw-collection .nw-bottom{width:min(1210px,calc(100% - 64px))}
+}
