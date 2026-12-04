@@ -16,8 +16,11 @@
   let active, origin, activeTheme;
   function refresh() {
     const base = priceOf(active);
+    el("nw-order-price").textContent = isPrice(base) ? currency.format(base) : "Цена пока не указана";
+    const totalRow = el("nw-order-total-row");
     if (!isPrice(base)) {
-      total.textContent = 'Цена еще не указана';
+      total.textContent = '';
+      totalRow.hidden = true;
       contact.removeAttribute('href');
       contact.hidden = true;
       note.textContent = 'Заказать можно будет после утверждения цены.';
@@ -25,6 +28,7 @@
     }
     const selected = [...options.querySelectorAll('input:checked')].map(input => cfg.extras[Number(input.value)]);
     const hasQuote = selected.some(option => !isPrice(option.price));
+    totalRow.hidden = selected.length === 0;
     const full = base + selected.reduce((sum, option) => sum + (isPrice(option.price) ? option.price : 0), 0);
     total.textContent = currency.format(full) + (hasQuote ? ' + дополнения' : '');
     const lines = [
@@ -50,6 +54,7 @@
     title.textContent = designs.get(id).name;
     date.value = '';
     el('nw-extras-details').open = false;
+    dialog.querySelector('.nw-included').open = false;
     options.querySelectorAll('input').forEach(input => { input.checked = false; });
     refresh();
     dialog.showModal();
@@ -77,7 +82,7 @@
   const allPrices = [...designs.keys()].map(priceOf);
   const introPrice = el('nw-intro-price');
   if (introPrice && allPrices.length && isPrice(allPrices[0]) && allPrices.every(p => p === allPrices[0])) {
-    introPrice.textContent = currency.format(allPrices[0]) + ' за готовый дизайн';
+    introPrice.textContent = currency.format(allPrices[0]);
     introPrice.hidden = false;
   }
   const params = new URLSearchParams(location.search);
