@@ -33,3 +33,38 @@
 
 .mom-example .envelope-card-close{color:#7e202b}
 .mom-example .example-copy>p+p{margin-top:12px}
+
+/* The gifts page opens like a calm newspaper feature. */
+.gifts-cover{--cover-wine:#660810;--cover-ink:#0a3428;--cover-rule:#635d4a;max-width:1376px;margin-inline:auto;padding:0 48px 36px;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);column-gap:clamp(28px,4.5vw,74px);align-items:center;color:var(--cover-ink);min-width:0}
+.gifts-cover-edition{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;border-block:1px solid var(--cover-rule);padding:10px 0;text-transform:uppercase;font-size:10px;letter-spacing:.13em;font-weight:600}
+.gifts-cover-copy{min-width:0;padding:42px 0 30px}
+.gifts-cover h1{font:400 clamp(60px,6.6vw,104px)/.96 Forum,Georgia,serif;letter-spacing:-.05em;margin:0}
+.gifts-cover h1 em{display:block;font-style:normal;color:var(--cover-wine)}
+.gifts-cover-copy p{font-size:16px;line-height:1.6;max-width:41ch;margin:15px 0 0}
+.gifts-cover-copy .gifts-cover-lead{font:400 clamp(22px,2.15vw,30px)/1.14 Forum,Georgia,serif;margin-top:23px;max-width:31ch}
+.gifts-cover-cta{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:48px;padding:10px 20px;margin-top:25px;background:var(--cover-wine);border:1px solid var(--cover-wine);color:#fffcef;font-size:14px;font-weight:600;text-decoration:none}
+.gifts-cover-cta:hover{background:#7e202b;border-color:#7e202b}
+.gifts-cover-figure{width:min(100%,540px);margin:20px auto 0;min-width:0}
+.gifts-cover-photo{display:block;width:100%;border:0;background:transparent;padding:0;cursor:pointer}
+.gifts-cover-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:grayscale(1);transition:filter .55s ease}
+.gifts-cover-photo[aria-pressed="true"] img{filter:grayscale(0)}
+.gifts-cover-photo:focus-visible,.gifts-cover-cta:focus-visible{outline:2px solid var(--cover-wine);outline-offset:4px}
+.gifts-cover-hint{display:block;text-align:center;padding:4px 0 0;font:400 11px/1.65 Onest,system-ui,sans-serif;color:#574d3f}
+@media(max-width:860px){
+ .gifts-cover{padding-inline:26px;column-gap:24px}
+ .gifts-cover h1{font-size:clamp(52px,7.6vw,66px)}
+}
+@media(max-width:660px){
+ .gifts-cover{grid-template-columns:minmax(0,1fr);padding:0 20px 27px}
+ .gifts-cover-edition{font-size:9px;letter-spacing:.09em}
+ .gifts-cover-copy{padding:29px 0 0}
+ .gifts-cover h1{font-size:clamp(49px,13vw,76px)}
+ .gifts-cover-copy p{font-size:15px;margin-top:16px}
+ .gifts-cover-cta{margin-top:18px}
+ .gifts-cover-copy .gifts-cover-lead{margin-top:16px}
+ .gifts-cover-figure{margin-top:20px;width:min(100%,310px)}
+}
+@media(prefers-reduced-motion:reduce){.gifts-cover-photo img{transition:none}}
+
+.gifts-cover-formats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:9px 16px;list-style:none;text-align:center;margin:25px 0 0;padding:12px 0;border-block:3px double #28251d;color:var(--cover-wine);font:400 clamp(17px,1.8vw,22px)/1.2 Forum,Georgia,serif}
+@media(max-width:660px){.gifts-cover-formats{grid-template-columns:repeat(2,minmax(0,1fr));font-size:17px;gap:8px 12px;margin-top:18px}}
