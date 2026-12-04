@@ -2982,3 +2982,11 @@ footer > div { display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-
 @media (max-width: 600px) and (max-height: 480px) {
   body .site-back-to-top { bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
 }
+
+/* The three original childhood scenes in the portfolio gallery. */
+#gallery-all .gallery-childhood.is-active{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-items:center}
+#gallery-all .gallery-childhood img{object-fit:contain;min-width:0;min-height:0}
+#gallery-all .gallery-childhood figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 12px;text-align:center;font-size:clamp(12px,1.4vw,15px);background:var(--paper-light);width:100%}
+/* Leave room for the expanded portfolio thumbnails beside the paging buttons. */
+#gallery-all .gallery-controls{justify-content:start}
+@media(max-width:1000px){#gallery-all .gallery-thumbs{display:none}#gallery-all .gallery-controls{justify-content:center}}
