@@ -72,17 +72,12 @@
   date.addEventListener('input', refresh);
   designs.forEach((design, id) => {
     design.button.addEventListener('click', () => open(id, design.button));
-    const badge = design.button.closest('.nw-card').querySelector('.nw-card-price');
-    if (badge && isPrice(priceOf(id))) {
-      badge.textContent = currency.format(priceOf(id));
-      badge.hidden = false;
-    }
   });
   dialog.addEventListener('close', () => origin?.focus({ preventScroll: true }));
   const allPrices = [...designs.keys()].map(priceOf);
   const introPrice = el('nw-intro-price');
   if (introPrice && allPrices.length && isPrice(allPrices[0]) && allPrices.every(p => p === allPrices[0])) {
-    introPrice.textContent = currency.format(allPrices[0]);
+    introPrice.textContent = 'От\u00a0' + currency.format(allPrices[0]);
     introPrice.hidden = false;
   }
   const params = new URLSearchParams(location.search);

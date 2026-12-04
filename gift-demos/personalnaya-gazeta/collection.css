@@ -150,3 +150,26 @@ html[data-gift-commerce="off"] .nw-order-button,html[data-gift-mode="client"] [d
 .nw-collection,.nw-dialog,.nw-actions .nw-order-button,.nw-collection .nw-send{font-family:Onest,Arial,sans-serif}
 .nw-intro h1,.nw-card h2,.nw-dialog h2{font-family:Forum,Georgia,serif;letter-spacing:-.03em}
 .nw-card h2{line-height:1.04}
+.nw-card h2{margin-bottom:10px}
+
+/* Mobile reading rhythm and finger-sized controls. */
+.nw-intro h1,.nw-card h2,.nw-dialog h2{text-wrap:balance}
+.nw-card-caption>p,.nw-included li,.nw-note{text-wrap:pretty}
+.nw-card .nw-occasion{margin:12px 0 0}
+.nw-card .nw-actions{margin-top:16px}
+.nw-included summary,.nw-second-preview summary{box-sizing:border-box;min-height:44px}
+.nw-dialog #nw-extras-details summary{box-sizing:border-box;display:list-item;min-height:44px;padding:11px 0}
+#nw-extras-details label{box-sizing:border-box;min-height:44px;align-items:center;padding:8px 0}
+#nw-extras-details input{width:18px;height:18px;margin:0}
+.nw-dialog{max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+.nw-dialog .nw-total{gap:8px}
+.nw-dialog .nw-total output{min-width:0}
+@media(max-width:700px){
+ .nw-top,.nw-main,.nw-bottom{width:calc(100% - 36px)}
+ .nw-intro{gap:22px;padding-block:34px 32px}
+ .nw-intro-action{margin-top:16px}
+ .nw-card-caption{padding-top:17px}
+ .nw-card-caption .nw-card-meta{margin-bottom:3px}
+ .nw-grid{row-gap:36px}
+ .nw-dialog{width:min(460px,calc(100% - 24px));padding:16px}
+}
