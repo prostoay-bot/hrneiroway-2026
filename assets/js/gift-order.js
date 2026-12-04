@@ -16,6 +16,20 @@
     element.type = 'button';
     return element;
   }
+  const commerceEnabled = () => document.documentElement.dataset.giftCommerce !== 'off';
+  function fitDialog() {
+    if (!dialog?.open) return;
+    const viewport = window.visualViewport;
+    const height = viewport?.height || window.innerHeight;
+    const top = viewport?.offsetTop || 0;
+    dialog.style.height = Math.min(800, Math.floor(height * .9)) + 'px';
+    dialog.style.maxHeight = Math.floor(height * .9) + 'px';
+    dialog.style.top = top + 'px';
+    dialog.style.bottom = Math.max(0, window.innerHeight - top - height) + 'px';
+    if (height < window.innerHeight - 80 && dialog.contains(document.activeElement)) {
+      requestAnimationFrame(() => document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
+    }
+  }
   function makeDialog() {
     dialog = node('dialog', 'gift-order');
     dialog.id = 'gift-order-dialog';
@@ -28,12 +42,28 @@
       window.scrollTo({ top: scrollPosition, behavior: 'instant' });
       opener?.focus({ preventScroll: true });
     });
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),summary,[tabindex="0"]')]
+        .filter(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden');
+      const first = controls[0], last = controls[controls.length - 1];
+      if (!first) return;
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || active.id === 'go-title')) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault(); first.focus();
+      }
+    });
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
     document.body.append(dialog);
+    window.addEventListener('resize', fitDialog);
+    window.visualViewport?.addEventListener('resize', fitDialog);
+    window.visualViewport?.addEventListener('scroll', fitDialog);
   }
   function optionRow(option) {
     const row = node('div', 'go-option');
@@ -42,8 +72,17 @@
     label.htmlFor = 'go-' + option.id;
     const description = node('p', 'go-option-description', option.description);
     description.id = 'go-help-' + option.id;
-    info.append(label, description, node('span', 'go-option-price', money(option.price) + (option.type === 'quantity' ? ' / шт.' : '')));
-    row.append(info);
+    const help = button('i', 'go-info');
+    help.setAttribute('aria-label', 'Пояснение: ' + option.name);
+    help.setAttribute('aria-expanded', 'false');
+    help.setAttribute('aria-controls', description.id);
+    description.hidden = true;
+    help.addEventListener('click', () => {
+      description.hidden = !description.hidden;
+      help.setAttribute('aria-expanded', String(!description.hidden));
+    });
+    info.append(label, help);
+    row.append(info, node('span', 'go-option-price', money(option.price) + (option.type === 'quantity' ? ' / шт.' : '')));
     if (option.type === 'toggle') {
       const input = node('input', 'go-checkbox');
       input.type = 'checkbox';
@@ -51,7 +90,7 @@
       input.checked = Boolean(selection[option.id]);
       input.setAttribute('aria-describedby', description.id);
       input.addEventListener('change', () => { selection[option.id] = input.checked; update(); });
-      row.append(input);
+      row.prepend(input);
     } else {
       const stepper = node('div', 'go-stepper');
       const minus = button('−', 'go-minus');
@@ -83,6 +122,7 @@
       stepper.append(minus, input, plus);
       row.append(stepper);
     }
+    row.append(description);
     return row;
   }
   function block(number, title) {
@@ -96,7 +136,6 @@
     dialog.replaceChildren();
     const header = node('header', 'go-header');
     const heading = node('div', 'go-heading');
-    heading.append(node('p', 'go-eyebrow', 'Личный подарок / готовая концепция'));
     const title = node('h2', '', gift.orderTitle || 'Ваш персональный подарок');
     title.id = 'go-title'; title.tabIndex = -1;
     const intro = node('p', '', gift.orderSubtitle || gift.description);
@@ -107,7 +146,9 @@
     close.addEventListener('click', () => dialog.close());
     header.append(heading, close);
     const body = node('div', 'go-body');
-    const product = block('01', 'Ваш подарок');
+    const main = node('div', 'go-main');
+    const product = node('section', 'go-product-panel');
+    product.setAttribute('aria-label', 'Ваш подарок');
     const overview = node('div', 'go-product');
     const image = node('img', 'go-preview');
     image.src = gift.image; image.alt = 'Превью подарка ' + gift.name; image.width = 1100; image.height = 773; image.decoding = 'async';
@@ -115,24 +156,30 @@
     productInfo.append(node('p', 'go-product-name', gift.name), node('p', 'go-product-description', gift.description), node('p', 'go-product-price', money(gift.basePrice)));
     const demo = node('a', 'go-demo-link', 'Посмотреть пример ↗');
     demo.href = gift.demoUrl; demo.target = '_blank'; demo.rel = 'noopener noreferrer';
-    productInfo.append(demo); overview.append(image, productInfo);
+    const isDemo = location.pathname.replace(/\/+$/, '') === gift.demoUrl.replace(/\/+$/, '');
+    if (!isDemo) productInfo.append(demo);
+    overview.append(image, productInfo);
     const details = node('details', 'go-included');
-    details.append(node('summary', '', 'Что входит в базовую стоимость'));
+    details.open = matchMedia('(min-width: 900px)').matches;
+    details.append(node('summary', '', 'В стоимость входит'));
     const list = node('ul');
     gift.included.forEach(item => list.append(node('li', '', item)));
-    details.append(list, node('p', 'go-small', 'Музыкальное сопровождение — по желанию, выбирается отдельно ниже.'));
+    details.append(list, node('p', 'go-small', 'Музыкальное сопровождение — по желанию, отдельно.'));
     product.append(overview, details);
     const extras = block('02', 'Сделайте подарок особенным');
-    extras.append(node('p', 'go-section-intro', 'Добавьте только то, что нужно. Все функции готового примера уже включены в базовую стоимость.'));
+    extras.append(node('p', 'go-section-intro', 'Дополнения — по желанию. Все функции примера уже включены.'));
     gift.categories.forEach(category => {
       const group = node('fieldset', 'go-category');
       group.append(node('legend', '', category.name));
       category.options.forEach(option => group.append(optionRow(option)));
       extras.append(group);
     });
-    extras.append(node('p', 'go-small', 'Сложные индивидуальные изменения, нестандартные сценарии и новые интерактивные механики рассчитываются отдельно.'));
-    const wishes = block('03', 'Ваши пожелания');
-    wishes.append(node('p', 'go-section-intro', 'Все поля необязательные. Фотографии, тексты и другие личные материалы обсудим в переписке.'));
+    extras.append(node('p', 'go-small', 'Индивидуальный дизайн, сложные изменения и нестандартные механики рассчитываются отдельно.'));
+    const wishes = node('details', 'go-wishes');
+    const wishesTitle = node('summary', '', 'Ваши пожелания');
+    wishesTitle.append(node('span', '', 'необязательно'));
+    wishes.append(wishesTitle);
+    wishes.append(node('p', 'go-section-intro', 'Все поля необязательные. Личные материалы передадите позже в Telegram.'));
     const fields = node('div', 'go-fields');
     [
       { id: 'name', label: 'Ваше имя', type: 'text', max: 80, autocomplete: 'given-name' },
@@ -154,7 +201,9 @@
       label.append(input); fields.append(label);
     });
     wishes.append(fields);
-    const cost = block('04', 'Стоимость');
+    const cost = node('details', 'go-cost-details');
+    cost.id = 'go-cost-details';
+    cost.append(node('summary', '', 'Проверить расчёт'));
     const summary = node('div', 'go-cost');
     const baseRow = node('p', 'go-cost-line');
     baseRow.append(node('span', '', 'Готовая концепция ' + gift.name), node('span', '', money(gift.basePrice)));
@@ -164,11 +213,23 @@
     const totalRow = node('p', 'go-cost-line go-summary-total');
     totalRow.append(node('span', '', 'Итого'), node('span', 'go-summary-total-value'));
     summary.append(extraRow, totalRow);
-    cost.append(summary, node('p', 'go-small', 'Стоимость предварительная. Окончательная цена, сроки изготовления и период доступности подарка по ссылке согласовываются индивидуально.'));
-    body.append(product, extras, wishes, cost);
+    cost.append(summary);
+    main.append(product, extras);
+    body.append(main, wishes, cost);
     const footer = node('footer', 'go-footer');
     const total = node('div', 'go-total');
-    total.append(node('span', '', 'Предварительная стоимость'));
+    const breakdown = node('div', 'go-price-breakdown');
+    breakdown.append(node('span', '', 'База ' + money(gift.basePrice)), node('span', 'go-footer-extras'));
+    const breakdownToggle = button('Расчёт', 'go-breakdown-toggle');
+    breakdownToggle.setAttribute('aria-controls', cost.id);
+    breakdownToggle.setAttribute('aria-expanded', 'false');
+    breakdownToggle.addEventListener('click', () => {
+      cost.open = !cost.open;
+      if (cost.open) cost.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+    cost.addEventListener('toggle', () => breakdownToggle.setAttribute('aria-expanded', String(cost.open)));
+    breakdown.append(breakdownToggle);
+    total.append(breakdown);
     const output = node('output', 'go-total-value');
     output.setAttribute('aria-live', 'polite'); output.setAttribute('aria-atomic', 'true');
     total.append(output);
@@ -177,9 +238,12 @@
     action.addEventListener('click', () => {
       const fallback = dialog.querySelector('.go-fallback');
       fallback.hidden = false;
+      cost.open = true;
       requestAnimationFrame(() => fallback.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
     });
-    footer.append(total, action, node('p', 'go-handoff-note', 'Вы перейдете в Telegram, где мы обсудим детали вашего подарка'));
+    const handoff = node('div', 'go-handoff');
+    handoff.append(action, node('p', 'go-handoff-note', 'Обсудим детали вашего подарка в Telegram'));
+    footer.append(total, handoff, node('p', 'go-terms', 'Окончательная стоимость, сроки изготовления и период доступности подарка по ссылке согласовываются индивидуально'));
     const fallback = node('details', 'go-fallback'); fallback.hidden = true;
     fallback.append(node('summary', '', 'Текст не появился в Telegram?'));
     fallback.append(node('p', '', 'Скопируйте заявку и вставьте её в переписку с @' + gift.contact + '. Сообщение отправляете только вы.'));
@@ -214,6 +278,7 @@
       list.append(row);
     });
     dialog.querySelector('.go-extras-price').textContent = money(result.extras);
+    dialog.querySelector('.go-footer-extras').textContent = '+ дополнения ' + money(result.extras);
     dialog.querySelector('.go-total-value').textContent = money(result.total);
     dialog.querySelector('.go-summary-total-value').textContent = money(result.total);
     currentText = message(current, selection, wishValues);
@@ -223,7 +288,7 @@
   }
   function open(id, source) {
     const gift = gifts[id];
-    if (!gift) return;
+    if (!gift || !commerceEnabled()) return;
     opener = source; current = gift;
     const draft = drafts.get(id);
     selection = { ...(draft?.selection || {}) }; wishValues = { ...(draft?.wishes || {}) };
@@ -233,16 +298,18 @@
     document.body.style.setProperty('--go-scroll-top', '-' + scrollPosition + 'px');
     document.body.classList.add('gift-order-open');
     dialog.showModal();
+    fitDialog();
     dialog.querySelector('.go-body').scrollTop = 0;
     dialog.querySelector('#go-title').focus({ preventScroll: true });
   }
   document.querySelectorAll('[data-gift-base-price]').forEach(element => {
     const gift = gifts[element.dataset.giftBasePrice];
-    if (gift) element.textContent = 'от ' + money(gift.basePrice);
+    if (gift) element.textContent = (element.dataset.giftPricePrefix || 'от ') + money(gift.basePrice);
   });
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-gift-order]');
     if (!trigger || !gifts[trigger.dataset.giftOrder]) return;
+    if (!commerceEnabled()) { event.preventDefault(); return; }
     event.preventDefault(); open(trigger.dataset.giftOrder, trigger);
   });
 })();
