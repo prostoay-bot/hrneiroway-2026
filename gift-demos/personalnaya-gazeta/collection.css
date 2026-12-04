@@ -69,3 +69,30 @@ html[data-gift-commerce="off"] .nw-order-button,html[data-gift-mode="client"] [d
 #nw-extras-details fieldset{margin:0;border:0;padding:0;min-width:0}
 #nw-extras-details label{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
 #nw-extras-details input{flex:none;margin:3px 0 0;accent-color:#773a4b}
+
+/* Shop navigation deliberately sits outside every newspaper. */
+.nw-top-demo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,calc((100% - 1040px)/2));background:#f5f0e7;border-bottom:1px solid #d5c9b9;font:600 13px/1.35 system-ui,sans-serif}
+.nw-top-demo a{display:inline-flex;align-items:center;min-height:44px;color:#633743;text-underline-offset:.2em}
+.nw-top-demo .nw-top-order{color:#fff9f5;background:#773a4b;border:1px solid #773a4b;padding:7px 12px;text-align:center;text-decoration:none}
+.nw-top-demo a:focus-visible,.nw-second-preview summary:focus-visible{outline:2px solid #773a4b;outline-offset:3px}
+.nw-intro-copy{border-left:2px solid #68704d;padding-left:20px}
+.nw-intro .nw-intro-copy p{border:0;padding:0}
+.nw-intro-action{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+#nw-intro-price{color:#773a4b;font-weight:750}
+.nw-intro-action a,.nw-second-preview summary{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.nw-example-note,.nw-chosen-theme{font-size:.875rem;color:#633743!important}
+.nw-second-preview summary{cursor:pointer;color:#633743;text-decoration:underline;text-underline-offset:.2em}
+.nw-second-preview img{display:block;width:min(100%,360px);height:auto;margin:6px 0 12px;border:1px solid #d5c9b9}
+@media(max-width:700px){
+ .nw-top-demo{padding:9px 16px 10px;gap:10px;font-size:.81rem}
+ .nw-top-demo .nw-top-order{padding-inline:9px}
+ .nw-intro{gap:26px;padding:36px 0 32px}
+ .nw-intro-copy{padding-left:14px}
+ .nw-intro-action{gap:2px 15px}
+ .nw-grid{row-gap:38px}
+ .nw-card-caption{padding-top:16px}
+ .nw-card h2{margin-bottom:10px}
+ .nw-card p{margin-bottom:11px}
+ .nw-actions{gap:8px 14px}
+ .nw-card-price:not([hidden]){margin-top:12px}
+}

@@ -12,7 +12,8 @@
   const currency = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
   const priceOf = id => cfg.pricesByDesign[id] ?? cfg.basePrice;
   const isPrice = value => Number.isSafeInteger(value) && value > 0;
-  let active, origin;
+  const themes = new Map(Object.entries({editorial:"Газетный стиль",party:"Вечеринка",memories:"История в фотографиях"}));
+  let active, origin, activeTheme;
   function refresh() {
     const base = priceOf(active);
     if (!isPrice(base)) {
@@ -31,6 +32,7 @@
       'Дизайн: «' + designs.get(active).name + '».',
       'Готовый шаблон с адаптацией текстов и заменой фото: ' + currency.format(base) + '.'
     ];
+    if (activeTheme) lines.splice(2, 0, 'Оформление: «' + activeTheme + '».');
     selected.forEach(o => lines.push(o.name + ': ' + (isPrice(o.price) ? currency.format(o.price) : 'согласуем стоимость') + '.'));
     if (date.value) lines.push('К какой дате нужна газета: ' + date.value.split('-').reverse().join('.') + '.');
     lines.push(hasQuote ? 'Стоимость без дополнений по согласованию: ' + currency.format(full) + '.' : 'Итого: ' + currency.format(full) + '.');
@@ -38,9 +40,13 @@
     contact.hidden = false;
     note.textContent = (hasQuote ? 'Цена дополнений не включена. ' : '') + 'Откроется черновик сообщения в Telegram. Оплата на сайте не списывается.';
   }
-  function open(id, button) {
+  function open(id, button, style) {
     if (!designs.has(id) || dialog.open || document.documentElement.dataset.giftCommerce === 'off') return;
     active = id; origin = button;
+    activeTheme = id === "sobytie-dnya" ? (themes.get(style) || themes.get("editorial")) : "";
+    const themeLabel = el("nw-order-theme");
+    themeLabel.textContent = activeTheme ? "Оформление: " + activeTheme : "";
+    themeLabel.hidden = !activeTheme;
     title.textContent = designs.get(id).name;
     date.value = '';
     el('nw-extras-details').open = false;
@@ -68,10 +74,17 @@
     }
   });
   dialog.addEventListener('close', () => origin?.focus({ preventScroll: true }));
-  const requested = new URLSearchParams(location.search).get('dizayn');
+  const allPrices = [...designs.keys()].map(priceOf);
+  const introPrice = el('nw-intro-price');
+  if (introPrice && allPrices.length && isPrice(allPrices[0]) && allPrices.every(p => p === allPrices[0])) {
+    introPrice.textContent = currency.format(allPrices[0]) + ' за готовый дизайн';
+    introPrice.hidden = false;
+  }
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('dizayn');
   if (designs.has(requested)) {
     const button = designs.get(requested).button;
     button.scrollIntoView({ block: 'center' });
-    open(requested, button);
+    open(requested, button, params.get("oformlenie"));
   }
 })();
