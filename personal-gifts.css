@@ -16,3 +16,10 @@
 /* Keep the hint on the greeting card and make its tap target unambiguous. */
 .envelope-preview .gift-tag{position:absolute;left:-18px;right:auto;bottom:55px;max-width:calc(100% - 20px);padding:13px 20px;color:var(--ink);text-align:left;font:20px/1.4 Forum,serif;transform:rotate(-7deg);z-index:3}
 @media(max-width:640px){.envelope-preview .gift-tag{left:-10px;bottom:45px;font-size:18px;padding:12px 16px}}
+
+/* Newspaper collection: price and next step on the gifts page. */
+.jubilee-example .newspaper-card-price{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;color:var(--ink);font-size:14px!important;line-height:1.4}
+.newspaper-card-price strong{color:#7e202b;font-size:22px;font-weight:600;white-space:nowrap}
+.jubilee-example .gift-card-order{min-height:44px}
+.jubilee-example .gift-card-order:hover{background:#660810;border-color:#660810}
+@media(max-width:600px){.jubilee-example .gift-card-order{width:100%}}
