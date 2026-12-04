@@ -68,3 +68,10 @@
 
 .gifts-cover-formats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:9px 16px;list-style:none;text-align:center;margin:25px 0 0;padding:12px 0;border-block:3px double #28251d;color:var(--cover-wine);font:400 clamp(17px,1.8vw,22px)/1.2 Forum,Georgia,serif}
 @media(max-width:660px){.gifts-cover-formats{grid-template-columns:repeat(2,minmax(0,1fr));font-size:17px;gap:8px 12px;margin-top:18px}}
+
+/* A pair of small handwritten accents, kept outside the box artwork. */
+.gifts-cover-figure{position:relative;padding-top:12px}
+.gifts-cover-hearts{position:absolute;top:7px;right:1%;width:clamp(68px,12vw,110px);height:auto;color:#78874f;pointer-events:none}
+.gifts-cover-hint{display:flex;justify-content:center;align-items:center;gap:6px;width:max-content;margin:2px auto 0;padding:0 4px;transform:rotate(-6deg);font:600 clamp(24px,3vw,35px)/1 Caveat,"Segoe Print",cursive;color:var(--cover-wine)}
+.gifts-cover-hint svg{width:42px;height:33px;margin-top:-12px;flex:none}
+@media(max-width:660px){.gifts-cover-figure{padding-top:7px}.gifts-cover-hearts{top:0;right:0;width:68px}.gifts-cover-hint svg{width:34px;height:27px}}
