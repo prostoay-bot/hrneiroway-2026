@@ -106,3 +106,5 @@
 .pc-order-secondary{display:flex;max-width:945px;margin-inline:auto;border-radius:7px}
 
 .pc-calendar :is(.pc-lead,.pc-terms,.pc-includes li,.pc-settings p){text-wrap:pretty}
+
+@media(max-width:600px){.pc-calendar :is(.pc-lead,.pc-terms){text-wrap:balance}}

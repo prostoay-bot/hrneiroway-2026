@@ -66,7 +66,7 @@
 }
 @media(prefers-reduced-motion:reduce){.gifts-cover-photo img{transition:none}}
 
-.gifts-cover-formats{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:9px 16px;list-style:none;text-align:center;margin:25px 0 0;padding:12px 0;border-block:3px double #28251d;color:var(--cover-wine);font:400 clamp(17px,1.8vw,22px)/1.2 Forum,Georgia,serif}
+.gifts-cover-formats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(max-content,1.35fr) minmax(0,1fr);align-items:center;gap:9px 16px;list-style:none;text-align:center;margin:25px 0 0;padding:12px 0;border-block:3px double #28251d;color:var(--cover-wine);font:400 clamp(17px,1.8vw,22px)/1.2 Forum,Georgia,serif}
 @media(max-width:660px){.gifts-cover-formats{grid-template-columns:repeat(2,minmax(0,1fr));font-size:17px;gap:8px 12px;margin-top:18px}}
 
 /* A pair of small handwritten accents, kept outside the box artwork. */
@@ -88,7 +88,7 @@
 @media(max-width:650px){.year-memories .year-cover{padding:5px}.year-actions{display:grid;gap:4px}.year-actions .example-link,.year-actions .gift-card-order{width:100%;justify-content:center}}
 @media(max-width:360px){.year-memories h3{font-size:clamp(36px,12.4vw,44px)}}
 
-@media(max-width:1000px){.gifts-cover-formats{grid-template-columns:repeat(2,minmax(0,1fr))}.gifts-cover-formats li:last-child{grid-column:1/-1}}
+@media(max-width:1000px){.gifts-cover-formats{grid-template-columns:repeat(2,minmax(0,1fr))}.gifts-cover-formats li:last-child:nth-child(odd){grid-column:1/-1}}
 
 .year-memories .year-price{color:#660810}
 .year-memories .project-copy>p.year-price-note:not(.label){margin-top:3px;font-size:13px}
@@ -125,3 +125,5 @@
 .gifts-facts p{font-size:14px;line-height:1.55;margin-top:6px;text-wrap:pretty}
 .gifts-facts a{text-underline-offset:.2em}
 @media(max-width:680px){.gifts-facts-grid{grid-template-columns:1fr;gap:14px}.gifts-facts{padding-bottom:30px}}
+
+@media(max-width:600px){.gifts-cover-formats :is(.gifts-cover-format-quest,.gifts-cover-format-calendar){grid-column:1/-1}}
