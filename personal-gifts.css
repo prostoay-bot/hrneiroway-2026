@@ -115,3 +115,13 @@
  .year-memories .year-actions{gap:10px}
 }
 @media(max-width:420px){.year-memories h3{font-size:clamp(36px,12vw,54px)}}
+
+.gifts-cover-formats a{color:inherit;text-decoration:underline;text-decoration-color:#70866a;text-underline-offset:.25em;text-decoration-thickness:1px}
+.gifts-cover-formats a:hover{text-decoration-color:currentColor}
+.gifts-facts{padding-top:0;padding-bottom:48px;color:#0a3428}
+.gifts-facts h2{font:400 clamp(30px,4vw,47px)/1.08 Forum,serif;letter-spacing:-.02em}
+.gifts-facts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin-top:18px;border-top:1px solid #d6dccf;padding-top:18px}
+.gifts-facts h3{font:600 16px/1.35 Onest,sans-serif;letter-spacing:0}
+.gifts-facts p{font-size:14px;line-height:1.55;margin-top:6px;text-wrap:pretty}
+.gifts-facts a{text-underline-offset:.2em}
+@media(max-width:680px){.gifts-facts-grid{grid-template-columns:1fr;gap:14px}.gifts-facts{padding-bottom:30px}}
