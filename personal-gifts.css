@@ -181,6 +181,10 @@
 .gift-contact-final{padding-block:clamp(32px,5vw,70px) clamp(56px,8vw,100px)}
 .gift-contact-final .gift-shelf-notebook{margin-top:0}
 .gift-contact-final .gift-shelf-notebook p:not(.gift-shelf-kicker)+p{margin-top:12px}
+@media(min-width:1024px){
+  .section.gift-contact-final{max-width:none;padding-inline:clamp(48px,4vw,80px)}
+  .gift-contact-final .gift-shelf-notebook p:not(.gift-shelf-kicker){max-width:none}
+}
 
 #gift-examples > .pc-calendar{padding:0;margin:0 0 clamp(52px,8vw,100px)}
 .gift-card-terms{color:#59654B;font:500 13px/1.5 Onest,system-ui,sans-serif}
