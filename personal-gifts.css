@@ -204,3 +204,9 @@
 .gift-faq details p{max-width:68ch;margin:0 0 13px}
 @media(max-width:780px){.gift-process-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.gift-process-list{grid-template-columns:1fr}}
+
+.gift-shelf-copy{grid-template-rows:auto 1fr auto auto}
+.gift-shelf-copy .gift-shelf-desc{margin:0;color:#526449;font:400 13px/1.35 Onest,system-ui,sans-serif;text-wrap:pretty}
+@media(max-width:430px){.gift-shelf-copy .gift-shelf-desc{font-size:12px}}
+.gift-faq details ul{margin:0 0 12px;padding-left:21px;color:#0A3428;font:400 14px/1.55 Onest,sans-serif;text-wrap:pretty}
+.gift-faq details li+li{margin-top:4px}

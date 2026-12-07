@@ -138,13 +138,14 @@
     }
     return table;
   }
-  function render() {
+  function render(checkEmpty = false) {
     const single = period.value === 'month';
     monthField.hidden = !single;
     const num = year.valueAsNumber;
     const goodYear = Number.isInteger(num) && num >= 1 && num <= 9999;
-    error.hidden = goodYear;
-    year.setAttribute('aria-invalid', String(!goodYear));
+    const showError = !goodYear && (checkEmpty || year.value !== '' || year.validity.badInput);
+    error.hidden = !showError;
+    year.setAttribute('aria-invalid', String(showError));
     grid.replaceChildren();
     if (!goodYear) {
       orders.forEach(a => { a.href = base.href; });
@@ -161,6 +162,7 @@
   }
   settings.hidden = false;
   settings.addEventListener('toggle', () => { if (settings.open) render(); });
-  settings.addEventListener('input', render);
-  settings.addEventListener('change', render);
+  settings.addEventListener('input', () => render());
+  settings.addEventListener('change', () => render());
+  year.addEventListener('blur', () => render(true));
 })();
