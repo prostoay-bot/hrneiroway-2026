@@ -183,7 +183,7 @@
 .gift-contact-final .gift-shelf-notebook p:not(.gift-shelf-kicker)+p{margin-top:12px}
 @media(min-width:1024px){
   .section.gift-contact-final{max-width:none;padding-inline:clamp(48px,4vw,80px)}
-  .gift-contact-final .gift-shelf-notebook p:not(.gift-shelf-kicker){max-width:none}
+  .gift-contact-final .gift-shelf-notebook p:not(.gift-shelf-kicker){max-width:67ch}
 }
 
 #gift-examples > .pc-calendar{padding:0;margin:0 0 clamp(52px,8vw,100px)}
@@ -193,6 +193,14 @@
 .pc-example-jump{color:#660810;display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:14px;text-underline-offset:3px}
 #pc-examples{scroll-margin-top:20px}
 .gift-custom-demo{margin-top:clamp(49px,8vw,90px);padding-top:clamp(30px,5vw,58px);border-top:1px solid #D6DCD2}
+.fairy-card-actions{gap:8px 14px;margin-top:24px}
+.fairy-card-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;text-align:center}
+.fairy-card-actions .gift-card-order,.fairy-card-actions .gift-card-order:hover{background:#660810;border-color:#660810}
+.fairy-card-actions .gift-card-order:hover{filter:brightness(1.14)}
+.fairy-card-actions .example-link{gap:.45em;margin:0;padding:8px 16px;border:1px solid #660810;color:#660810;text-decoration:none}
+.fairy-card-actions .example-link:hover{background:#6608100a}
+@media(max-width:600px){.fairy-card-actions{display:grid;grid-template-columns:1fr}.fairy-card-actions a{width:100%}}
+
 .gift-process{padding-block:clamp(34px,6vw,70px);color:#0A3428}
 .gift-process h2{font:400 clamp(35px,5vw,58px)/1.07 Forum,Georgia,serif}
 .gift-process-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0 0;margin:19px 0 0;border-top:1px solid #D6DCD2;gap:18px 22px;counter-reset:gift-process;list-style:none}
@@ -214,3 +222,20 @@
 @media(max-width:430px){.gift-shelf-copy .gift-shelf-desc{font-size:12px}}
 .gift-faq details ul{margin:0 0 12px;padding-left:21px;color:#0A3428;font:400 14px/1.55 Onest,sans-serif;text-wrap:pretty}
 .gift-faq details li+li{margin-top:4px}
+
+/* Shared sizing for the detailed offers. The shelf keeps its compact type. */
+.gift-detail-group + .gift-detail-group{padding-block:clamp(25px,4vw,53px)}
+.gift-custom-demo .game{border-top:0;padding-top:0}
+#gift-examples :is(.pc-price,.gift-card-price:not(.newspaper-card-price),.newspaper-card-price strong){
+  font:400 clamp(30px,2.7vw,38px)/1.1 Forum,Georgia,serif!important;
+  color:#660810;
+}
+#gift-examples :is(.pc-deadline,.gift-card-terms){
+  font:500 14px/1.5 Onest,system-ui,sans-serif;
+  color:#59654B;
+}
+#gift-examples .pc-facts{justify-content:flex-start;gap:8px 20px}
+.gift-detail-group .gift-card-actions > :is(a,button){
+  box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;
+  padding-block:8px;line-height:1.4;
+}
