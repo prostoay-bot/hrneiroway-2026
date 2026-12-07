@@ -83,6 +83,25 @@ if (kasperHelper && kasperHelperToggle) {
       // Помощника можно скрыть и при недоступном хранилище
     }
     kasperHelper.hidden = helperDismissed;
+    // The launcher must not obscure either hero action on short screens.
+    const hero = document.querySelector(".hero");
+    if (hero && document.querySelector(".home-gifts")) {
+      const updateLauncher = () => {
+        const pastHero = hero.getBoundingClientRect().bottom <= 0;
+        document.body.classList.toggle("home-gifts-past-hero", pastHero);
+        if (!pastHero && !panel.hidden) closeHelper();
+      };
+      updateLauncher();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(updateLauncher).observe(hero);
+        const gifts = document.querySelector(".home-gifts");
+        new IntersectionObserver(([entry]) => {
+          document.body.classList.toggle("home-gifts-in-view", entry.isIntersecting);
+        }).observe(gifts);
+      } else {
+        window.addEventListener("scroll", updateLauncher, { passive: true });
+      }
+    }
     kasperHelper.querySelector("[data-kasper-helper-dismiss]")?.addEventListener("click", () => {
       closeHelper();
       kasperHelper.hidden = true;
@@ -876,4 +895,55 @@ if (diagnosticBook) {
   });
 
   renderDiagnosticQuestion();
+}
+
+/* Keep the floating shortcuts out of the way of readable content on the homepage. */
+if (document.querySelector(".home-gifts") && "IntersectionObserver" in window) {
+  const nearby = new Set();
+  const interactive = "a[href], button, summary, input, select, textarea, video, iframe, [role=button], [contenteditable]";
+  const textBlocks = "h1,h2,h3,h4,h5,h6,p,li,figcaption,dt,dd,.label,.service-card__number";
+  const range = document.createRange();
+  let frame;
+  const overlaps = (a, b) => a.width && a.height && b.width && b.height &&
+    a.left < b.right + 5 && a.right > b.left - 5 && a.top < b.bottom + 5 && a.bottom > b.top - 5;
+  const measure = () => {
+    frame = undefined;
+    const topButton = document.querySelector(".site-back-to-top");
+    const widgets = [topButton, kasperHelper].filter(Boolean);
+    const boxes = widgets.map(el => ({
+      el, rect: el.getBoundingClientRect(),
+      keep: el.contains(document.activeElement) || el.querySelector('[aria-expanded="true"]')
+    }));
+    if (!boxes.some(box => box.rect.width && box.rect.height)) return;
+    for (const box of boxes) box.blocked = false;
+    for (const el of nearby) {
+      if (getComputedStyle(el).visibility !== "visible") continue;
+      const bounds = el.getBoundingClientRect();
+      const possible = boxes.filter(box => !box.keep && !box.blocked && overlaps(bounds, box.rect));
+      if (!possible.length) continue;
+      if (el.matches(interactive)) {
+        for (const box of possible) box.blocked = true;
+      } else {
+        range.selectNodeContents(el);
+        const lines = [...range.getClientRects()];
+        for (const box of possible) box.blocked = lines.some(line => overlaps(line, box.rect));
+      }
+    }
+    for (const box of boxes) box.el.toggleAttribute("data-avoid-content", box.blocked);
+  };
+  const schedule = () => { if (frame === undefined) frame = requestAnimationFrame(measure); };
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) nearby.add(entry.target);
+      else nearby.delete(entry.target);
+    }
+    schedule();
+  });
+  document.querySelectorAll(`main :is(${interactive},${textBlocks})`).forEach(el => observer.observe(el));
+  for (const event of ["scroll", "resize", "focusin", "focusout", "load"]) {
+    window.addEventListener(event, schedule, { passive: true });
+  }
+  document.addEventListener("click", schedule);
+  document.fonts?.ready.then(schedule);
+  schedule();
 }
