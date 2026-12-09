@@ -271,6 +271,37 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
 }
   </script>
   <link rel="stylesheet" href="/assets/css/site-back-to-top.css?v=20261109">
+
+    <style id="hero-service-links">
+    @media (min-width: 769px) {
+      .hero .hero-tags--links {
+        display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center;
+        justify-content: flex-start; gap: 7px; height: auto;
+      }
+      .hero-tags__row { display: contents; }
+      .hero-tags--links a {
+        display: inline-flex; align-items: center; justify-content: center;
+        box-sizing: border-box; min-height: 35px; padding: 7px 7px;
+        border: 1px solid rgba(10,52,40,.14); border-radius: 9px;
+        color: var(--emerald); background: rgba(255,255,255,.35);
+        box-shadow: 0 8px 19px rgba(60,43,30,.045);
+        font: 700 clamp(11px,.82vw,13px)/1.2 var(--sans);
+        text-align: center; text-decoration: none; white-space: nowrap;
+      }
+      .hero-tags--links a:hover { border-color: var(--emerald); background: rgba(255,255,255,.72); }
+      .hero-tags--links a:focus-visible { outline: 2px solid var(--accent-wine); outline-offset: 2px; }
+    }
+    @media (min-width: 1101px) {
+      .hero .hero-tags--links { width: clamp(280px,calc(82vw - 600px),590px); bottom: 7.4%; }
+    }
+    @media (min-width: 1380px) {
+      .hero-tags__row { display: flex; flex: 0 0 100%; gap: 7px; flex-wrap: wrap; }
+    }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .hero .hero-tags--links { margin-top: 22px; }
+      .hero-tags--links a { min-height: 44px; }
+    }
+    </style>
   </head>
   <body>
     <main>
@@ -325,16 +356,25 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
           </p>
         </div>
 
-        <div class="hero-tags" aria-label="Направления материалов">
-          <span>Инструкции</span>
-          <span>Гайды</span>
-          <span>Презентации</span>
-          <span>Базы знаний</span>
-          <span>Адаптация</span>
-          <span>Внутренние коммуникации</span>
-          <span>Автоматизация</span>
-          <span>Сайты</span>
-        </div>
+        <nav class="hero-tags hero-tags--links" aria-label="Быстрые ссылки на услуги">
+          <div class="hero-tags__row">
+            <a href="/materials-for-business.html#office-instructions">Инструкции</a>
+            <a href="/oformlenie-dlya-vas.html#service-1">Гайды</a>
+            <a href="/oformlenie-dlya-vas.html#service-4">Презентации</a>
+            <a href="/hr-guides.html#materials">Базы знаний</a>
+          </div>
+          <div class="hero-tags__row">
+            <a href="/internal-communications.html">Внутренние коммуникации</a>
+            <a href="/hr-guides.html">Адаптация</a>
+            <a href="/hr-automation.html">Автоматизация</a>
+            <a href="/websites.html">Сайты</a>
+          </div>
+          <div class="hero-tags__row">
+            <a href="/personalnye-podarki/">Персональные подарки</a>
+            <a href="/oformlenie-dlya-vas.html#directions">Оформление соцсетей</a>
+            <a href="/neurophoto.html">Нейрофотосессия</a>
+          </div>
+        </nav>
 
         <div class="hero-actions">
           <a class="hero-cta" href="/#contacts" aria-label="Перейти к контактам">Обсудить проект</a>
