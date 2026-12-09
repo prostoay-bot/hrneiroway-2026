@@ -165,6 +165,19 @@
   .hero .hero-actions { margin-top: 21px; }
   .hero .portrait-caption { margin-top: 372px; }
 }
+.hero .portrait-caption p:not(.portrait-caption__experience) { text-wrap: balance; }
+.hero .portrait-caption .portrait-caption__gifts { margin-top: 8px; }
+@media (min-width: 1101px) {
+  .hero .portrait-caption {
+    right: clamp(38px,3.05vw,58px);
+    top: 12%;
+    width: auto;
+    max-width: 465px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .hero .portrait-caption { margin-top: 396px; }
+}
 @media (max-width: 360px) {
   .hero .portrait--main { height: 170px; }
   .hero .portrait-caption { margin-top: 302px; }
@@ -332,7 +345,9 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
           <img src="assets/images/optimized/marina-portrait-6dc0e23-960.webp" srcset="assets/images/optimized/marina-portrait-6dc0e23-640.webp 640w, assets/images/optimized/marina-portrait-6dc0e23-960.webp 960w" sizes="(max-width: 520px) 154px, (max-width: 1100px) 198px, 326px" alt="Марина Голяева — HR-эксперт и дизайнер HRNEIROWAY" width="960" height="1129" decoding="async" loading="eager" fetchpriority="high">
         </div>
         <div class="portrait-caption">
-          <p><span style="white-space: nowrap">Я Марина Голяева.</span><br>Создаю презентации, инструкции, памятки и&nbsp;сайты для&nbsp;компаний и&nbsp;специалистов</p>
+          <p><span style="white-space: nowrap">Я Марина Голяева.</span></p>
+          <p>Создаю презентации, гайды и&nbsp;сайты для&nbsp;компаний и&nbsp;экспертов.</p>
+          <p class="portrait-caption__gifts">А&nbsp;ещё делаю персональные подарки с&nbsp;вашими фотографиями и&nbsp;историями для&nbsp;тех, кого хочется&nbsp;удивить.</p>
           <p class="portrait-caption__experience">17+ лет в&nbsp;HR</p>
         </div>
 
