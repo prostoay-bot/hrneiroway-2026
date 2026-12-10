@@ -317,3 +317,6 @@
 #scratch-gifts.feature .gift-shelf-kicker{margin:0 0 10px}
 
 @media(max-width:395px){#block-title,#scratch-gifts #block-title{font-size:clamp(27px,7.4vw,32px);letter-spacing:-.035em}}
+
+/* Leave air above the new section when opening its direct link. */
+#scratch-gifts{scroll-margin-top:24px}
