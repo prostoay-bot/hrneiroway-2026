@@ -161,7 +161,11 @@
     orders.forEach(a => { a.href = url.href; });
   }
   settings.hidden = false;
-  settings.addEventListener('toggle', () => { if (settings.open) render(); });
+  settings.addEventListener('toggle', () => {
+    if (!settings.open) return;
+    render();
+    document.dispatchEvent(new CustomEvent('hr-gift-calculator-open', {detail: 'photo_calendar'}));
+  });
   settings.addEventListener('input', () => render());
   settings.addEventListener('change', () => render());
   year.addEventListener('blur', () => render(true));

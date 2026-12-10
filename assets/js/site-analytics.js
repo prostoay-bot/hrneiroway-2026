@@ -6,6 +6,113 @@
   const isLegalPage = location.pathname === '/privacy.html';
   const isProduction = ['hrneiroway.ru', 'www.hrneiroway.ru'].includes(location.hostname);
   const allowedChoices = ['accepted', 'declined'];
+  const silent = document.currentScript?.hasAttribute('data-analytics-silent');
+  const giftPath = location.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+  const giftCatalogPath = '/personalnye-podarki/';
+  const giftProducts = Object.freeze({
+    'fotokalendar': 'photo_calendar',
+    'personalnye-gazety': 'newspaper',
+    'istoriya-dlya-dvoih': 'love_story',
+    'god-v-vospominaniyah': 'year_album',
+    'otkrytka-v-konverte': 'envelope_card',
+    'kvest-dlya-podarka': 'gift_quest',
+    'detskaya-igra': 'kids_game'
+  });
+  const giftDemos = Object.freeze({
+    '/gift-demos/love-story/': 'love_story',
+    '/gift-demos/nash-god/': 'year_album',
+    '/gift-demos/magic-quest/': 'gift_quest',
+    '/gift-demos/personalnaya-gazeta/': 'newspaper',
+    '/gift-demos/personalnaya-gazeta/na-pervoy-polose/': 'newspaper',
+    '/gift-demos/personalnaya-gazeta/sobytie-dnya/': 'newspaper',
+    '/gift-demos/personalnaya-gazeta/glavnaya-geroinya/': 'newspaper',
+    '/gift-demos/personalnaya-gazeta/malenkaya-bolshaya-zvezda/': 'newspaper'
+  });
+  const demoGift = giftDemos[giftPath];
+  const onGiftCatalog = giftPath === giftCatalogPath;
+  const isGiftSurface = onGiftCatalog || Boolean(demoGift);
+  const publicGiftSurface = () => isGiftSurface && document.documentElement.dataset.giftCommerce !== 'off';
+  // Never use silent mode on an unknown path, a customized gift, or another host.
+  if (silent && (!isProduction || !demoGift || !publicGiftSurface())) return;
+  const giftsAllowed = [...Object.values(giftProducts), 'custom_gift'];
+  const giftSurface = onGiftCatalog ? 'catalog' :
+    giftPath === '/gift-demos/personalnaya-gazeta/' ? 'design_chooser' : 'demo';
+  const telegramHost = url => url.protocol === 'https:' && url.hostname === 't.me' &&
+    url.pathname.replace(/\/$/, '').toLowerCase() === '/marina_x6';
+  // Exact public campaign links from the approved plan; no free-form strings.
+  const campaignLinks = Object.freeze({
+    '1208_calendar': [giftCatalogPath, 'pinterest', 'organic_social'],
+    '1210_gifts': [giftCatalogPath, 'vk', 'organic_social'],
+    '1213_memory_gifts': [giftCatalogPath, 'dzen', 'organic_content'],
+    '1215_welcome_book': ['/welcome-book.html', 'telegram', 'organic_social'],
+    '1216_newspaper': [giftCatalogPath, 'pinterest', 'organic_social'],
+    '1218_envelope': [giftCatalogPath, 'vk', 'organic_social'],
+    '1221_instructions': ['/materials-for-business.html', 'dzen', 'organic_content'],
+    '1223_year_album': [giftCatalogPath, 'pinterest', 'organic_social'],
+    '1227_three_memories': [giftCatalogPath, 'vk', 'organic_social'],
+    '1229_handover': ['/peredacha-del/', 'telegram', 'organic_social'],
+    '0104_birthday_calendar': [giftCatalogPath, 'telegram', 'organic_social']
+  });
+  const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  function approvedCampaign(url, path) {
+    const query = url.searchParams;
+    if (campaignKeys.some(key => query.getAll(key).length > 1)) return null;
+    const [source, medium, campaign, content] = campaignKeys.map(key => query.get(key));
+    if (campaign === 'season_2026_27') {
+      if (!Object.hasOwn(campaignLinks, content)) return null;
+      const [entryPath, entrySource, entryMedium] = campaignLinks[content];
+      if (path !== entryPath || source !== entrySource || medium !== entryMedium) return null;
+    } else if (
+      // Already shared through the calendar shortcut, which forwards its query.
+      campaign !== 'calendar_2027' || path !== giftCatalogPath ||
+      source !== 'vk' || medium !== 'social' || content !== null
+    ) return null;
+    return new URLSearchParams(campaignKeys.flatMap(key => query.has(key) ? [[key, query.get(key)]] : []));
+  }
+
+  const giftAnchors = Object.freeze({
+    [giftCatalogPath]: ['main', 'vybrat-podarok', 'gift-examples', ...Object.keys(giftProducts), 'pc-examples', 'works',
+      'year-memories-title', 'individualnye-podarki', 'ideas', 'gift-process-title', 'gift-facts-title', 'contact'],
+    '/gift-demos/love-story/': ['story', 'gallery', 'reasons', 'letter'],
+    '/gift-demos/nash-god/': ['calendar', 'memories', 'stats', 'wishes', 'finale'],
+    '/gift-demos/magic-quest/': ['hero', 'chapter', 'gift'],
+    '/gift-demos/personalnaya-gazeta/': ['nw-title', 'nw-designs']
+  });
+  const giftVersions = new Set(['20261207-contact-wide', '20261207-gift-conditions', '20261207-visual-polish',
+    '20261207-gift-buyer-terms', '20261207-gift-events', '20261207-seo-stage-one']);
+  const newspaperDesigns = new Set(['na-pervoy-polose', 'sobytie-dnya', 'glavnaya-geroinya', 'malenkaya-bolshaya-zvezda']);
+  function reviewedGiftLocation(url, campaign) {
+    if (!publicGiftSurface() || url.search.length > 1024 || url.hash.length > 128) return false;
+    if (url.hash) {
+      let anchor;
+      try { anchor = decodeURIComponent(url.hash.slice(1)); } catch (_) { return false; }
+      if (!(giftAnchors[giftPath] || []).includes(anchor)) return false;
+    }
+    for (const [key, value] of url.searchParams) {
+      if (url.searchParams.getAll(key).length !== 1) return false;
+      if (campaign?.has(key)) continue;
+      if (key === '_ym_debug' && ['0', '1', '2'].includes(value)) continue;
+      if (key === 'v' && giftVersions.has(value)) continue;
+      if (giftSurface === 'design_chooser') {
+        if (key === 'dizayn' && newspaperDesigns.has(value)) continue;
+        if (key === 'oformlenie' && url.searchParams.get('dizayn') === 'sobytie-dnya' &&
+            ['editorial', 'party', 'memories'].includes(value)) continue;
+      }
+      return false;
+    }
+    return true;
+  }
+  const giftTelemetryAllowed = () => {
+    const url = new URL(location.href);
+    return reviewedGiftLocation(url, approvedCampaign(url, giftPath));
+  };
+  const referrerOrigin = () => {
+    try {
+      const url = new URL(document.referrer);
+      return ['https:', 'http:'].includes(url.protocol) ? url.origin : '';
+    } catch (_) { return ''; }
+  };
+
   const safeUrl = value => {
     try { const url = new URL(value); return url.origin + url.pathname; }
     catch (_) { return ''; }
@@ -19,9 +126,15 @@
   let panel;
   let settingsButton;
   let returnFocus;
+  let stopGiftViews = () => {};
 
   function startAnalytics() {
     if (choice !== 'accepted' || started || isLegalPage || !isProduction) return;
+    const landing = new URL(location.href);
+    const attribution = approvedCampaign(landing, isGiftSurface ? giftPath : landing.pathname.replace(/\/index\.html$/, '/'));
+    if (isGiftSurface && !reviewedGiftLocation(landing, attribution)) return;
+    const pageUrl = (isGiftSurface ? location.origin + giftPath : safeUrl(location.href)) + (attribution ? '?' + attribution : '');
+    const referrer = isGiftSurface ? referrerOrigin() : safeUrl(document.referrer);
     started = true;
     window['disableYaCounter' + counter] = false;
     window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
@@ -29,8 +142,13 @@
     window.ym(counter, 'init', {
       webvisor: false, clickmap: false, trackLinks: false, trackHash: false,
       ecommerce: false, accurateTrackBounce: true, sendTitle: false, disableYtm: true,
-      url: safeUrl(location.href), referrer: safeUrl(document.referrer)
+      url: pageUrl, referrer,
+      ...(isGiftSurface ? {defer: true} : {})
     });
+    if (isGiftSurface) {
+      // A manual, sanitized hit sets the current URL used by later SDK goals as well.
+      window.ym(counter, 'hit', pageUrl, {referer: referrer});
+    }
     if (!document.querySelector('script[data-hr-metrika]')) {
       const script = document.createElement('script');
       script.async = true;
@@ -38,6 +156,7 @@
       script.setAttribute('data-hr-metrika', '');
       document.head.append(script);
     }
+    if (publicGiftSurface()) stopGiftViews = watchGiftViews();
   }
 
   function setChoice(value, reloadAfter = true) {
@@ -45,25 +164,121 @@
     const wasStarted = started;
     choice = value;
     try { localStorage.setItem(storageKey, value); } catch (_) { /* Choice still applies in this tab. */ }
-    panel.hidden = true;
-    settingsButton.setAttribute('aria-expanded', 'false');
+    if (panel) panel.hidden = true;
+    settingsButton?.setAttribute('aria-expanded', 'false');
     if (returnFocus?.isConnected) returnFocus.focus({preventScroll: true});
     if (choice === 'accepted') startAnalytics();
     else if (wasStarted) {
       window['disableYaCounter' + counter] = true;
       if (typeof window.ym === 'function') window.ym(counter, 'destruct');
       started = false;
+      stopGiftViews();
       if (reloadAfter) location.reload();
     }
   }
 
   // Only fixed event names and categories; never collect field values or link URLs.
   function goal(name, category) {
-    if (choice !== 'accepted' || !started || typeof window.ym !== 'function') return;
+    if (choice !== 'accepted' || !started || typeof window.ym !== 'function' ||
+        (isGiftSurface && !giftTelemetryAllowed())) return;
     const names = ['contact_click', 'project_open', 'tool_export'];
     const categories = ['telegram', 'email', 'max', 'whatsapp', 'vk', 'instagram', 'pinterest', 'phone', 'portfolio', 'print', 'download', 'copy'];
     if (!names.includes(name) || !categories.includes(category)) return;
     window.ym(counter, 'reachGoal', name, {category, page: location.pathname});
+  }
+
+  function giftGoal(name, gift) {
+    if (!giftTelemetryAllowed() || !giftsAllowed.includes(gift) || choice !== 'accepted' ||
+        !started || typeof window.ym !== 'function') return false;
+    if (!['gift_view', 'gift_demo_click', 'gift_calculator_open', 'gift_telegram_click'].includes(name)) return false;
+    window.ym(counter, 'reachGoal', name, {gift, surface: giftSurface, page: giftPath});
+    return true;
+  }
+
+  function watchGiftViews() {
+    const seen = new Set();
+    const visible = new Map();
+    const pending = new Map();
+    const modalOpen = () => onGiftCatalog && document.querySelector('dialog[open]');
+    const clear = heading => { clearTimeout(pending.get(heading)); pending.delete(heading); };
+    const reset = () => [...pending.keys()].forEach(clear);
+    const ensure = heading => {
+      const gift = visible.get(heading);
+      if (!gift || pending.has(heading) || seen.has(gift) || document.visibilityState !== 'visible' || modalOpen()) return;
+      pending.set(heading, setTimeout(() => {
+        pending.delete(heading);
+        if (visible.has(heading) && document.visibilityState === 'visible' && !modalOpen() && giftGoal('gift_view', gift)) seen.add(gift);
+      }, 750));
+    };
+    let observer;
+    if (demoGift) {
+      // The mapped, public demo itself has loaded (a background tab does not count).
+      visible.set(document.documentElement, demoGift);
+    } else if ('IntersectionObserver' in window) {
+      const giftByHeading = new Map(Object.entries(giftProducts).flatMap(([id, gift]) => {
+        const heading = document.getElementById(id)?.querySelector('h2, h3');
+        return heading ? [[heading, gift]] : [];
+      }));
+      observer = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting, intersectionRatio} of entries) {
+          if (isIntersecting && intersectionRatio >= .5) {
+            visible.set(target, giftByHeading.get(target));
+            ensure(target);
+          } else {
+            visible.delete(target);
+            clear(target);
+          }
+        }
+      }, {threshold: .5});
+      giftByHeading.forEach((gift, heading) => observer.observe(heading));
+    }
+    const visibility = () => {
+      if (document.visibilityState === 'visible') visible.forEach((gift, heading) => ensure(heading));
+      else reset();
+    };
+    document.addEventListener('visibilitychange', visibility);
+    if (onGiftCatalog) document.addEventListener('close', visibility, true);
+    visibility();
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', visibility);
+      if (onGiftCatalog) document.removeEventListener('close', visibility, true);
+      reset();
+      visible.clear();
+    };
+  }
+
+  function giftForTarget(target) {
+    if (demoGift) return demoGift;
+    if (target.closest('#gift-order-dialog')) return 'love_story';
+    for (const [id, gift] of Object.entries(giftProducts)) {
+      if (target.closest('#' + id)) return gift;
+    }
+    return 'custom_gift';
+  }
+  const externalGiftDemos = Object.freeze({
+    '/spasibo-mam/': 'envelope_card',
+    '/new-viladge/': 'kids_game'
+  });
+  function countGiftLink(event) {
+    // All canceling handlers in this site live on the element or document;
+    // only observe here, after their default-action decision.
+    if (!publicGiftSurface() || event.defaultPrevented ||
+        (event.type === 'auxclick' && event.button !== 1)) return;
+    const target = event.target.closest?.('a[href]');
+    if (!target || target.closest('.hr-analytics-panel')) return;
+    let url;
+    try {url = new URL(target.getAttribute('href'), location.href);} catch (_) {return;}
+    if (telegramHost(url)) {
+      const gift = giftForTarget(target);
+      goal('contact_click', 'telegram');
+      giftGoal('gift_telegram_click', gift);
+      return;
+    }
+    const path = url.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+    const linkedGift = url.origin === location.origin ? giftDemos[path] :
+      url.origin === 'https://prostoay-bot.github.io' ? externalGiftDemos[path] : undefined;
+    if (linkedGift && path !== giftPath) giftGoal('gift_demo_click', linkedGift);
   }
 
   function makeInterface() {
@@ -101,13 +316,17 @@
         else { panel.hidden = true; settingsButton.setAttribute('aria-expanded', 'false'); returnFocus?.focus({preventScroll:true}); }
       }
     });
+  }
+  function listenForChoiceChanges() {
     window.addEventListener('storage', event => {
       if (event.key !== storageKey && event.key !== null) return;
       const next = readChoice();
       if (next) setChoice(next);
       else {
         if (started) { window['disableYaCounter' + counter] = true; window.ym?.(counter, 'destruct'); location.reload(); return; }
-        choice = null; panel.hidden = false; settingsButton.setAttribute('aria-expanded','true');
+        choice = null;
+        if (panel) panel.hidden = false;
+        settingsButton?.setAttribute('aria-expanded','true');
       }
     });
   }
@@ -122,7 +341,11 @@
       let category;
       if (url.protocol === 'mailto:') category = 'email';
       else if (url.protocol === 'tel:') category = 'phone';
-      else if (host === 't.me' && url.pathname.toLowerCase() === '/marina_x6') category = 'telegram';
+      else if (host === 't.me' && url.pathname.toLowerCase() === '/marina_x6') {
+        // Gift Telegram links are classified once, after the calculator can cancel navigation.
+        if (isGiftSurface) return;
+        category = 'telegram';
+      }
       else if (host === 'max.ru') category = 'max';
       else if (['wa.me','api.whatsapp.com'].includes(host)) category = 'whatsapp';
       else if (['vk.ru','vk.com'].includes(host)) category = 'vk';
@@ -136,7 +359,16 @@
     else if (['copy-text','copyBtn'].includes(target.id)) goal('tool_export','copy');
   }, true);
 
-  makeInterface();
+  if (isGiftSurface) {
+    window.addEventListener('click', countGiftLink);
+    window.addEventListener('auxclick', countGiftLink);
+    document.addEventListener('hr-gift-calculator-open', event => {
+      const gift = event.detail;
+      if (['photo_calendar', 'newspaper', 'love_story'].includes(gift)) giftGoal('gift_calculator_open', gift);
+    });
+  }
+  if (!silent) makeInterface();
+  listenForChoiceChanges();
   startAnalytics();
   window.hrSiteAnalytics = Object.freeze({getChoice: () => choice});
 })();

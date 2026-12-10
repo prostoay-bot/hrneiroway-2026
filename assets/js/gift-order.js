@@ -297,10 +297,15 @@
     scrollPosition = window.scrollY;
     document.body.style.setProperty('--go-scroll-top', '-' + scrollPosition + 'px');
     document.body.classList.add('gift-order-open');
+    const wasOpen = dialog.open;
     dialog.showModal();
     fitDialog();
     dialog.querySelector('.go-body').scrollTop = 0;
     dialog.querySelector('#go-title').focus({ preventScroll: true });
+    // Emit only after the real calculator opened; never include customer selections.
+    if (id === 'love-story' && !wasOpen && dialog.open) {
+      document.dispatchEvent(new CustomEvent('hr-gift-calculator-open', {detail: 'love_story'}));
+    }
   }
   document.querySelectorAll('[data-gift-base-price]').forEach(element => {
     const gift = gifts[element.dataset.giftBasePrice];

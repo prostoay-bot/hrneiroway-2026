@@ -61,6 +61,7 @@
     options.querySelectorAll('input').forEach(input => { if (input.type === 'number') input.value = '0'; else input.checked = false; });
     refresh();
     dialog.showModal();
+    if (dialog.open) document.dispatchEvent(new CustomEvent('hr-gift-calculator-open', {detail: 'newspaper'}));
   }
   cfg.extras.forEach((option, i) => {
     if (!isPrice(option.price) || typeof option.name !== 'string') return;
