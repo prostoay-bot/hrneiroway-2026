@@ -1,0 +1,131 @@
+@font-face{font-family:TicketSans;src:url("Manrope_700Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:LetterScript;src:url("Caveat_700Bold.woff") format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}html{min-height:100%}body{margin:0;background:#e9e6d9;color:#1a1720;font:15px/1.4 system-ui,sans-serif;transition:background .25s;color-scheme:light}
+body[data-theme=grandma]{background:#e3e8dc;color:#23362a}body[data-theme=dinner]{background:#24141c;color:#f9e9d5}
+.defs{position:absolute}.nav{width:min(100% - 36px,920px);margin:auto;padding:clamp(19px,5vh,48px) 0 14px;border-bottom:1px solid #9d92819c;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav>span{font-size:11px;font-family:TicketSans,system-ui,sans-serif;font-weight:700;letter-spacing:.11em}.nav small{font-family:system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.025em}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}button{font:inherit;color:inherit;cursor:pointer}nav button{background:none;border:1px solid transparent;padding:7px 10px;border-radius:4px;font-size:12px;min-height:36px}nav button[aria-pressed=true]{border-color:currentColor;font-weight:680}
+button:focus-visible{outline:2px solid #987253;outline-offset:4px}
+main{width:min(100% - 30px,920px);margin:clamp(24px,6vh,72px) auto 0}.scene{isolation:isolate}[hidden]{display:none!important}
+h1,p{margin:0}h1{font-weight:normal}.label{font:700 .65rem/1.3 TicketSans,sans-serif;letter-spacing:.16em}.aside{text-wrap:pretty}
+.admission{position:relative;min-height:335px;display:grid;grid-template-columns:36% minmax(0,1fr) 87px;overflow:hidden;background:#f9f4e7;border:1px solid #26232b;box-shadow:0 15px 26px #18161f24;border-radius:3px}
+.stage{min-width:0;position:relative;background:#1a1628;overflow:hidden;isolation:isolate}
+.stage::after{position:absolute;inset:0;content:"";background:linear-gradient(165deg,#4525e746,#32267106 43%,#120b1d68),linear-gradient(0deg,#100f1e88,transparent 35%);pointer-events:none;mix-blend-mode:multiply}
+.stage img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:58% 20%;filter:grayscale(.64) contrast(1.14);scale:1.05}
+.stage>span{position:absolute;bottom:14px;left:14px;z-index:1;color:#f4e8f7;font:700 .65rem/1 TicketSans,sans-serif;letter-spacing:.18em;border:1px solid currentColor;padding:6px}
+.ticket-info{padding:clamp(14px,3vw,31px) clamp(14px,3.25vw,34px) 11px;min-width:0}.ticket-info .label{color:#4d4276}
+.ticket-info h1{font:700 clamp(33px,6.1vw,69px)/.91 TicketSans,system-ui,sans-serif;letter-spacing:-.085em;text-transform:uppercase;margin:14px 0 12px}
+.ticket-info .aside{font-size:14px;margin-bottom:13px}.ticket-info .reveal{text-align:left;display:block}
+.ticket-edge{position:relative;min-width:0;text-align:center;border-left:1px dashed #221e2b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#eee8dc;font:700 11px/1.25 TicketSans,sans-serif;letter-spacing:.14em}
+.ticket-edge::before,.ticket-edge::after{content:"";position:absolute;left:-9px;width:18px;height:18px;border:1px solid #26232b;background:#e9e6d9;border-radius:50%}.ticket-edge::before{top:-9px}.ticket-edge::after{bottom:-9px}
+.ticket-edge .serial{font-size:25px;line-height:1;letter-spacing:-.06em}.ticket-edge .serial span{font-size:13px}.ticket-edge small{font-size:8px;letter-spacing:.09em}.ticket-edge i{height:34px;width:39px;background:repeating-linear-gradient(90deg,#302736 0 1px,transparent 1px 2px,#302736 2px 4px,transparent 4px 7px)}
+.disclaimer,footer{color:inherit;text-align:center;font-size:.7rem;opacity:.72}.disclaimer{margin-top:9px}footer{padding:20px 0}
+.scratch{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:82px;border-radius:4px;background:#f0e8f9;color:#281850}
+.secret{opacity:0;text-align:center;line-height:1;transform:scale(.98);transition:opacity .25s,transform .3s}
+.secret strong,.secret span{display:block}.secret span{margin-top:5px;font-size:13px;line-height:1.22}
+.scratch.ready .secret{opacity:1;transform:none}.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .35s}.scratch canvas:active{cursor:grabbing}.scratch.open canvas{opacity:0;pointer-events:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#352c42;text-align:center;font:700 .76rem/1.2 TicketSans,sans-serif;letter-spacing:.09em;transition:opacity .18s}.scratch.started .overlay{opacity:0}
+.ticket-info .secret strong{font:700 clamp(27px,4.7vw,40px)/1 TicketSans,sans-serif;letter-spacing:.01em}
+.reveal{padding:8px 0;min-height:42px;border:0;background:transparent;text-decoration:underline;text-underline-offset:.2em;font-size:.75rem}
+.letter{position:relative;width:min(100%,514px);margin:auto;text-align:center;padding:28px 22px 12px;background:#fffdf5;border-radius:1px;box-shadow:0 12px 28px #38413821;isolation:isolate}
+.letter .stitch{position:absolute;inset:9px;pointer-events:none;border:1px solid #bec8af;border-radius:1px;background:radial-gradient(circle,#72866480 0 1px,transparent 1.6px) top left/22px 22px;border-bottom-color:#bcc2ad;z-index:-1;mask-image:linear-gradient(#000 0 15%,transparent 32% 69%,#000 89%)}
+.letter .label{color:#526645;margin-bottom:6px}
+.letter h1{font:700 clamp(37px,8vw,65px)/.99 LetterScript,cursive;color:#314f36;text-wrap:balance}
+.letter .aside{font-size:13px;margin:8px 0 5px;color:#495745}
+.heart{width:min(100%,276px);height:clamp(141px,32vw,206px);margin:0 auto;background:#fff3d5;color:#374b36;clip-path:url(#heart-shape)}
+.heart .secret strong{font:700 clamp(28px,6vw,42px)/.87 LetterScript,cursive;margin-top:4px}.heart .overlay{color:#4b422a;font:700 clamp(19px,4vw,27px)/1 LetterScript,cursive;letter-spacing:0}
+.signature{margin-top:4px;font:700 clamp(18px,3.9vw,26px)/1.1 LetterScript,cursive;color:#58704b}.letter .reveal{color:#405741}
+.menu{width:min(100%,570px);margin:auto;padding:13px;background:linear-gradient(140deg,#6b293c,#481c2a 65%,#371725);color:#ffecd6;border:1px solid #956956;box-shadow:0 19px 60px #1509158c}
+.menu-inner{text-align:center;border:1px solid #cda88173;position:relative;padding:18px 10px 7px}
+.menu-inner::before{position:absolute;inset:4px;content:"";border:1px solid #cda88145;pointer-events:none}
+.menu .label{color:#efd1a8;font-family:Georgia,serif}.menu .candle{width:clamp(30px,7vw,51px);height:45px;margin:3px auto -1px;color:#e4bc91;display:block}
+.menu h1{font:italic 400 clamp(41px,8.3vw,74px)/.89 Georgia,'Times New Roman',serif;letter-spacing:-.055em;color:#fff0db;text-wrap:balance}
+.menu .aside{font:italic 15px/1.35 Georgia,serif;margin:12px 0;color:#efd6bc}
+.seal{height:96px;width:min(100%,244px);margin:3px auto 0;clip-path:ellipse(49% 49%);background:#f3ddbb;color:#5d2936}
+.seal .secret strong{font:italic 400 clamp(19px,4vw,25px)/1 Georgia,serif}.seal .overlay{font:italic 400 17px/1 Georgia,serif;letter-spacing:0;color:#492a30}.menu .reveal{color:#f8dcc1}
+@media(max-width:560px){.nav{width:calc(100% - 30px);align-items:flex-start;gap:5px;padding:16px 0 8px}nav{gap:1px}nav button{padding-inline:8px;font-size:11px}main{margin-top:20px}.admission{grid-template-columns:minmax(0,1fr) 60px}.stage{grid-column:1/3;height:clamp(138px,36vw,194px);border-bottom:1px solid #1c1927}.stage img{object-position:51% 28%;scale:1}.stage>span{bottom:7px;left:7px}.ticket-edge .serial{font-size:18px}.ticket-edge{font-size:9px}.ticket-edge small{font-size:7px}.ticket-edge i{width:30px;height:25px}.ticket-info h1{margin-top:10px;font-size:clamp(30px,9vw,44px)}.ticket-info .aside{font-size:12px}.letter{padding:22px 16px 8px}.menu-inner{padding-top:11px}.menu .aside{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* The artist is the reveal, not a hint on the cover. */
+.stage-mystery{position:absolute;width:100%;height:100%;inset:0;opacity:1;transition:opacity .6s}
+.stage img{visibility:hidden;opacity:0;transition:opacity .55s;pointer-events:none}
+.admission.is-revealed .stage img{visibility:visible;opacity:1}
+.admission.is-revealed .stage-mystery{opacity:0}
+.admission .scratch:not(.open) .secret{opacity:0}
+.ticket-info,.ticket-info .aside,.ticket-info .label,.ticket-info .reveal{font-family:TicketSans,system-ui,sans-serif}
+.ticket-info .aside{font-size:13px}
+.letter,.letter .label,.letter .aside,.letter .reveal{font-family:LetterScript,cursive}
+.letter .label{font-size:1.07rem;letter-spacing:.08em}
+.letter .aside{font-size:clamp(17px,4.4vw,21px);line-height:1.12}
+.letter .reveal{font-size:1rem;text-decoration-thickness:1px}
+.menu{width:min(100%,878px);padding:0;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);min-height:420px;overflow:hidden}
+.menu,.menu .label,.menu .reveal,.menu .secret span{font-family:Georgia,'Times New Roman',serif}
+.dinner-photo{margin:0;min-width:0;position:relative;isolation:isolate;overflow:hidden;min-height:100%;background:#352017}
+.dinner-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2a1421a3,transparent 29%,transparent 80%,#3f241731);pointer-events:none}
+.dinner-photo img{position:absolute;width:102%;height:154%;left:-1%;top:-25%;object-fit:cover;object-position:50% 63%}
+.dinner-photo figcaption{position:absolute;z-index:1;bottom:15px;left:15px;font:400 10px/1 Georgia,serif;letter-spacing:.17em;color:#ffe9cd;text-shadow:0 1px 3px #24151d}
+.menu-inner{display:grid;align-content:center;margin:11px;padding:21px 15px 7px}.menu-inner::before{inset:4px}
+.menu h1{font-size:clamp(40px,6vw,72px)}.menu .candle{height:34px;margin:3px auto 0}.menu .aside{margin:12px 0 11px}
+@media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr);min-height:0}.dinner-photo{height:clamp(144px,47vw,220px);min-height:0}.dinner-photo img{height:135%;top:-17%;object-position:50% 71%}.dinner-photo figcaption{bottom:9px;left:9px}.menu-inner{margin:7px;padding:12px 10px 2px}.menu .candle{height:28px}.menu .seal{height:80px;min-height:0}.menu h1{font-size:clamp(38px,10vw,53px)}.menu .aside{margin:7px 0}.ticket-info .aside{font-size:12px}}
+
+@font-face{font-family:LuckyPrata;src:url("Prata-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+body[data-theme=concert]{background:#171619;color:#eee4d1}
+
+.concert-gift{text-align:center}
+.concert-scratch{display:block;position:relative;border:1px solid #977b4d;border-radius:5px;background:#111013;box-shadow:0 20px 50px #0006; --gold:#ecd39e}
+.concert-scratch .concert-underlay{width:100%;text-align:left;transform:none;transition:none;color:var(--gold)}
+.concert-scratch .admission{border:0;box-shadow:none;border-radius:0;background:#141216}
+.concert-scratch canvas{z-index:1}
+.concert-scratch .stage{background:#0d0c0e}
+.concert-scratch .stage img{visibility:visible;opacity:1;scale:1;object-position:55% 26%;filter:grayscale(.72) contrast(1.07)}
+.concert-scratch .stage::after{background:linear-gradient(90deg,transparent 68%,#14121668),linear-gradient(0deg,#15101575,transparent 40%)}
+.concert-scratch .ticket-info{align-self:center;padding-block:27px}
+.concert-scratch .ticket-info .label{color:#d5bc88;letter-spacing:.14em}
+.concert-scratch .ticket-info h1{color:var(--gold);font:400 clamp(45px,8vw,90px)/1.13 LuckyPrata,serif;letter-spacing:0;margin:13px 0 6px;text-transform:uppercase}
+.concert-scratch .concert-line{font:400 clamp(16px,3vw,26px)/1.3 LuckyPrata,serif;color:#f4deb1;margin:0 0 10px}
+.concert-scratch .aside{margin:0;color:#d4bfa0}
+.concert-scratch .ticket-edge{color:#d5bc88;background:#211b17;border-color:#c5a66b90}
+.concert-scratch .ticket-edge span{margin:0;font-size:inherit;line-height:inherit}
+.concert-scratch .ticket-edge .serial{font-size:21px}
+.concert-scratch .ticket-edge .serial span{display:inline;font-size:.7em}
+.concert-scratch .ticket-edge::before,.concert-scratch .ticket-edge::after{background:#171619;border-color:#9b814d}
+.concert-cover{z-index:2;align-content:center;justify-items:center;gap:10px;padding:15px;color:#ebd39d;font-weight:400}
+.concert-cover::before{content:"";position:absolute;inset:9px;border:1px solid #caa4627a;border-radius:2px;box-shadow:inset 0 0 0 4px #16131760,inset 0 0 0 5px #d5b87a26}
+.cover-diamond{font-size:28px;line-height:1;color:#d6b778}
+.cover-title{font:400 clamp(25px,6vw,61px)/1.15 LuckyPrata,serif;letter-spacing:.10em;text-transform:uppercase}
+.cover-hint{font:700 12px/1.25 TicketSans,sans-serif;color:#e4c68f;letter-spacing:.06em;margin-top:4px}
+@media(max-width:560px){
+ .concert-scratch .ticket-info{padding:20px 13px}
+ .concert-scratch .ticket-info .label{font-size:9px;letter-spacing:.08em}
+ .concert-scratch .ticket-info h1{font-size:clamp(34px,11vw,52px);margin:8px 0 3px}
+ .concert-scratch .ticket-edge .serial{font-size:17px}
+ .concert-cover{gap:10px}
+}
+
+/* The keepsake appears below the message only when the heart is opened. */
+.letter-photo{display:none;width:min(100%,244px);margin:9px auto 13px;padding:7px 7px 14px;background:#fffef9;border:1px solid #dedbcf;box-shadow:0 5px 12px #34442a26}
+.letter.is-revealed .letter-photo{display:block}
+.ultrasound-frame{overflow:hidden;position:relative;aspect-ratio:393/276;background:#121212}
+.ultrasound-frame img{position:absolute;width:122.65%;height:auto;max-width:none;left:-12.21%;top:-6.52%;display:block}
+
+.dinner-gift{width:min(100%,878px);margin:auto;text-align:center}
+.dinner-scratch{display:block;border-radius:4px;--dinner-cover-color:#E10600;background:#532637;color:#fff0db;box-shadow:0 16px 48px #15091560}
+.dinner-underlay{width:100%;transform:none;transition:none}
+.dinner-underlay .menu{border-radius:4px;width:100%;box-shadow:none;min-height:370px}
+.dinner-scratch canvas{z-index:1}
+.dinner-cover{z-index:2;background:var(--dinner-cover-color);align-content:center;justify-items:center;gap:22px;color:#fff0db;font-family:Georgia,serif;font-weight:400;padding:20px}
+.dinner-cover-title{font:italic 400 clamp(42px,8.4vw,83px)/.94 Georgia,serif;letter-spacing:-.055em}
+.dinner-cover-hint{font:italic 400 clamp(15px,2.3vw,20px)/1.25 Georgia,serif;letter-spacing:.01em;color:#fff8ef}
+.dinner-details{display:grid;justify-content:center;gap:12px;margin:clamp(18px,3vw,30px) 0 3px}
+.dinner-details div{display:grid;gap:4px}
+.dinner-details dt{font:400 10px/1.2 Georgia,serif;letter-spacing:.17em;text-transform:uppercase;color:#e6bea2}
+.dinner-details dd{margin:0;font:400 clamp(16px,2.5vw,21px)/1.2 Georgia,serif}
+.dinner-gift .reveal{font-family:Georgia,serif;color:#e3c6b6}
+@media(max-width:560px){.dinner-underlay .menu{min-height:0}.dinner-underlay .menu-inner{padding:19px 10px 15px}.dinner-details{gap:9px;margin-top:13px}.dinner-cover{gap:17px}}
+.dinner-scratch.ready .dinner-cover,.dinner-scratch.open .dinner-cover{opacity:0}
+.scratch-chip{position:absolute;z-index:3;width:4px;height:3px;border-radius:1px;pointer-events:none}
+
+.concert-scratch{background:#000}
+
+.concert-scratch:not(.open){border-color:#7b7d7f75}.concert-cover::before{content:none}
+
+.ultrasound-frame{aspect-ratio:372/265}.ultrasound-frame img{position:static;width:100%;height:auto}
