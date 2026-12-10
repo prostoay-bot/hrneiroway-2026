@@ -72,7 +72,7 @@
 #scratch-gifts .options label{min-height:44px}}
 @media(prefers-reduced-motion:reduce){
 #scratch-gifts *{transition:none!important}}
-#scratch-gifts .custom{background:#59654b;color:#fffdf9}
+#scratch-gifts .custom{background:#70866A;color:#fffdf9}
 #scratch-gifts .custom>div .kicker,#scratch-gifts .custom>div>p:last-child{color:#fffdf9}
 #scratch-gifts .custom .options{color:var(--ink)}
 #scratch-gifts .custom summary:focus-visible{outline-color:#fffdf9}
@@ -320,3 +320,17 @@
 
 /* Leave air above the new section when opening its direct link. */
 #scratch-gifts{scroll-margin-top:24px}
+#scratch-gifts .album-route .folder-button{text-decoration:none}
+#scratch-gifts .album-route .folder-pocket{gap:8px}
+#scratch-gifts .pocket-open{font:500 13px/1.35 Onest,system-ui,sans-serif;color:#0A3428;text-decoration:underline;text-underline-offset:3px}
+#scratch-gifts .folder-button:hover .pocket-open{color:#660810}
+#scratch-gifts .scratch-modal{padding:0;border:1px solid #70866A6b;border-radius:11px;background:#FFFDF9;color:#0A3428;width:min(950px,calc(100% - 28px));max-height:calc(100dvh - 24px);max-width:none;box-shadow:0 20px 85px #0A342852}
+#scratch-gifts .scratch-modal::backdrop{background:rgba(0,0,0,.60)}
+#scratch-gifts .scratch-modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:8px 16px;width:100%;border-bottom:1px solid #70866A45;color:#0A3428}
+#scratch-gifts .scratch-modal-head h3{margin:0;font:400 clamp(21px,4vw,29px)/1.05 Forum,Georgia,serif;letter-spacing:0}
+#scratch-gifts #scratch-modal-close{width:44px;height:44px;flex:none;border:0;background:none;font:28px/1 Onest,system-ui,sans-serif;color:#0A3428}
+#scratch-gifts #scratch-modal-frame{width:100%;display:block;border:0;height:min(var(--scratch-frame-height,430px),calc(100dvh - 146px));background:#FFFDF9}
+#scratch-gifts .scratch-modal-actions{padding:8px 14px;display:flex;justify-content:center;border-top:1px solid #70866A45}
+#scratch-gifts #scratch-modal-order{display:inline-grid;align-content:center;min-height:40px;padding:7px 14px;border-radius:5px;background:#660810;color:#FFFDF9;text-decoration:none;font:600 13px/1.2 Onest,system-ui,sans-serif}
+#scratch-gifts .scratch-modal :focus-visible{outline:2px solid #660810;outline-offset:3px}
+@media(min-width:900px){#scratch-gifts .album-route{max-width:954px;column-gap:19%}}

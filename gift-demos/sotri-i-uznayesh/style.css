@@ -129,3 +129,10 @@ body[data-theme=concert]{background:#171619;color:#eee4d1}
 .concert-scratch:not(.open){border-color:#7b7d7f75}.concert-cover::before{content:none}
 
 .ultrasound-frame{aspect-ratio:372/265}.ultrasound-frame img{position:static;width:100%;height:auto}
+.scratch-embedded header,.scratch-embedded footer{display:none}
+.scratch-embedded main{width:min(100% - 24px,920px);margin:0 auto;padding:12px 0 8px}
+.scratch-embedded .menu{box-shadow:none}
+.scratch-embedded .letter{box-shadow:none}
+.scratch-embedded .disclaimer{margin-top:5px}
+body.scratch-embedded[data-theme]{background:#FAF8F4;color:#0A3428}
+.scratch-embedded .dinner-gift .reveal{color:#0A3428}
