@@ -1,0 +1,30 @@
+name: Update sitemap dates
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'sitemap.xml', '.github/scripts/lastmod.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sitemap-main
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: python3 -I .github/scripts/lastmod.py
+      - name: Commit only changed dates
+        run: |
+          if git diff --quiet -- sitemap.xml; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sitemap.xml
+          git commit -m "Update sitemap dates from page history"
+          git push origin HEAD:main
