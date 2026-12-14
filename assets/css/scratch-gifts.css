@@ -225,7 +225,7 @@
 #scratch-gifts .album-route .pocket-cta{color:#0A3428;justify-content:flex-start;min-height:34px}
 #scratch-gifts .album-route .price-collage{grid-area:3/2;align-self:end;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.74fr);gap:8px;margin:0 0 20px;padding:14px 11px;background:#FFFDF9;border:1px solid #70866A40;box-shadow:3px 7px 13px #0A34280e;transform:rotate(3deg)}
 #scratch-gifts .album-route .price-collage div>p{color:#0A3428}
-#scratch-gifts .custom{background:#70866A;color:#0A3428}
+#scratch-gifts .custom{background:#83987D;color:#0A3428}
 #scratch-gifts .custom>div .kicker,#scratch-gifts .custom>div>p:last-child,#scratch-gifts.feature .custom h2{color:#071E17}
 #scratch-gifts .custom-copy{border-color:#0A342878}
 @media(max-width:650px){

@@ -180,12 +180,12 @@
     window.gsap.fromTo(
       item,
       {
-        autoAlpha: 0,
+        opacity: 0,
         y: isHeroItem ? 26 : 54,
         x: horizontalOffset
       },
       {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         x: 0,
         duration: isHeroItem ? 1 : 0.9,
