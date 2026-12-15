@@ -467,5 +467,14 @@ body.shop-active{margin:0;padding:0;display:flex;flex-direction:column}body.shop
   </div>
 </section></main>
 <footer><a href="/">HRNEIROWAY</a><span>Сделано Мариной Голяевой · для ваших историй</span><a href="/privacy.html">Конфиденциальность</a></footer>
-<div id="shop-view" hidden></div><a id="shop-return" href="#vybrat-podarok">← К подаркам</a><script src="./studio-27.js"></script></body></html>
+<div id="shop-view" hidden></div><a id="shop-return" href="#vybrat-podarok">← К подаркам</a><script src="./studio-27.js"></script><template id="calendar-covers"><style>
+article .rows:has(a[href^="#fotokalendar/photo/"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 20px}
+article .row[href^="#fotokalendar/photo/"]{font-size:0;gap:0;justify-content:center;padding:5px;border:1px solid transparent;border-radius:12px;background:var(--wash)}
+article .row[href^="#fotokalendar/photo/"]:after{display:none}
+article .row[href^="#fotokalendar/photo/"][aria-current=true]{border-color:#660810}
+article .row[href^="#fotokalendar/photo/"] .preview{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+article .listTitle:has(+a.full){display:none}
+article .listTitle+a.full{padding-top:48px}
+</style></template>
+<script>document.getElementById('shop-view').shadowRoot?.append(document.getElementById('calendar-covers').content.cloneNode(true))</script></body></html>
 
