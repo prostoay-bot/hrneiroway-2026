@@ -215,6 +215,27 @@ body:has(.kasper-helper__toggle[aria-expanded="true"]) .site-back-to-top { visib
 }
 body .site-back-to-top[data-avoid-content],
 body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: none; }
+.hero .portrait-experience-mobile { display: none; }
+@media (max-width: 520px) {
+  .hero .portrait-caption__experience { display: none; }
+  .hero .portrait-experience-mobile {
+    position: absolute;
+    z-index: 9;
+    top: 136px;
+    left: 22px;
+    right: 192px;
+    height: 212px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--accent-wine);
+    font: 800 clamp(14px, 4vw, 18px)/1.35 var(--sans);
+    text-align: center;
+  }
+}
+@media (max-width: 360px) {
+  .hero .portrait-experience-mobile { height: 170px; }
+}
     </style>
     <link rel="stylesheet" href="/assets/css/site-analytics.css?v=20261103a">
   <script src="/assets/js/site-analytics.js?v=20261207-seo-stage-one" defer></script>
@@ -344,6 +365,7 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
         <div class="portrait portrait--main">
           <img src="assets/images/optimized/marina-portrait-6dc0e23-960.webp" srcset="assets/images/optimized/marina-portrait-6dc0e23-640.webp 640w, assets/images/optimized/marina-portrait-6dc0e23-960.webp 960w" sizes="(max-width: 520px) 154px, (max-width: 1100px) 198px, 326px" alt="Марина Голяева — HR-эксперт и дизайнер HRNEIROWAY" width="960" height="1129" decoding="async" loading="eager" fetchpriority="high">
         </div>
+        <p class="portrait-experience-mobile">17+ лет в&nbsp;HR</p>
         <div class="portrait-caption">
           <p><span style="white-space: nowrap">Я Марина Голяева.</span></p>
           <p>Создаю презентации, гайды и&nbsp;сайты для&nbsp;компаний и&nbsp;экспертов.</p>
@@ -1203,7 +1225,7 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script src="./script.js?v=20261207-home-gifts-final"></script>
+    <script src="./script.js?v=20261215-home-hero"></script>
     <script src="/assets/js/site-back-to-top.js?v=20261109" defer></script>
 </body>
 </html>
