@@ -85,7 +85,7 @@ if (kasperHelper && kasperHelperToggle) {
     kasperHelper.hidden = helperDismissed;
     // The launcher must not obscure either hero action on short screens.
     const hero = document.querySelector(".hero");
-    if (hero && document.querySelector(".home-gifts")) {
+    if (hero?.querySelector(".hero-cta--gift")) {
       const updateLauncher = () => {
         const pastHero = hero.getBoundingClientRect().bottom <= 0;
         document.body.classList.toggle("home-gifts-past-hero", pastHero);
@@ -95,7 +95,7 @@ if (kasperHelper && kasperHelperToggle) {
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(updateLauncher).observe(hero);
         const gifts = document.querySelector(".home-gifts");
-        new IntersectionObserver(([entry]) => {
+        if (gifts) new IntersectionObserver(([entry]) => {
           document.body.classList.toggle("home-gifts-in-view", entry.isIntersecting);
         }).observe(gifts);
       } else {
@@ -898,7 +898,7 @@ if (diagnosticBook) {
 }
 
 /* Keep the floating shortcuts out of the way of readable content on the homepage. */
-if (document.querySelector(".home-gifts") && "IntersectionObserver" in window) {
+if (document.querySelector(".hero .hero-cta--gift") && "IntersectionObserver" in window) {
   const nearby = new Set();
   const interactive = "a[href], button, summary, input, select, textarea, video, iframe, [role=button], [contenteditable]";
   const textBlocks = "h1,h2,h3,h4,h5,h6,p,li,figcaption,dt,dd,.label,.service-card__number";
