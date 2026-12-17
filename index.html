@@ -26,221 +26,8 @@
    <meta name="twitter:description" content="Создаю презентации, гайды, инструкции и сайты для бизнеса: от структуры и текста до готового оформления.">
    <meta name="twitter:image" content="https://hrneiroway.ru/assets/images/og-stage-one/home.jpg">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Forum&family=Onest:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    >
-    <link rel="stylesheet" href="./styles.css?v=20261116-mobile-2">
-    <style id="home-gifts-styles">
-/* The gift collection is a secondary route from the business-first homepage. */
-.site-nav .site-nav__gifts { color: var(--accent-wine); }
-@media (min-width: 761px) and (max-width: 1040px) {
-  .site-header { gap: clamp(12px, 2.3vw, 24px); }
-  .site-header .site-nav { gap: clamp(8px, 1.65vw, 17px); }
-}
-.hero-actions {
-  position: absolute;
-  z-index: 14;
-  right: max(44px, calc(23.5% - 250px));
-  bottom: 18.2%;
-  display: flex;
-  gap: 12px;
-}
-.hero .hero-actions .hero-cta {
-  position: static !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding-inline: clamp(12px, 2vw, 28px);
-}
-.hero .hero-actions .hero-cta--gift {
-  min-width: 190px;
-  border-color: var(--accent-wine);
-  background: var(--bg);
-  color: var(--accent-wine);
-  box-shadow: none;
-}
-.hero .hero-actions .hero-cta--gift:hover { background: var(--accent-wine); color: #fff; }
-@media (max-width: 1100px) {
-  .hero-actions { position: relative; inset: auto; width: fit-content; max-width: 100%; margin-top: 26px; }
-  .hero .hero-actions .hero-cta { min-width: 174px; }
-}
-@media (max-width: 520px) {
-  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); width: 100%; gap: 8px; margin-top: 27px; }
-  .hero .hero-actions .hero-cta { min-width: 0; padding-inline: 4px; font-size: clamp(10px, 2.8vw, 12px); }
-}
-.home-gifts { padding: clamp(32px, 5vw, 74px) clamp(20px, 5.5vw, 88px); color: var(--emerald); }
-.home-gifts__inner {
-  display: grid;
-  grid-template-columns: minmax(0,.8fr) minmax(0,1.6fr);
-  grid-template-areas: "intro examples" "action examples";
-  align-items: end;
-  column-gap: clamp(21px,4.8vw,76px);
-  row-gap: 20px;
-  width: min(100%,1320px);
-  margin-inline: auto;
-  padding-block: clamp(25px,4vw,52px);
-  border-block: 1px solid var(--line);
-}
-.home-gifts__intro { grid-area: intro; }
-.home-gifts__eyebrow {
-  margin: 0 0 13px;
-  color: var(--accent-wine);
-  font: 700 10px/1.4 var(--sans);
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-.home-gifts h2 {
-  margin: 0;
-  max-width: none;
-  text-wrap: balance;
-  font: 400 clamp(38px,4.1vw,64px)/.98 var(--serif);
-  letter-spacing: -.035em;
-}
-.home-gifts__lead { max-width: 38ch; margin: 14px 0 0; font: 400 14px/1.6 var(--sans); text-wrap: pretty; }
-.home-gifts__examples {
-  grid-area: examples;
-  align-self: center;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: clamp(9px,1.5vw,23px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.home-gifts__sample { display: grid; margin: 0; gap: 9px; }
-.home-gifts__photo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.24;
-  position: relative;
-}
-.home-gifts__photo img {
-  display: block; position: absolute; inset: 0; margin: auto;
-  width: auto; height: auto; max-width: 100%; max-height: 100%;
-  box-shadow: 0 9px 23px rgba(10,52,40,.13), 0 2px 5px rgba(10,52,40,.08);
-}
-.home-gifts__example-link {
-  display: block; color: inherit; text-decoration: none;
-}
-.home-gifts__example-link:hover figcaption span { color: var(--accent-wine); text-decoration: underline; text-underline-offset: .2em; }
-.home-gifts__example-link:focus-visible { outline: 2px solid var(--accent-wine); outline-offset: 5px; border-radius: 3px; }
-.home-gifts__sample figcaption { display: grid; gap: 4px; font: 500 13px/1.35 var(--sans); text-wrap: pretty; }
-.home-gifts__sample strong { color: var(--accent-wine); font: 700 13px/1.35 var(--sans); }
-.home-gifts__action {
-  grid-area: action;
-  justify-self: start;
-  align-self: start;
-  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-  min-height: 44px; padding: 0 18px;
-  border: 1px solid var(--accent-wine); border-radius: 14px;
-  background: var(--accent-wine); color: #fff;
-  font: 650 13px/1.2 var(--sans); text-decoration: none;
-}
-.home-gifts__action:hover { background: var(--bg); color: var(--accent-wine); }
-.home-gifts__action:focus-visible,.hero-actions a:focus-visible,.site-nav__gifts:focus-visible {
-  outline: 2px solid var(--accent-wine); outline-offset: 4px;
-}
-@media (max-width: 820px) {
-  .home-gifts__inner { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "examples" "action"; }
-  .home-gifts h2 { max-width: none; text-wrap: balance; }
-  .home-gifts__lead { max-width: 47ch; }
-}
-@media (max-width: 520px) {
-  .home-gifts__examples { grid-template-columns: minmax(0,1fr); gap: 9px; }
-  .home-gifts__sample { grid-template-columns: 104px minmax(0,1fr); align-items: center; gap: 12px; }
-  .home-gifts__sample figcaption { font-size: 14px; }
-  .home-gifts__action { width: auto; }
-}
-/* Keep the two actions near the heading instead of below the floating work sample. */
-@media (min-width: 521px) and (max-width: 1100px) {
-  .hero .photo-slot--right {
-    position: absolute;
-    inset: 158px auto auto clamp(25px, 7vw, 75px);
-    width: clamp(128px,22vw,185px);
-    margin: 0;
-  }
-  .hero .hero-copy .hero-title-main { font-size: clamp(34px,5.3vw,54px); }
-  .hero .hero-actions { margin-top: 21px; }
-  .hero .portrait-caption { margin-top: 372px; }
-}
-.hero .portrait-caption p:not(.portrait-caption__experience) { text-wrap: balance; }
-.hero .portrait-caption .portrait-caption__gifts { margin-top: 8px; }
-@media (min-width: 1101px) {
-  .hero .portrait-caption {
-    right: clamp(38px,3.05vw,58px);
-    top: 12%;
-    width: auto;
-    max-width: 465px;
-  }
-}
-@media (min-width: 900px) and (max-width: 1100px) {
-  .hero .portrait-caption { margin-top: 396px; }
-}
-@media (max-width: 360px) {
-  .hero .portrait--main { height: 170px; }
-  .hero .portrait-caption { margin-top: 302px; }
-  .hero .hero-copy { margin-top: 20px; }
-  .hero .hero-actions { margin-top: 20px; }
-}
-/* Replace the old dependency on the retired .cookies-accepted flag on this page. */
-body.home-gifts-past-hero:not(:has(.hr-analytics-panel:not([hidden]))):not(:has(.site-menu-toggle[aria-expanded="true"])) > .kasper-helper:not([hidden]) {
-  display: block !important;
-}
-body:has(.kasper-helper__toggle[aria-expanded="true"]) .site-back-to-top { visibility: hidden; }
-
-@media (min-width: 1101px) {
-  .hero .hero-actions .hero-cta { width: 226px !important; }
-}
-@media (min-width: 761px) and (max-width: 1100px) {
-  .hero .hero-actions .hero-cta { width: 174px !important; }
-}
-@media (max-width: 600px) {
-  body.home-gifts-in-view .site-back-to-top,
-  body.home-gifts-in-view > .kasper-helper { visibility: hidden; }
-}
-/* Mask only the 115 px margins baked into each side of the newspaper preview. */
-.home-gifts__crop {
-  position: absolute; inset: 0; margin: auto; width: 94.08%; height: auto;
-  aspect-ratio: 7 / 6; align-self: center; overflow: hidden;
-  box-shadow: 0 9px 23px rgba(10,52,40,.13), 0 2px 5px rgba(10,52,40,.08);
-}
-.home-gifts__crop img {
-  inset: 0 auto 0 50%; transform: translateX(-50%);
-  width: calc(100% * 1280 / 1050); max-width: none; box-shadow: none;
-}
-@media (max-width: 760px) {
-  [aria-labelledby="services-gifts-title"] .service-card__image { object-position: 88% center; }
-}
-body .site-back-to-top[data-avoid-content],
-body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: none; }
-.hero .portrait-experience-mobile { display: none; }
-@media (max-width: 520px) {
-  .hero .portrait-caption__experience { display: none; }
-  .hero .portrait-experience-mobile {
-    position: absolute;
-    z-index: 9;
-    top: 136px;
-    left: 22px;
-    right: 192px;
-    height: 212px;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    color: var(--accent-wine);
-    font: 800 clamp(14px, 4vw, 18px)/1.35 var(--sans);
-    text-align: center;
-  }
-}
-@media (max-width: 360px) {
-  .hero .portrait-experience-mobile { height: 170px; }
-}
-    </style>
     <link rel="stylesheet" href="/assets/css/site-analytics.css?v=20261103a">
   <script src="/assets/js/site-analytics.js?v=20261207-seo-stage-one" defer></script>
-  <link rel="stylesheet" href="/assets/css/site-typography.css?v=20261103a">
-  <script src="/assets/js/site-typography.js?v=20261103a" defer></script>
   <meta property="og:site_name" content="HRNEIROWAY">
   <meta property="og:image:alt" content="Примеры работ HRNEIROWAY: welcome book и дизайн сайта">
   <meta name="twitter:image:alt" content="Примеры работ HRNEIROWAY: welcome book и дизайн сайта">
@@ -304,444 +91,44 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/css/site-back-to-top.css?v=20261109">
-
-    <style id="hero-service-links">
-    @media (min-width: 769px) {
-      .hero .hero-tags--links {
-        display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center;
-        justify-content: flex-start; gap: 7px; height: auto;
-      }
-      .hero-tags__row { display: contents; }
-      .hero-tags--links a {
-        display: inline-flex; align-items: center; justify-content: center;
-        box-sizing: border-box; min-height: 35px; padding: 7px 7px;
-        border: 1px solid rgba(10,52,40,.14); border-radius: 9px;
-        color: var(--emerald); background: rgba(255,255,255,.35);
-        box-shadow: 0 8px 19px rgba(60,43,30,.045);
-        font: 700 clamp(11px,.82vw,13px)/1.2 var(--sans);
-        text-align: center; text-decoration: none; white-space: nowrap;
-      }
-      .hero-tags--links a:hover { border-color: var(--emerald); background: rgba(255,255,255,.72); }
-      .hero-tags--links a:focus-visible { outline: 2px solid var(--accent-wine); outline-offset: 2px; }
-    }
-    @media (min-width: 1101px) {
-      .hero .hero-tags--links { width: clamp(280px,calc(82vw - 600px),590px); bottom: 7.4%; }
-    }
-    @media (min-width: 1380px) {
-      .hero-tags__row { display: flex; flex: 0 0 100%; gap: 7px; flex-wrap: wrap; }
-    }
-    @media (min-width: 769px) and (max-width: 1100px) {
-      .hero .hero-tags--links { margin-top: 22px; }
-      .hero-tags--links a { min-height: 44px; }
-    }
-    </style>
-  </head>
-  <body>
-    <main>
-      <section class="hero" id="top" aria-labelledby="hero-title">
-       <header class="site-header" aria-label="Главная навигация">
-  <div class="site-header-row">
-    <a class="site-logo" href="/" aria-label="HRNEIROWAY — на главную">
-      <img class="brand-logo-img" src="assets/images/optimized/hrneiroway-logo-b879496-600.webp" srcset="assets/images/optimized/hrneiroway-logo-b879496-480.webp 480w, assets/images/optimized/hrneiroway-logo-b879496-600.webp 600w" sizes="240px" alt="HRNEIROWAY" width="600" height="114" decoding="async" loading="eager">
-    </a>
-
-    <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
-      <span class="burger-icon" aria-hidden="true"></span>
-    </button>
-  </div>
-
-  <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
-    <a href="/#top">Главная</a>
-    <a href="/#services">Услуги</a>
-    <a class="site-nav__gifts" href="/personalnye-podarki/">Подарки</a>
-    <a href="/#about">Обо мне</a>
-    <a href="/oformlenie-dlya-vas.html#reviews">Отзывы</a>
-    <a href="/#useful">Полезное</a>
-    <a href="/#contacts">Контакты</a>
-  </nav>
-</header>
-
-        <div class="portrait portrait--main">
-          <img src="assets/images/optimized/marina-portrait-6dc0e23-960.webp" srcset="assets/images/optimized/marina-portrait-6dc0e23-640.webp 640w, assets/images/optimized/marina-portrait-6dc0e23-960.webp 960w" sizes="(max-width: 520px) 154px, (max-width: 1100px) 198px, 326px" alt="Марина Голяева — HR-эксперт и дизайнер HRNEIROWAY" width="960" height="1129" decoding="async" loading="eager" fetchpriority="high">
-        </div>
-        <p class="portrait-experience-mobile">17+ лет в&nbsp;HR</p>
-        <div class="portrait-caption">
-          <p><span style="white-space: nowrap">Я Марина Голяева.</span></p>
-          <p>Создаю презентации, гайды и&nbsp;сайты для&nbsp;компаний и&nbsp;экспертов.</p>
-          <p class="portrait-caption__gifts">А&nbsp;ещё я&nbsp;делаю персональные подарки и&nbsp;истории для&nbsp;тех, кого хочется&nbsp;удивить.</p>
-          <p class="portrait-caption__experience">17+ лет в&nbsp;HR</p>
-        </div>
-
-        <div class="photo-slot photo-slot--right" aria-label="Welcome book и HR-материалы">
-          <img src="assets/images/optimized/design-green-mood-d0d6ced-960.webp" srcset="assets/images/optimized/design-green-mood-d0d6ced-640.webp 640w, assets/images/optimized/design-green-mood-d0d6ced-960.webp 960w" sizes="(max-width: 760px) 220px, 310px" alt="Welcome book и визуальная система HRNEIROWAY" width="960" height="1200" decoding="async" loading="eager">
-        </div>
-
-        <div class="photo-slot photo-slot--left" aria-label="Марина за рабочим столом HRNEIROWAY">
-          <img src="assets/images/optimized/marina-workspace-4779536-960.webp" srcset="assets/images/optimized/marina-workspace-4779536-480.webp 480w, assets/images/optimized/marina-workspace-4779536-960.webp 941w" sizes="170px" alt="Марина работает с welcome book и HR-материалами" width="941" height="1672" decoding="async" loading="eager">
-        </div>
-
-        <div class="hero-copy">
-          <h1 id="hero-title">
-            <span class="hero-title-main"><span class="clarity-word">Дизайн презентаций,</span></span>
-            <span class="hero-title-main">гайдов и сайтов</span>
-            <span class="hero-title-main">для бизнеса</span>
-          </h1>
-          <p class="hero-subtitle">
-            <span>Делаю сложное —</span>
-            <span class="script-accent">понятным</span>
-          </p>
-        </div>
-
-        <nav class="hero-tags hero-tags--links" aria-label="Быстрые ссылки на услуги">
-          <div class="hero-tags__row">
-            <a href="/materials-for-business.html#office-instructions">Инструкции</a>
-            <a href="/oformlenie-dlya-vas.html#service-1">Гайды</a>
-            <a href="/oformlenie-dlya-vas.html#service-4">Презентации</a>
-            <a href="/hr-guides.html#materials">Базы знаний</a>
-          </div>
-          <div class="hero-tags__row">
-            <a href="/internal-communications.html">Внутренние коммуникации</a>
-            <a href="/hr-guides.html">Адаптация</a>
-            <a href="/hr-automation.html">Автоматизация</a>
-            <a href="/websites.html">Сайты</a>
-          </div>
-          <div class="hero-tags__row">
-            <a href="/personalnye-podarki/">Персональные подарки</a>
-            <a href="/oformlenie-dlya-vas.html#directions">Оформление соцсетей</a>
-            <a href="/neurophoto.html">Нейрофотосессия</a>
-          </div>
-        </nav>
-
-        <div class="hero-actions">
-          <a class="hero-cta" href="/#contacts" aria-label="Перейти к контактам">Обсудить проект</a>
-          <a class="hero-cta hero-cta--gift" href="/personalnye-podarki/">Выбрать подарок</a>
-        </div>
-
-        <div class="editorial-line line-one" aria-hidden="true"></div>
-        <div class="editorial-line line-two" aria-hidden="true"></div>
-        <div class="bookmark" aria-hidden="true"></div>
-      </section>
-
-      <section class="familiar" aria-labelledby="familiar-title">
-        <div class="familiar__intro">
-          <div class="familiar__heading">
-            <p class="familiar__script" aria-hidden="true">Знакомо?</p>
-            <h2 id="familiar-title">Материалы есть, но ими никто не пользуется</h2>
-          </div>
-        </div>
-
-        <div class="familiar__body">
-          <figure class="familiar__visual">
-            <img
-              src="assets/images/optimized/familiar-system-2c5ac2c-1200.webp"
-              srcset="assets/images/optimized/familiar-system-2c5ac2c-640.webp 640w, assets/images/optimized/familiar-system-2c5ac2c-1200.webp 1071w"
-              sizes="(max-width: 720px) 80vw, 410px"
-              alt="Женщина в бордовом костюме держит раскрытый документ с фразой о системном подходе"
-              width="1071" height="1468" decoding="async" loading="lazy">
-          </figure>
-
-          <div class="familiar__content">
-            <ol class="familiar__list">
-              <li>Сотрудники задают одни и те же вопросы</li>
-              <li>Инструкции никто не открывает</li>
-              <li>Презентации перегружены текстом</li>
-              <li>Новички долго разбираются в работе</li>
-              <li>Важная информация теряется в чатах</li>
-              <li>Клиенты не понимают ваши услуги</li>
-              <li>Процессы есть, но ими неудобно пользоваться</li>
-              <li>Материалы выглядят несистемно</li>
-            </ol>
-          </div>
-        </div>
-
-        <p class="familiar__statement">Я помогаю превращать хаос в понятную систему</p>
-      </section>
-
-      <section class="clarity-frame" aria-labelledby="clarity-frame-title">
-        <span class="clarity-frame__bracket clarity-frame__bracket--left" aria-hidden="true"></span>
-
-        <div class="clarity-frame__content">
-          <h2 id="clarity-frame-title">Информация должна работать</h2>
-          <p>Я делаю так, чтобы она приносила пользу вашему бизнесу</p>
-        </div>
-
-        <span class="clarity-frame__bracket clarity-frame__bracket--right" aria-hidden="true"></span>
-      </section>
-
-      <section class="services" id="services" aria-labelledby="services-title">
-        <header class="services__header">
-          <div class="services__marker">
-            <span>[03]</span>
-            <p>Услуги</p>
-          </div>
-
-          <div class="services__intro">
-            <h2 id="services-title">Я могу сделать</h2>
-          </div>
-        </header>
-
-        <div class="services__groups">
-          <section class="services__group" aria-labelledby="services-business-title">
-            <h3 class="services__group-title" id="services-business-title"><span>01</span>Для бизнеса</h3>
-            <div class="services__stack">
-              <article class="service-card service-card--dark">
-            <img
-              class="service-card__image"
-              src="assets/images/optimized/service-materials-880a41b-1200.webp"
-              alt="Ноутбук, документы и рабочие материалы на столе"
-             width="1200" height="675" decoding="async" loading="lazy">
-            <span class="service-card__number">01</span>
-            <h4>Материалы<br>для бизнеса</h4>
-            <a class="service-card__cta" href="./materials-for-business.html" aria-label="Подробнее о материалах для бизнеса">
-              <span>Подробнее</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-              </article>
-
-              <article class="service-card service-card--light">
-            <img
-              class="service-card__image"
-              src="assets/images/optimized/service-communications-c6eaa33-1200.webp"
-              alt="Пространство офиса и визуальная внутренняя коммуникация"
-             width="1200" height="675" decoding="async" loading="lazy">
-            <span class="service-card__number">02</span>
-            <h4>Внутренние<br>коммуникации</h4>
-            <a class="service-card__cta" href="./internal-communications.html" aria-label="Что входит во внутренние коммуникации">
-              <span>Что входит</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-              </article>
-
-              <article class="service-card service-card--dark">
-            <img
-              class="service-card__image"
-              src="assets/images/optimized/service-adaptation-bf1a1e8-1200.webp"
-              alt="Открытый блокнот и ручка в рабочем пространстве"
-             width="1200" height="675" decoding="async" loading="lazy">
-            <span class="service-card__number">03</span>
-            <h4>Материалы для адаптации сотрудников</h4>
-            <a class="service-card__cta" href="./hr-guides.html" aria-label="Посмотреть материалы для адаптации сотрудников">
-              <span>Посмотреть</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-              </article>
-
-              <article class="service-card service-card--light">
-            <img
-              class="service-card__image"
-              src="assets/images/optimized/service-automation-fcf36e8-1200.webp"
-              alt="Телефон с рабочим ботом рядом с ноутбуком и блокнотом"
-             width="1200" height="675" decoding="async" loading="lazy">
-            <span class="service-card__number">04</span>
-            <h4>Автоматизация</h4>
-            <a class="service-card__cta" href="./hr-automation.html" aria-label="Узнать о возможностях автоматизации">
-              <span>Возможности</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-            </div>
-          </section>
-
-          <section class="services__group services__group--experts" aria-labelledby="services-experts-title">
-            <h3 class="services__group-title" id="services-experts-title"><span>02</span>Для экспертов и личного бренда</h3>
-            <div class="services__stack">
-              <article class="service-card service-card--dark">
-                <img
-                  class="service-card__image"
-                  src="assets/images/optimized/service-ideas-4123087-1200.webp"
-                  alt="Монохромная композиция с блокнотом, косметикой и свечой"
-                  width="1200"
-                  height="675"
-                  loading="lazy"
-                  decoding="async"
-                >
-                <span class="service-card__number">05</span>
-                <h4>Оформление<br>ваших идей</h4>
-                <a class="service-card__cta" href="./oformlenie-dlya-vas.html" aria-label="Подробнее об услуге Оформление для вас">
-                  <span>Посмотреть примеры</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </article>
-
-              <article class="service-card service-card--dark">
-                <img
-                  class="service-card__image"
-                  src="assets/images/optimized/service-websites-a3140ca-1200.webp"
-                  alt="Работа над сайтом на ноутбуке"
-                 width="1200" height="675" decoding="async" loading="lazy">
-                <span class="service-card__number">06</span>
-                <h4>Сайты<br>на Tilda</h4>
-                <a class="service-card__cta" href="./websites.html" aria-label="Посмотреть услугу создания сайтов на Tilda">
-                  <span>Смотреть примеры</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </article>
-
-              <article class="service-card service-card--light">
-            <img
-              class="service-card__image"
-              src="assets/images/optimized/service-neurophoto-2171b06-1200.webp"
-              alt="Камера, объектив и ноутбук с визуальными референсами"
-             width="1200" height="675" decoding="async" loading="lazy">
-            <span class="service-card__number">07</span>
-            <h4>Визуал и нейрофотосессия</h4>
-           <a class="service-card__cta" href="/neurophoto.html" aria-label="Посмотреть проект о нейрофотосессиях">
-              <span>О формате</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-              </article>
-            </div>
-          </section>
-
-          <section class="services__group" aria-labelledby="services-gifts-title">
-            <h3 class="services__group-title" id="services-gifts-title"><span>03</span>Для&nbsp;себя и&nbsp;близких</h3>
-            <div class="services__stack">
-              <article class="service-card service-card--dark">
-                <img class="service-card__image"
-                  src="/assets/images/optimized/service-personal-gifts-1724.webp"
-                  alt="Черно-белая композиция: персональная газета, фотокалендарь, конверт и подарок"
-                  width="1724" height="912" decoding="async" loading="lazy">
-                <span class="service-card__number">08</span>
-                <h4>Персональные подарки</h4>
-                <a class="service-card__cta" href="/personalnye-podarki/">
-                  <span>Выбрать подарок</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </article>
-            </div>
-          </section>
-        </div>
-
-        <div class="services__footer">
-          <p>
-            <span>Не нашли подходящий вариант? Напишите мне —</span>
-            <span>помогу разобраться, в каком формате лучше решить вашу задачу.</span>
-            <span>Если нужно представить услуги или собрать заявки, посмотрите <a href="/websites.html">разработку сайтов на Tilda</a>.</span>
-          </p>
-         <a class="services__cta" href="/#contacts" aria-label="Перейти к контактам">
-            <span>Обсудить задачу</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="approach" aria-labelledby="approach-title">
-        <header class="approach__header">
-          <div class="approach__marker">
-            <span>[04]</span>
-            <p>Подход</p>
-          </div>
-
-          <h2 id="approach-title">В чем моя ценность для вас?</h2>
-
-          <div class="approach__lead">
-            <p>Я соединяю HR-экспертизу, структуру, текст и визуальную подачу в одном проекте</p>
-            <p>
-              Вам не нужно отдельно искать HR-специалиста, копирайтера, дизайнера и человека,
-              который соберет всё в понятный формат. Я понимаю, что должно быть внутри материала,
-              как это объяснить сотрудникам и как подать так, чтобы этим действительно пользовались.
-            </p>
-          </div>
-        </header>
-
-        <div class="approach__workspace">
-          <div class="approach__notes" aria-label="Принципы работы">
-            <p class="approach__hint">Нажмите на карточку</p>
-
-            <button
-              class="approach-note approach-note--one is-active"
-              type="button"
-              data-approach="hr"
-              aria-pressed="true"
-              aria-controls="approach-detail"
-            >
-              <span class="approach-note__number">01</span>
-              <span class="approach-note__title">Понимаю HR изнутри</span>
-            </button>
-
-            <button
-              class="approach-note approach-note--two"
-              type="button"
-              data-approach="steps"
-              aria-pressed="false"
-              aria-controls="approach-detail"
-            >
-              <span class="approach-note__number">02</span>
-              <span class="approach-note__title">Работаю по этапам</span>
-            </button>
-
-            <button
-              class="approach-note approach-note--three"
-              type="button"
-              data-approach="structure"
-              aria-pressed="false"
-              aria-controls="approach-detail"
-            >
-              <span class="approach-note__number">03</span>
-              <span class="approach-note__title">Сначала выстраиваю<br>структуру</span>
-            </button>
-
-            <button
-              class="approach-note approach-note--four"
-              type="button"
-              data-approach="useful"
-              aria-pressed="false"
-              aria-controls="approach-detail"
-            >
-              <span class="approach-note__number">04</span>
-              <span class="approach-note__title">Делаю не просто красиво, а удобно</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="approach-modal" aria-hidden="true">
-          <div class="approach-modal__backdrop" data-approach-close></div>
-          <div
-            class="approach-detail"
-            id="approach-detail"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="approach-detail-title"
-            tabindex="-1"
-          >
-            <button class="approach-detail__close" type="button" aria-label="Закрыть описание" data-approach-close>
-              <span aria-hidden="true">×</span>
-            </button>
-            <span class="approach-detail__number">01</span>
-            <h3 id="approach-detail-title">Понимаю HR изнутри</h3>
-            <p>
-              17+ лет в HR помогают мне быстро разбираться в задаче, процессах и контексте
-              компании. Не нужно долго объяснять, как устроены адаптация, внутренние
-              коммуникации и работа с сотрудниками.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="diagnostic" id="diagnostic" aria-labelledby="diagnostic-title">
-        <header class="diagnostic__header">
-          <div class="diagnostic__marker">
-            <span>[05]</span>
-            <p>Бесплатная HR-диагностика</p>
-          </div>
-
-          <div class="diagnostic__heading">
-            <h2 id="diagnostic-title">Найдите слабое место в адаптации сотрудников за 2 минуты</h2>
-            <p>
-              Ответьте на 8 вопросов и получите оценку системы адаптации: баллы, риски
-              и рекомендации по улучшению внутренних материалов.
-            </p>
-          </div>
-
-          <ul class="diagnostic__benefits">
-            <li>Покажет, где сотрудники теряют время</li>
-            <li>Выявит повторяющиеся вопросы и пробелы в инструкциях</li>
-            <li>Подскажет, что поможет: welcome book, база знаний или HR-гайды</li>
-          </ul>
-        </header>
-
-        <div class="diagnostic-book" data-diagnostic>
+  <style>
+*{box-sizing:border-box}body{--ink:#0a3428;--wine:#660810;--bg:#fffdf9;background:var(--bg);color:var(--ink);margin:0;font:clamp(16px,1.4vw,23px)/1.42 Arial,sans-serif}a,button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;text-decoration:none;background:none;touch-action:manipulation}a:hover,button:hover{color:var(--wine)}:focus-visible{outline:3px solid #70866a;outline-offset:4px}
+.wrap{width:min(91%,1530px);margin:auto}header,header nav,.row{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{padding:1.4em 0;border-bottom:1px solid;font-size:clamp(15px,1.18vw,20px)}header img{width:clamp(160px,17vw,275px);display:block}header nav{gap:2vw}.pill,.cta{border:1px solid;border-radius:99px;padding:.62em 1.45em;display:inline-block}.cta{background:var(--wine);color:#fff;padding:.85em 1.6em;border:0}.cta:hover,.pill:hover{background:var(--ink);color:white}
+.hero{display:grid;grid-template-columns:45% 55%;align-items:center}.text{z-index:1;pointer-events:none}.text>*{pointer-events:auto;width:fit-content}
+h1,h2,h3{font:normal min(7.5vw,126px)/.98 'Times New Roman',serif;letter-spacing:-.065em;margin:.24em 0 .38em}h1{white-space:nowrap}em{color:var(--wine);font-weight:400}.text small{font-size:clamp(11px,1vw,17px);letter-spacing:.19em;text-transform:uppercase}p{margin:0 0 1.55em}.text p{font-size:1.09em}.stage{position:relative;aspect-ratio:1.14;isolation:isolate;perspective:900px}.portrait{position:absolute;height:98%;left:9%;bottom:0;pointer-events:none}
+.orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-2}.orbit path{fill:none;stroke:#70866a;stroke-width:1.2;stroke-dasharray:4 7}
+.sprite{display:block;aspect-ratio:1;background:url(/assets/home-studio/items.webp) no-repeat;background-size:300% 300%;background-position:var(--pos);width:100%}
+.prop{position:absolute;transition:transform .35s;transform:translate3d(calc(var(--dx,0px)*var(--z)),calc(var(--dy,0px)*var(--z)),0);animation:arrive .85s both}
+.prop .sprite{animation:bob 4s ease-in-out infinite alternate;rotate:var(--angle);transition:scale .35s}.prop:hover .sprite,.prop:focus-visible .sprite{scale:1.12}
+.pc{--pos:0% 0%;--angle:-12deg;left:-9%;top:46%;width:32%;--z:1}.pc .sprite{clip-path:inset(0 -6% 3% 0);background-size:285% 285%}
+.folder{--pos:50% 0%;--angle:21deg;right:-4%;top:29%;width:29%;--z:-1}.folder .sprite{animation-delay:-2s;clip-path:inset(0 2% 1% 7%)}
+.plane{--pos:100% 0%;--angle:4deg;left:13%;top:8%;width:15%;--z:1.45}.plane .sprite{animation-delay:-1s}
+@keyframes bob{from{translate:0 -3%}to{translate:0 4%}}@keyframes arrive{from{opacity:0;translate:0 20%;scale:.7}}html{scroll-behavior:smooth}body{overflow-x:clip}button,a{touch-action:manipulation}button:active{scale:.98}.hero{position:relative}.stage{pointer-events:none}.folder{right:0}.plane{left:10%;animation:land 1.65s both}.orbit path{animation:line 8s linear infinite}.prop{will-change:transform}.portrait{left:10%;height:100%}.clip{position:absolute;right:13%;top:10%;width:4%;rotate:33deg;filter:drop-shadow(2px 3px 1px #0002)}@keyframes line{to{stroke-dashoffset:-110}}@keyframes land{from{opacity:0;translate:-200% 180%;rotate:10deg}55%{opacity:1;translate:-50% -23%;rotate:35deg}to{translate:0;rotate:0deg}}
+h2{font-size:clamp(42px,5.6vw,96px);letter-spacing:-.055em;margin:0}h3{font-size:clamp(33px,4vw,55px);margin:0}.burger{display:none}.bars{display:inline-block;width:1em;height:.42em;border-block:1.6px solid currentColor}.start{display:none}section{border-top:1px solid #70866aaa;padding:clamp(40px,6vw,100px) 0}
+#magic .wrap{display:flex;align-items:center;justify-content:space-around;gap:3vw}.compare{width:46%}.compare p{margin:1.4em 0;max-width:34ch;text-wrap:pretty}.toggle{display:flex;align-items:center;justify-content:center;gap:1em;width:fit-content}.track{background:#899989;border-radius:80px;padding:4px;width:4.2em;transition:background .4s;box-shadow:inset 1px 2px 5px #0002}.track:before{display:block;content:'';border-radius:100%;width:1.8em;height:1.8em;background:white;box-shadow:1px 3px 5px #0003;transition:translate .5s cubic-bezier(.15,.8,.2,1.3)}
+[aria-checked=true] .track{background:var(--ink)}[aria-checked=true] .track:before{translate:calc(2.4em - 8px) 0}.toggle span{transition:color .3s}.toggle[aria-checked=false] span:first-child,.toggle[aria-checked=true] span:last-child{color:var(--wine);text-decoration:underline;text-underline-offset:6px}
+.sample{position:relative;width:min(34vw,420px);aspect-ratio:4/5;perspective:1500px;container-type:inline-size;display:block;margin:0 auto}.sample:before,.sample:after{content:'';position:absolute;inset:1%;rotate:6deg;background:#c9d1c0;border-radius:4px;box-shadow:1px 10px 24px #43352322;z-index:-1}.sample:after{background:#f2dfce;rotate:-7deg}
+.flip{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.25,.68,.2,1);rotate:-2deg}.after .flip{transform:rotateY(180deg)}.face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:1px 5px 16px #2c1b1624;background:white}.back{transform:rotateY(180deg)}
+.doc{padding:9% 9% 5%;font:4.4cqw/1.35 'Times New Roman',serif;color:#302b27;text-align:left}.doc span{display:block;text-align:right;font-size:.8em}.doc b{display:block;text-align:center;margin:8% 0;font-size:1.22em}.doc i{display:block;margin-top:1em;font-style:normal}.doc mark{background:#ffefb5}.badge{position:absolute;right:-5%;bottom:10%;background:#ffe5e0;box-shadow:2px 5px 12px #0002;padding:4%;rotate:7deg;font:italic 6cqw Georgia;color:var(--wine)}.enlarge{display:block;margin:1.8em auto 0;border-bottom:1px solid;font-size:.9em}.preview{min-width:40%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:42px}.tile{min-width:0}.tile .sprite{width:86%;margin:auto;transition:transform .55s;clip-path:inset(2% 2% 1%)}.tile:nth-child(2) .sprite{clip-path:inset(4% 0 0)}.tile:hover .sprite{transform:translateY(-3%) rotate(5deg)}.tile .row{padding:.75em 0;border-top:1px solid #70866a77;font-size:clamp(20px,2.1vw,36px);letter-spacing:-.04em;text-align:left}.tile .bars{width:.8em;height:.34em;flex:none}
+#about{background:#f4f4ed}.file{margin:1em auto 0;width:min(87%,830px);container-type:inline-size;position:relative;background:#b8c2ac;border-radius:10px;padding:2%;box-shadow:0 12px 26px #172b171c;rotate:-2deg}.file:before{position:absolute;content:'';width:35%;height:10%;background:#b8c2ac;top:-7%;left:0;border-radius:9px 22px 0 0}.cover{width:100%;position:relative;display:block;text-align:left;background:repeating-linear-gradient(0deg,#8c775821 0 1px,transparent 1px 8cqw),linear-gradient(104deg,#fff7ea,#eedcca);box-shadow:0 6px 12px #362a1622;padding:10% 5% 6%;rotate:2deg;transition:rotate .35s}.cover:hover{rotate:1deg}.cover strong,.cover em{font:normal 6.7cqw Georgia;letter-spacing:-.05em;display:block}.cover em{font-style:italic;margin-top:.25em}.photo{position:absolute;width:27%;top:7%;right:5%;rotate:8deg;background:#ddd5c8;border:1.5cqw solid white;box-shadow:1px 5px 12px #39261938;filter:grayscale(1)}.stamp{position:absolute;right:25%;bottom:7%;width:19%;aspect-ratio:1;border:1cqw double;color:var(--wine);border-radius:50%;display:grid;align-content:center;justify-items:center;rotate:-14deg;font:bold 3cqw Arial}.stamp b{font-size:1.8em}.cover .clip{width:6%;top:-9%;left:6%;rotate:16deg}.hint{display:block;margin-top:11%;font-size:clamp(13px,3cqw,20px);text-decoration:underline;text-underline-offset:5px}.bio{padding:5%;background:#fffaf0;rotate:2deg;font-size:clamp(16px,2.4cqw,21px)}.tabs{display:flex;flex-wrap:wrap;gap:1em;border-bottom:1px solid #70866a80;padding-bottom:1em}.tabs [aria-pressed=true]{color:var(--wine);text-decoration:underline;text-underline-offset:5px}.bio p{margin:1em 0 0}footer{padding:30px 0;flex-wrap:wrap;font-size:16px}
+dialog{background:var(--bg);color:inherit;border:0;width:min(100%,660px);max-width:100%;border-radius:26px 26px 0 0;margin:auto auto 0;padding:0;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog[open]{animation:rise .43s cubic-bezier(.17,.8,.25,1)}@keyframes rise{from{transform:translateY(100%)}}dialog::backdrop{background:#10241c66;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.bar{position:sticky;top:0;background:var(--bg);padding:24px 5% 13px;z-index:2;touch-action:none}.bar:before{content:'';width:52px;height:5px;border-radius:10px;background:#d1cec6;position:absolute;top:9px;left:calc(50% - 26px)}.bar button{font:32px Arial;width:44px;height:44px;flex:none}.list{padding:0 5%}.entry{display:flex;align-items:center;gap:4%;border-bottom:1px solid #70866a55;padding:10px 0;min-height:53px}.entry .thumb{width:28%;max-width:140px;aspect-ratio:1.45;position:relative;flex:none;border-radius:9px;background:#f3f1eb}.entry .thumb img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);display:block;object-fit:contain;object-position:center}.entry svg{width:18px;margin-left:auto;flex:none;color:var(--wine)}.entry span{font-size:clamp(16px,4vw,21px);line-height:1.13;letter-spacing:-.035em}.entry i{display:block;font:normal clamp(13px,3.2vw,16px)/1.25 Arial;letter-spacing:0;color:#45574f;margin-top:4px}.foot{position:sticky;bottom:0;padding:16px 5% max(env(safe-area-inset-bottom),16px);background:var(--bg)}.foot a{width:100%;text-align:center}.full{display:block;width:100%;margin-bottom:20px}.smallnav .entry{padding:17px 0}
+@media(max-width:760px){header{padding:15px 0}header img{width:39vw}header nav,header .pill,.text p,.text .cta{display:none}.burger{display:grid;place-items:center;width:44px;height:38px;font-size:25px}.hero{display:flex;flex-direction:column;text-align:center;padding:clamp(20px,5vw,36px) 0 21px}.text>*{margin-inline:auto}.text small{font-size:clamp(10px,2.7vw,15px);letter-spacing:.14em}h1{font-size:clamp(43px,13vw,81px);margin:.26em auto 0}.stage{width:min(100%,450px);aspect-ratio:1.04}.pc{left:-3%;width:34%;top:39%}.plane{left:5%;width:19%;top:6%}.folder{right:-2%;width:30%;top:28%}.portrait{height:104%;bottom:0;left:7%}.start{display:block;margin-top:8px;width:min(82%,330px);font-size:17px}.clip{top:9%}section{padding:30px 0 36px}h2{font-size:clamp(39px,10.4vw,62px)}#magic .wrap{display:block;text-align:center}.compare{width:100%}.compare p{display:none}.toggle{margin:20px auto 34px;font-size:clamp(14px,4vw,18px)}.sample{width:min(78%,330px)}.enlarge{margin-top:26px}.cards{display:block;margin-top:22px;border-bottom:1px solid #70866aaa}.tile{display:flex;align-items:center;width:100%;border-top:1px solid #70866aaa;padding:5px 0}.tile .sprite{width:43%;flex:none;margin:0 3% 0 0}.tile .row{font-size:clamp(18px,5.1vw,30px);width:54%;border:0;gap:5px}.tile .bars{width:16px;height:8px}#services{padding-bottom:0}#about{background:var(--bg);border:none}.file{width:90%;padding:2%}.cover strong,.cover em{font-size:6.4cqw}.cover{padding:11% 4% 7%}.hint{margin-top:12%}.entry .thumb{width:27%;aspect-ratio:1.32}.entry svg{width:15px}.entry{gap:3%}footer{font-size:14px}.tabs{gap:12px;font-size:14px}.bio{padding:5%}.bar{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.doc .badge{font-size:4.7cqw;right:-4%;bottom:3%;padding:3%}.doc{font-size:4.1cqw}.tile .sprite{min-height:1px}#services{overflow:clip}</style><link rel="stylesheet" href="/assets/home-studio/home.css"></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden=true><defs><symbol id=paperclip viewBox="0 0 40 95"><path d="M7 64V19C7 0 34 0 34 19V73C34 94 3 94 3 73V26M15 22V67C15 80 25 80 25 67V24" fill="none" stroke="#996728" stroke-width="4"/><path d="M7 64V19C7 0 34 0 34 19V73C34 94 3 94 3 73V26M15 22V67C15 80 25 80 25 67V24" fill="none" stroke="#ffdfad" stroke-width="1.6"/></symbol></defs></svg>
+<header id=top class=wrap><a href="#top"><img src="/assets/images/brand/hrneiroway-logo.png" alt=HRNEIROWAY></a><nav><a href="#magic">До и после</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#useful">Полезное</a><a href="https://hrneiroway.ru/oformlenie-dlya-vas.html#reviews">Отзывы</a></nav><a class=pill href="https://t.me/Marina_x6">Написать ↗︎</a><button class=burger aria-label="Меню" data-menu=3><i class=bars></i></button></header>
+<main><div class="wrap hero"><div class=text><small>Марина Голяева　/　17+ лет в HR</small><h1 id=hero-title>Делаю сложное<br><em>понятным.</em></h1><p>Создаю HR-материалы, презентации<br>и сайты для бизнеса и экспертов.</p><a class=cta href="#magic">Заглянуть в студию ↓</a></div>
+<div class=stage><svg class=orbit viewBox="0 0 570 500" aria-hidden=true><path d="M90 350C-95 451 308 528 495 358S465 50 402 144C322 230 270 18 120 80"/></svg><svg class=clip viewBox="0 0 40 95"><use href="#paperclip"/></svg>
+<img class=portrait src="/assets/images/optimized/marina-portrait-6dc0e23-960.webp" alt="Марина Голяева"><div class="prop pc"><i class=sprite></i></div><div class="prop folder"><i class=sprite></i></div><div class="prop plane"><i class=sprite></i></div></div><a class="cta start" href="#magic">Заглянуть в студию ↓</a></div>
+<section id=magic><div class=wrap><div class=compare><h2>А если сделать<br><em>по-другому?</em></h2><p>Что делать, если потерял пропуск? Сравните фрагмент положения и памятку для сотрудников.</p><button class=toggle role=switch aria-label="Показать памятку вместо положения" aria-checked=true><span>Как обычно</span><i class=track></i><span>Как у меня</span></button></div>
+<div class=preview><button class="sample after" aria-label="Увеличить пример"><span class=flip><span class="doc face"><span>УТВЕРЖДЕНО<br>приказом директора</span><b>ПОЛОЖЕНИЕ<br>о пропускном режиме</b><i>1. Общие положения</i>Доступ сотрудников в офис осуществляется по личным пропускам. Передача пропуска другим лицам запрещена.<i>2. Утрата пропуска</i>В случае утраты пропуска сотрудник обязан незамедлительно уведомить <mark>системного администратора</mark>.<span class=badge>А если потерял пропуск?</span></span><img class="back face" src="/assets/images/hr-onepagers/access-rules.webp" alt="Пропускной режим"></span></button><button class=enlarge>Посмотреть крупнее</button></div></div></section>
+<section id=services><div class=wrap><h2 id=services-title>Чем могу <em>помочь?</em></h2><div class=cards>
+<button class=tile data-menu=0><i class=sprite style="--pos:0% 100%"></i><span class=row>Для бизнеса<i class=bars></i></span></button>
+<button class=tile data-menu=1><i class=sprite style="--pos:50% 100%"></i><span class=row>Для экспертов<i class=bars></i></span></button>
+<button class=tile data-menu=2><i class=sprite style="--pos:100% 100%"></i><span class=row>Для близких<i class=bars></i></span></button></div></div></section>
+<section id=approach><div class=wrap><h2 id=approach-title>Почему со мной <em>удобно работать?</em></h2><div class=notes id=approach-notes><button aria-expanded=false class=note aria-controls=approach-detail><span>01</span><b>Понимаю HR изнутри</b></button><button aria-expanded=false class=note aria-controls=approach-detail><span>02</span><b>Работаю по этапам</b></button><button aria-expanded=false class=note aria-controls=approach-detail><span>03</span><b>Сначала выстраиваю структуру</b></button><button aria-expanded=false class=note aria-controls=approach-detail><span>04</span><b>Делаю не просто красиво, а удобно</b></button></div><div class=answer id=approach-detail hidden aria-live=polite></div></div></section><section id=diagnostic><div class="wrap duo"><div><small>Бесплатная HR-диагностика</small><h2 id=diagnostic-title>Где новички <em>теряют время?</em></h2><p>Ответьте на 8 вопросов за пару минут. Вы увидите, где возникают трудности и что стоит изменить в адаптации.</p><a class=cta href="#quiz">Пройти диагностику ↓</a></div>        <div class="diagnostic-book" data-diagnostic id=quiz tabindex="-1">
           <div class="diagnostic-book__topline" aria-hidden="true">
             <span class="diagnostic-book__bookmark"></span>
           </div>
@@ -803,7 +190,7 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
               <p class="diagnostic-book__note">Выберите вариант — страница перелистнётся дальше</p>
             </div>
 
-            <div class="diagnostic-result" aria-live="polite" hidden>
+            <div class="diagnostic-result" aria-live="polite" tabindex="-1" hidden>
               <div class="diagnostic-result__score">
                 <span>Оценка системы</span>
                 <strong><span data-diagnostic-result-score>0</span><small>/100</small></strong>
@@ -831,181 +218,17 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
 
               <div class="diagnostic-result__actions">
                 <button type="button" data-diagnostic-restart>Пройти ещё раз</button>
-               <a href="/#contacts" aria-label="Перейти к контактам">Обсудить результат</a>
+               <a href="#contacts" aria-label="Перейти к контактам">Обсудить результат</a>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="useful-library" id="useful" aria-labelledby="useful-library-title" data-useful-library>
-        <div class="useful-library__story">
-          <div class="useful-library__stage">
-            <header class="useful-library__header">
-              <div class="useful-library__marker"><span>[06]</span><p>Полезное</p></div>
-              <div class="useful-library__intro">
-                <p class="useful-library__eyebrow">[ Заберите то, что пригодится в работе ]</p>
-                <h2 id="useful-library-title">Полезное, которое хочется сохранить</h2>
-               <p class="useful-library__lead">Бесплатные HR-материалы для работы: готовые промты, шаблоны Canva и офисные стикеры для внутренних коммуникаций, адаптации и рабочих чатов.</p><div class="useful-library__free" aria-hidden="true">
-</div>
-              </div>
-            </header>
-
-            <div class="useful-library__desk" aria-label="Бесплатные HR-материалы, шаблоны и инструменты для работы">
-              <div class="useful-folder">
-              <img class="useful-folder__bag" src="./assets/images/useful/bag.webp" alt="" aria-hidden="true" width="842" height="1400" decoding="async" loading="lazy">
-                <div class="useful-folder__back" aria-hidden="true"></div>
-
-                <a class="useful-tab useful-tab--prompts" href="./assets/hr-prompts-neiroway.pdf" target="_blank" rel="noopener noreferrer" data-useful-tab>
-                 <img class="useful-tab__image" src="assets/images/optimized/prompts-2be78d8-1200.webp" alt="" aria-hidden="true" width="500" height="721" decoding="async" loading="lazy">
-                  <span class="useful-tab__index">01 / PDF</span>
-                  <h3>HR-промты</h3>
-                <p>Формулировки для HR-коммуникаций</p>
-                  <span class="useful-tab__action">Скачать PDF <span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="useful-tab useful-tab--canva" href="https://canva.link/qrfjbz38egi6h25" target="_blank" rel="noopener noreferrer" data-useful-tab>
-                  <img class="useful-tab__image" src="assets/images/optimized/canva-71025c7-1200.webp" alt="" aria-hidden="true" width="653" height="797" decoding="async" loading="lazy">
-                  <span class="useful-tab__index">02 / CANVA</span>
-                  <h3>Шаблоны гайда в Canva</h3>
-                 <p>Шаблоны для гайдов и чек-листов</p>
-                  <span class="useful-tab__action">Открыть шаблоны <span aria-hidden="true">↗</span></span>
-                </a>
-
-                <a class="useful-tab useful-tab--stickers" href="https://t.me/addstickers/hr_ne_v_resurse" target="_blank" rel="noopener noreferrer" data-useful-tab>
-                  <img class="useful-tab__image" src="assets/images/optimized/stickers-5ed8b30-1200.webp" alt="" aria-hidden="true" width="640" height="1008" decoding="async" loading="lazy">
-<img class="useful-tab__telegram" src="assets/images/optimized/telegram-8330a45-600.webp" alt="" aria-hidden="true" width="512" height="512" decoding="async" loading="lazy">
-<span class="useful-tab__index">03 / TELEGRAM</span>
-                  <h3>Офисные стикеры</h3>
-                  <p>Стикеры для рабочих чатов</p>
-                  <span class="useful-tab__action">Забрать стикеры <span aria-hidden="true">↗</span></span>
-                </a>
-
-                <div class="useful-folder__front" aria-hidden="true">
-                  <span>HRNEIROWAY</span>
-                  <strong>Архив полезного</strong>
-                  <small>Открывайте · сохраняйте · используйте</small>
-                </div>
-              </div>
-              <p class="useful-library__hint">Листайте, чтобы открыть материалы</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="useful-reading" data-useful-reading aria-labelledby="useful-reading-title">
-          <header class="useful-reading__header">
-            <p>[ Почитать ]</p>
-            <h3 id="useful-reading-title">Если хочется разобраться глубже</h3>
-          </header>
-
-          <div class="useful-reading__grid">
-            <a class="useful-article useful-article--one" href="https://hrneiroway.ru/articles/chto-takoe-welcome-book/" target="_blank" rel="noopener noreferrer" data-useful-article>
-              <span>01 / WELCOME BOOK</span>
-              <h4>Что такое welcome book и зачем он нужен компании</h4>
-              <span class="useful-article__action">Читать статью ↗</span>
-            </a>
-            <a class="useful-article useful-article--two" href="https://hrneiroway.ru/articles/chto-vklyuchit-v-welcome-book/" target="_blank" rel="noopener noreferrer" data-useful-article>
-              <span>02 / СТРУКТУРА</span>
-              <h4>Что включить в welcome book для нового сотрудника</h4>
-              <span class="useful-article__action">Читать статью ↗</span>
-            </a>
-            <a class="useful-article useful-article--three" href="https://hrneiroway.ru/articles/kak-sdelat-instrukciyu-dlya-sotrudnikov/" target="_blank" rel="noopener noreferrer" data-useful-article>
-              <span>03 / ИНСТРУКЦИИ</span>
-              <h4>Как сделать инструкцию, которую будут читать</h4>
-              <span class="useful-article__action">Читать статью ↗</span>
-            </a>
-            <a class="useful-article useful-article--all" href="https://hrneiroway.ru/articles/" target="_blank" rel="noopener noreferrer" data-useful-article>
-              <span>04 / БИБЛИОТЕКА</span>
-              <h4>Все статьи и полезные материалы</h4>
-              <span class="useful-article__action">Открыть библиотеку ↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="about-story" id="about" aria-labelledby="about-story-title" data-about-story>
-        <div class="about-story__sticky">
-          <div class="about-story__section-marker" aria-label="Раздел 07 — Обо мне">
-            <span>[07]</span>
-            <p>Обо мне</p>
-          </div>
-
-          <div class="about-story__layout">
-            <div class="about-story__deck">
-              <article class="about-story__card about-story__card--intro" data-about-card>
-                <p class="about-story__marker"><span>01 / 04</span><span>[ПУТЬ]</span></p>
-                <h2 id="about-story-title">
-                  <span>Я пришла к тому, чем занимаюсь</span>
-                  <span>сейчас, не за один день</span>
-                </h2>
-                <div class="about-story__text">
-                  <p>У меня 17+ лет опыта в HR. И большую часть этого времени рядом со мной были кадровые документы, таблицы, регламенты и большой объём информации.</p>
-                </div>
-              </article>
-
-              <article class="about-story__card about-story__card--practice" data-about-card>
-                <p class="about-story__marker"><span>02 / 04</span><span>[ПРАКТИКА]</span></p>
-                <h3>
-                  <span>Мне всегда нравились задачи,</span>
-                  <span>где можно было что-то придумать</span>
-                </h3>
-                <div class="about-story__text">
-                  <p>Написать понятный текст для сотрудников, собрать презентацию, оформить инструкцию, придумать внутренний проект или найти способ рассказать о важном так, чтобы это действительно захотелось прочитать.</p>
-                </div>
-              </article>
-
-              <article class="about-story__card about-story__card--visual" data-about-card>
-                <p class="about-story__marker"><span>03 / 04</span><span>[ПЕРЕХОД]</span></p>
-                <h3>
-                  <span>Интерес к визуальному</span>
-                  <span>был со мной всегда</span>
-                </h3>
-                <div class="about-story__text">
-                  <p>Для близких и друзей я делала видеоролики, памятные альбомы, газеты и другие истории, к которым можно возвращаться спустя годы. Осваивала графические программы, пробовала новые инструменты и училась в процессе.</p>
-                  <p>Мне нравилось не только создавать, но и видеть эмоции людей, для которых я это делала.</p>
-                </div>
-              </article>
-
-              <article class="about-story__card about-story__card--result" data-about-card>
-                <p class="about-story__marker"><span>04 / 04</span><span>[СЕЙЧАС]</span></p>
-                <h3>Так появился HRNEIROWAY</h3>
-                <div class="about-story__text">
-                  <p>Когда появились AI и новые digital-инструменты, для меня словно соединились части одного пазла.</p>
-                  <p>Теперь я объединяю то, что знаю о людях и процессах из HR, с тем, что всегда любила: тексты, визуальную подачу, технологии и создание нового.</p>
-                  <p>Всё, что я делаю сейчас, выросло из одного простого желания — чтобы человеку по другую сторону инструкции, сайта или сообщения было легче понять, что происходит и что делать дальше.</p>
-                </div>
-              </article>
-            </div>
-
-            <figure class="about-story__photo">
-              <img
-                src="assets/images/optimized/marina-about-abb7257-960.webp"
-                alt="Марина Голяева, автор презентаций, гайдов и HR-материалов"
-              width="960" height="640" decoding="async" loading="lazy">
-
-              <figcaption class="about-story__reviews">
-                <div class="about-story__reviews-stars" aria-hidden="true">★★★★★</div>
-                <div class="about-story__reviews-copy">
-                  <h3 id="about-reviews-title">Отзывы на Яндекс Картах</h3>
-                  <p>Реальные отзывы клиентов о моей работе.</p>
-                </div>
-                <a
-                  class="about-story__reviews-link"
-                  href="https://yandex.ru/profile/213151717465"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Посмотреть отзывы на Яндекс Картах в новой вкладке"
-                >Посмотреть <span aria-hidden="true">→</span></a>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="work-process" id="process" aria-labelledby="work-process-title">
-        <header class="work-process__header">
+      </div></section>
+<section id=about><div class=file><button class=cover aria-expanded=false aria-controls=bio><svg class=clip viewBox="0 0 40 95"><use href="#paperclip"/></svg><strong>Личное дело № 001</strong><em>Марина Голяева</em><img class=photo src="/assets/images/optimized/marina-portrait-6dc0e23-960.webp" alt=""><span class=stamp><b>17+</b>лет в HR</span><span class=hint>Открыть дело ↓</span></button>
+<div class=bio id=bio hidden><div class=tabs><button aria-pressed=false>Мой путь</button><button aria-pressed=false>Практика</button><button aria-pressed=false>Дизайн</button><button aria-pressed=false>Сегодня</button></div><p aria-live=polite></p><a class=ya href="https://yandex.ru/profile/213151717465">Отзывы на Яндекс Картах ↗︎</a></div></div></section>      <section class="work-process" id="process" aria-labelledby="work-process-title">
+        <div class="work-process__header">
           <div class="work-process__marker">
-            <span>[08]</span>
+            <span>[07]</span>
             <p>Процесс</p>
           </div>
 
@@ -1017,7 +240,7 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
             </p>
           </div>
 
-        </header>
+        </div>
 
         <div class="process-route" data-process-route>
           <svg
@@ -1040,7 +263,7 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
 
           <img
             class="process-route__finish"
-            src="assets/images/optimized/process-bone-562d84a-600.webp"
+            src="/assets/images/optimized/process-bone-562d84a-600.webp"
             alt=""
             aria-hidden="true"
           width="600" height="400" decoding="async" loading="lazy">
@@ -1052,7 +275,7 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
           <div class="process-route__guide" aria-hidden="true">
             <img
               class="process-route__kasper"
-              src="assets/images/optimized/kasper-process-b2a9ce3-1200.webp"
+              src="/assets/images/optimized/kasper-process-b2a9ce3-1200.webp"
               alt=""
             width="1024" height="1536" decoding="async" loading="lazy">
             <p class="work-process__aside">Каспер покажет путь</p>
@@ -1107,98 +330,46 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
         </div>
       </section>
 
-      <section class="faq" id="faq" aria-labelledby="faq-title">
-        <div class="faq__layout">
-          <header class="faq__intro">
-            <div class="faq__marker"><span>[09]</span><p>Частые вопросы</p></div>
-            <p class="faq__eyebrow">[ Перед началом работы ]</p>
-            <h2 id="faq-title">Что важно знать до начала работы</h2>
-            <p class="faq__lead">Коротко отвечаю на вопросы о материалах, сроках, стоимости и порядке работы</p>
-            <p class="faq__note">Не нашли нужного ответа? Его можно обсудить вместе с вашей задачей</p>
-          </header>
-
-          <div class="faq__list" aria-label="Ответы на частые вопросы">
-            <details class="faq-item" open>
-              <summary><span class="faq-item__number">01</span><span>Можно прийти, если у нас только черновики?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Да. Можно начать с документов, ссылок, заметок и списка вопросов. Я помогу определить, чего не хватает и как собрать материал в единую структуру.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">02</span><span>Вы только оформляете или также работаете с текстом?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Работа может включать структуру, редактуру, новые формулировки и визуальное оформление. Объём фиксируется до начала проекта.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">03</span><span>В каком формате можно получить материал?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Это может быть PDF, презентация, редактируемый шаблон в Canva, страница, база знаний или другой формат под вашу задачу.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">04</span><span>Можно ли потом самостоятельно обновлять информацию?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Да, если проект предполагает регулярные изменения, заранее выбираем формат, который удобно редактировать внутри компании.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">05</span><span>Сколько стоит работа?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Стоимость зависит от объёма исходной информации, формата, количества разделов и необходимой глубины проработки. После короткого обсуждения я предложу состав работ и стоимость.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">06</span><span>Сколько времени занимает проект?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Срок зависит от объёма и готовности материалов. До начала работы мы фиксируем этапы и реалистичный срок.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">07</span><span>Работаете ли вы по договору?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Да. Перед началом проекта фиксируем задачу, состав работ, сроки, стоимость и порядок оплаты. Так у обеих сторон остаётся понятный план.</p></div>
-            </details>
-
-            <details class="faq-item">
-              <summary><span class="faq-item__number">08</span><span>Сколько правок входит в работу?</span><span class="faq-item__toggle" aria-hidden="true"></span></summary>
-              <div class="faq-item__answer"><p>Количество этапов согласования зависит от формата проекта. До начала работы я обозначу, как проходит проверка материалов и сколько кругов правок входит в стоимость.</p></div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <footer class="main-footer-contact" id="contacts" aria-labelledby="contacts-title">
-        <div class="main-footer-contact__frame">
-          <div class="main-footer-contact__content">
-            <p class="main-footer-contact__marker">[10] Контакты</p>
-            <h2 id="contacts-title">
-              <span>Эйчар</span>
-              <em>с душой дизайнера</em>
-            </h2>
-            <p class="main-footer-contact__name">Марина Голяева</p>
-            <p class="main-footer-contact__lead">Сайт должен не просто выглядеть красиво, а помогать человеку принять решение</p>
-
-            <nav class="main-footer-contact__socials" aria-label="Контакты и социальные сети">
-              <a href="https://t.me/Marina_x6" target="_blank" rel="noopener noreferrer"><span>Telegram</span><small>@Marina_x6</small></a>
-              <a href="mailto:hrneiroway@yandex.ru"><span>Почта</span><small>hrneiroway@yandex.ru</small></a>
-              <a href="https://wa.me/qr/52DPQI5O4JVFA1" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><small>Написать</small></a>
-              <a href="https://vk.ru/hrneiroway" target="_blank" rel="noopener noreferrer"><span>ВКонтакте</span><small>hrneiroway</small></a>
-              <a href="https://www.instagram.com/neiro.way" target="_blank" rel="noopener noreferrer"><span>Instagram*</span><small>@neiro.way</small></a>
-              <a href="https://ru.pinterest.com/Neiro_way/" target="_blank" rel="noopener noreferrer"><span>Pinterest</span><small>Neiro_way</small></a>
-              <a href="https://max.ru/u/f9LHodD0cOLIr_lYl5w15E3qcAONoGJO6smF7oKU7mBUeeGDVIyLzMbrK94" target="_blank" rel="noopener noreferrer"><span>Макс</span><small>Написать</small></a>
-            </nav>
-
-            <div class="main-footer-contact__bottom">
-              <nav aria-label="Документы">
-                <a href="./privacy.html">Политика конфиденциальности</a>
-                <a href="./privacy.html#cookies">Использование cookie</a>
+<section id=useful><div class=wrap><h2>Полезное <em>под рукой</em></h2><div class=shelf><a href="/prompts.html"><small>39 промптов ↗︎</small><b>Промпты для HR</b><i class=sprite style="--pos:0% 50%"></i></a><a href="https://canva.link/qrfjbz38egi6h25"><small>Canva ↗︎</small><b>Шаблоны гайда</b><i class=sprite style="--pos:50% 50%"></i></a><a href="https://t.me/addstickers/hr_ne_v_resurse"><small>Telegram ↗︎</small><b>Офисные стикеры</b><i class=sprite style="--pos:100% 50%"></i></a><a href="/articles/"><small>Читать ↗︎</small><b>Статьи об HR</b><i class=sprite style="--pos:0% 0%"></i></a></div><details><summary>Статьи об адаптации и инструкциях</summary><a href="/articles/chto-takoe-welcome-book/">Что такое Welcome Book ↗︎</a><a href="/articles/chto-vklyuchit-v-welcome-book/">Что включить в Welcome Book ↗︎</a><a href="/articles/kak-sdelat-instrukciyu-dlya-sotrudnikov/">Как сделать инструкцию для сотрудников ↗︎</a></details></div></section>      <section id="faq" aria-labelledby="faq-title"><div class="wrap letters"><div class="intro6"><small>09　/　Частые вопросы</small><h2 id="faq-title">Вы спрашивали —<br><em>отвечаю</em></h2></div><div class="inbox"><details class="letter" open><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Можно начать с черновиков?</span><i aria-hidden="true"></i></summary><div class="lettertext">Да. Можно начать с документов, ссылок, заметок и списка вопросов. Я помогу определить, чего не хватает и как собрать материал в единую структуру.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Вы работаете с текстом?</span><i aria-hidden="true"></i></summary><div class="lettertext">Работа может включать структуру, редактуру, новые формулировки и визуальное оформление. Объём фиксируется до начала проекта.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Сколько времени займёт проект?</span><i aria-hidden="true"></i></summary><div class="lettertext">Срок зависит от объёма и готовности материалов. До начала работы мы фиксируем этапы и реалистичный срок.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><div id="moreletters" hidden><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>В каком формате я получу материалы?</span><i aria-hidden="true"></i></summary><div class="lettertext">Это может быть PDF, презентация, редактируемый шаблон в Canva, страница, база знаний или другой формат под вашу задачу.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Смогу ли я обновлять материалы самостоятельно?</span><i aria-hidden="true"></i></summary><div class="lettertext">Да, если проект предполагает регулярные изменения, заранее выбираем формат, который удобно редактировать внутри компании.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Сколько стоит работа?</span><i aria-hidden="true"></i></summary><div class="lettertext">Стоимость зависит от объёма исходной информации, формата, количества разделов и необходимой глубины проработки. После короткого обсуждения я предложу состав работ и стоимость.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Вы работаете по договору?</span><i aria-hidden="true"></i></summary><div class="lettertext">Да. Перед началом проекта фиксируем задачу, состав работ, сроки, стоимость и порядок оплаты. Так у обеих сторон остаётся понятный план.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details><details class="letter" ><summary><svg class="mailicon" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="1"/><path d="M2 2L12 10 22 2"/></svg><svg class="wire" viewBox="0 0 40 95" aria-hidden="true"><use href="#paperclip"/></svg><span>Сколько правок входит в стоимость?</span><i aria-hidden="true"></i></summary><div class="lettertext">Количество этапов согласования зависит от формата проекта. До начала работы я обозначу, как проходит проверка материалов и сколько кругов правок входит в стоимость.</div><div class="pocket" aria-hidden="true"><svg aria-hidden="true" class="postmark" viewBox="0 0 145 105" fill="none" stroke="#753738"><g transform="rotate(10 104 52)"><path d="M70 10H136V95H70Z" fill="#fff6de" stroke="#fff6de" stroke-width="6" stroke-dasharray="4 3"/><path d="M75 15H131V90H75Z"/><g transform="translate(103 41)"><ellipse rx="5" ry="12" cy="-9" transform="rotate(0)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(30)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(60)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(90)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(120)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(150)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(180)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(210)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(240)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(270)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(300)"/><ellipse rx="5" ry="12" cy="-9" transform="rotate(330)"/><circle r="5" fill="#c59c7a"/></g><path d="M104 46Q98 67 110 86M105 78Q89 76 85 60Q102 64 105 78M103 68Q106 54 123 55Q117 66 103 68"/></g><g opacity=".8"><circle cx="56" cy="67" r="26"/><circle cx="56" cy="67" r="22" stroke-dasharray="2 2"/><path d="M1 57q12 7 28 1t30 1t32 0 M1 64q12 7 28 1t30 1t32 0 M1 71q12 7 28 1t30 1t32 0"/></g></svg></div></details></div><button id="allmail" aria-expanded="false" aria-controls="moreletters">Все 8 вопросов ↓</button></div></div></section>
+</main><footer id="contacts" aria-labelledby="contacts-title"><div class="wrap"><div class="goodbye"><h2 id="contacts-title">Есть идея?<br><em>Давайте воплотим.</em></h2>
+<div class="scene6"><div class="instant"><img src="/assets/images/optimized/marina-red-dadbf29-960.webp" alt="Марина Голяева"><span>Марина</span></div>
+<svg class="flight6" viewBox="0 0 140 290" aria-hidden="true"><path class="trail6" d="M44 255C178 174 19 152 26 95Q29 73 72 67" stroke="#660810" stroke-dasharray="4 6" fill="none" stroke-width="1.6"/><g class="craft6" stroke="#9b5555" stroke-width=".8" stroke-linejoin="round"><path fill="#fff5ec" d="M18 45L122 9 54 56Z"/><path fill="#bd8182" d="M54 56L122 9 54 78Z"/><path fill="#f3c9c4" d="M66 58L122 9 94 82Z"/></g></svg>
+<a class="pup6" href="https://t.me/Marina_x6" aria-label="Написать в Telegram"><img src="/assets/images/optimized/kasper-process-b2a9ce3-1200.webp" alt="Каспер"><span>Ну что,<br>пишем<br>Марине?</span></a></div>
+<div class="reach"><a class="cta" href="https://t.me/Marina_x6">Написать в Telegram　↗︎</a><a href="mailto:hrneiroway@yandex.ru">hrneiroway@yandex.ru</a></div></div>
+<div class="signoff"><a href="#top"><img src="/assets/images/brand/hrneiroway-logo.png" alt="HRNEIROWAY"></a><nav aria-label="Социальные сети"><a href="https://wa.me/qr/52DPQI5O4JVFA1" aria-label="WhatsApp" title="WhatsApp"><svg aria-hidden="true" focusable="false" width="256px" height="258px" viewBox="0 0 256 258" version="1.1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
+    <title>WhatsApp</title>
+    <defs>
+        <linearGradient x1="49.9999726%" y1="100.000225%" x2="49.9999726%" y2="4.85578831e-05%" id="whatsappLinearGradient-1">
+            <stop stop-color="#1FAF38" offset="0%"></stop>
+            <stop stop-color="#60D669" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50.0000414%" y1="100.000108%" x2="50.0000414%" y2="-0.000129944756%" id="whatsappLinearGradient-2">
+            <stop stop-color="#F9F9F9" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g>
+        <path d="M5.46329987,127.456258 C5.45681909,149.133181 11.1210232,170.299417 21.890788,188.954998 L21.890788,188.954998 L4.43285541,252.697385 L69.6645263,235.593304 C87.6357369,245.388359 107.871333,250.558727 128.464668,250.563912 L128.464668,250.563912 L128.519107,250.563912 C196.334018,250.563912 251.537325,195.380046 251.565851,127.55347 L251.565851,127.55347 C251.578802,94.6855323 238.790922,63.7799755 215.557316,40.5282231 L215.557316,40.5282231 C192.327598,17.2777669 161.43241,4.46655548 128.513922,4.45229776 L128.513922,4.45229776 C60.6912344,4.45229776 5.49181531,59.6322745 5.46329987,127.456258" fill="url(#whatsappLinearGradient-1)"></path>
+        <path d="M1.07062531,127.416078 C1.06284837,149.873286 6.93054909,171.796478 18.0839762,191.11958 L18.0839762,191.11958 L0,257.147091 L67.5712334,239.429927 C86.1892261,249.581425 107.15067,254.933255 128.481518,254.941032 L128.481518,254.941032 L128.535957,254.941032 C198.783754,254.941032 255.970181,197.772751 256,127.518474 L256,127.518474 C256.011658,93.4697375 242.763642,61.4533745 218.700495,37.3681934 L218.700495,37.3681934 C194.63346,13.2856047 162.632651,0.0142577221 128.535957,0 L128.535957,0 C58.2751986,0 1.09914076,57.1592078 1.07062531,127.416078 L1.07062531,127.416078 Z M41.3098055,187.792346 L38.7874848,183.787222 C28.1810358,166.922929 22.5829356,147.435216 22.5907045,127.423855 L22.5907045,127.423855 C22.6140434,69.0294095 70.1376234,21.5213834 128.576138,21.5213834 L128.576138,21.5213834 C156.875124,21.5330488 183.472256,32.5646372 203.47584,52.5811829 L203.47584,52.5811829 C223.479424,72.5990247 234.486386,99.2091187 234.478613,127.510697 L234.478613,127.510697 C234.452686,185.906438 186.92781,233.420945 128.535957,233.420945 L128.535957,233.420945 L128.49448,233.420945 C109.481159,233.410576 90.8346512,228.305015 74.571775,218.656426 L74.571775,218.656426 L70.7014515,216.360933 L30.6035524,226.874058 L41.3098055,187.792346 Z" fill="url(#whatsappLinearGradient-2)"></path>
+        <path d="M96.6782434,74.1484502 C94.2920192,68.8445776 91.781364,68.7382928 89.5117939,68.6449695 C87.6544015,68.565904 85.5300009,68.5710189 83.4081926,68.5710189 C81.2837921,68.5710189 77.8334233,69.369521 74.9157749,72.5554738 C71.9955342,75.7427228 63.7675324,83.4470773 63.7675324,99.1163139 C63.7675324,114.786847 75.181487,129.928547 76.7718711,132.05554 C78.3648475,134.178645 98.8052363,167.362845 131.176746,180.128691 C158.081068,190.737732 163.556033,188.627589 169.395218,188.096165 C175.234404,187.566037 188.238742,180.394403 190.891975,172.957057 C193.546503,165.521006 193.546503,159.146509 192.750663,157.815356 C191.954823,156.488091 189.830423,155.690955 186.645766,154.099275 C183.459813,152.506298 167.802242,144.800648 164.883297,143.737799 C161.963057,142.676247 159.839952,142.146119 157.715552,145.334664 C155.592447,148.519321 149.492734,155.690955 147.634046,157.815356 C145.776654,159.943645 143.917965,160.209357 140.733309,158.61638 C137.547356,157.018219 127.289573,153.658582 115.121255,142.809751 C105.652831,134.367884 99.2614834,123.942897 97.4027949,120.754351 C95.5454026,117.569695 97.204483,115.84451 98.8013479,114.256719 C100.232305,112.82965 101.987301,110.538045 103.580277,108.679357 C105.169365,106.819372 105.699493,105.492108 106.761045,103.367707 C107.823894,101.242011 107.292469,99.382026 106.496629,97.7890496 C105.699493,96.1960732 99.5103455,80.4464749 96.6782434,74.1484502" fill="#FFFFFF"></path>
+    </g>
+</svg></a><a href="https://vk.ru/hrneiroway" aria-label="ВКонтакте" title="ВКонтакте"><svg aria-hidden="true" focusable="false" fill="none" height="48" viewBox="5 5 38 38" width="48" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="13" width="34" height="22" rx="6" fill="white"/><path clip-rule="evenodd" d="m7.67115 7.67119c-2.67118 2.67121-2.67118 6.97041-2.67118 15.56881v1.52c0 8.5984 0 12.8976 2.67118 15.5688 2.67115 2.6712 6.97045 2.6712 15.56885 2.6712h1.52c8.5984 0 12.8976 0 15.5688-2.6712s2.6712-6.9704 2.6712-15.5688v-1.52c0-8.5984 0-12.8976-2.6712-15.56881-2.6712-2.67119-6.9704-2.67119-15.5688-2.67119h-1.52c-8.5984 0-12.8977 0-15.56885 2.67119zm3.72885 8.92881c.2054 9.8691 5.1358 15.8 13.7798 15.8h.49v-5.6463c3.1763.3164 5.5782 2.6413 6.5421 5.6463h4.4881c-1.2326-4.4917-4.4723-6.9748-6.4951-7.9237 2.0228-1.1704 4.8673-4.0172 5.5468-7.8763h-4.0772c-.885 3.1315-3.5079 5.9784-6.0047 6.2472v-6.2472h-4.0772v10.9445c-2.5284-.6326-5.7205-3.7008-5.8627-10.9445z" fill="#0077ff" fill-rule="evenodd"/></svg></a><a href="https://www.instagram.com/neiro.way" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" focusable="false" width="256px" height="256px" viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
+    <defs><radialGradient id="insta7" cx=".23" cy="1" r="1.12"><stop stop-color="#ffdf72"/><stop offset=".26" stop-color="#ff8124"/><stop offset=".53" stop-color="#f41160"/><stop offset=".79" stop-color="#b314bc"/><stop offset="1" stop-color="#534cdd"/></radialGradient></defs><rect width="256" height="256" rx="68" fill="url(#insta7)"/><g transform="translate(30 30) scale(.765625)">
+        <path d="M127.999746,23.06353 C162.177385,23.06353 166.225393,23.1936027 179.722476,23.8094161 C192.20235,24.3789926 198.979853,26.4642218 203.490736,28.2166477 C209.464938,30.5386501 213.729395,33.3128586 218.208268,37.7917319 C222.687141,42.2706052 225.46135,46.5350617 227.782844,52.5092638 C229.535778,57.0201472 231.621007,63.7976504 232.190584,76.277016 C232.806397,89.7746075 232.93647,93.8226147 232.93647,128.000254 C232.93647,162.177893 232.806397,166.225901 232.190584,179.722984 C231.621007,192.202858 229.535778,198.980361 227.782844,203.491244 C225.46135,209.465446 222.687141,213.729903 218.208268,218.208776 C213.729395,222.687649 209.464938,225.461858 203.490736,227.783352 C198.979853,229.536286 192.20235,231.621516 179.722476,232.191092 C166.227425,232.806905 162.179418,232.936978 127.999746,232.936978 C93.8200742,232.936978 89.772067,232.806905 76.277016,232.191092 C63.7971424,231.621516 57.0196391,229.536286 52.5092638,227.783352 C46.5345536,225.461858 42.2700971,222.687649 37.7912238,218.208776 C33.3123505,213.729903 30.538142,209.465446 28.2166477,203.491244 C26.4637138,198.980361 24.3784845,192.202858 23.808908,179.723492 C23.1930946,166.225901 23.0630219,162.177893 23.0630219,128.000254 C23.0630219,93.8226147 23.1930946,89.7746075 23.808908,76.2775241 C24.3784845,63.7976504 26.4637138,57.0201472 28.2166477,52.5092638 C30.538142,46.5350617 33.3123505,42.2706052 37.7912238,37.7917319 C42.2700971,33.3128586 46.5345536,30.5386501 52.5092638,28.2166477 C57.0196391,26.4642218 63.7971424,24.3789926 76.2765079,23.8094161 C89.7740994,23.1936027 93.8221066,23.06353 127.999746,23.06353 M127.999746,0 C93.2367791,0 88.8783247,0.147348072 75.2257637,0.770274749 C61.601148,1.39218523 52.2968794,3.55566141 44.1546281,6.72008828 C35.7374966,9.99121548 28.5992446,14.3679613 21.4833489,21.483857 C14.3674532,28.5997527 9.99070739,35.7380046 6.71958019,44.1551362 C3.55515331,52.2973875 1.39167714,61.6016561 0.769766653,75.2262718 C0.146839975,88.8783247 0,93.2372872 0,128.000254 C0,162.763221 0.146839975,167.122183 0.769766653,180.774236 C1.39167714,194.398852 3.55515331,203.703121 6.71958019,211.845372 C9.99070739,220.261995 14.3674532,227.400755 21.4833489,234.516651 C28.5992446,241.632547 35.7374966,246.009293 44.1546281,249.28042 C52.2968794,252.444847 61.601148,254.608323 75.2257637,255.230233 C88.8783247,255.85316 93.2367791,256 127.999746,256 C162.762713,256 167.121675,255.85316 180.773728,255.230233 C194.398344,254.608323 203.702613,252.444847 211.844864,249.28042 C220.261995,246.009293 227.400247,241.632547 234.516143,234.516651 C241.632039,227.400755 246.008785,220.262503 249.279912,211.845372 C252.444339,203.703121 254.607815,194.398852 255.229725,180.774236 C255.852652,167.122183 256,162.763221 256,128.000254 C256,93.2372872 255.852652,88.8783247 255.229725,75.2262718 C254.607815,61.6016561 252.444339,52.2973875 249.279912,44.1551362 C246.008785,35.7380046 241.632039,28.5997527 234.516143,21.483857 C227.400247,14.3679613 220.261995,9.99121548 211.844864,6.72008828 C203.702613,3.55566141 194.398344,1.39218523 180.773728,0.770274749 C167.121675,0.147348072 162.762713,0 127.999746,0 Z M127.999746,62.2703115 C91.698262,62.2703115 62.2698034,91.69877 62.2698034,128.000254 C62.2698034,164.301738 91.698262,193.730197 127.999746,193.730197 C164.30123,193.730197 193.729689,164.301738 193.729689,128.000254 C193.729689,91.69877 164.30123,62.2703115 127.999746,62.2703115 Z M127.999746,170.667175 C104.435741,170.667175 85.3328252,151.564259 85.3328252,128.000254 C85.3328252,104.436249 104.435741,85.3333333 127.999746,85.3333333 C151.563751,85.3333333 170.666667,104.436249 170.666667,128.000254 C170.666667,151.564259 151.563751,170.667175 127.999746,170.667175 Z M211.686338,59.6734287 C211.686338,68.1566129 204.809755,75.0337031 196.326571,75.0337031 C187.843387,75.0337031 180.966297,68.1566129 180.966297,59.6734287 C180.966297,51.1902445 187.843387,44.3136624 196.326571,44.3136624 C204.809755,44.3136624 211.686338,51.1902445 211.686338,59.6734287 Z" fill="#fff"></path>
+    </g>
+</svg></a><a href="https://ru.pinterest.com/Neiro_way/" aria-label="Pinterest" title="Pinterest"><svg aria-hidden="true" focusable="false" width="256px" height="256px" viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
+    <circle cx="128" cy="128" r="127" fill="white"/><g>
+        <path d="M0,128.002 C0,180.416 31.518,225.444 76.619,245.241 C76.259,236.303 76.555,225.573 78.847,215.848 C81.308,205.457 95.317,146.1 95.317,146.1 C95.317,146.1 91.228,137.927 91.228,125.848 C91.228,106.879 102.222,92.712 115.914,92.712 C127.557,92.712 133.182,101.457 133.182,111.929 C133.182,123.633 125.717,141.14 121.878,157.355 C118.671,170.933 128.686,182.008 142.081,182.008 C166.333,182.008 182.667,150.859 182.667,113.953 C182.667,85.899 163.772,64.901 129.405,64.901 C90.577,64.901 66.388,93.857 66.388,126.201 C66.388,137.353 69.676,145.217 74.826,151.307 C77.194,154.104 77.523,155.229 76.666,158.441 C76.052,160.796 74.642,166.466 74.058,168.713 C73.206,171.955 70.579,173.114 67.649,171.917 C49.765,164.616 41.436,145.031 41.436,123.015 C41.436,86.654 72.102,43.054 132.918,43.054 C181.788,43.054 213.953,78.418 213.953,116.379 C213.953,166.592 186.037,204.105 144.887,204.105 C131.068,204.105 118.069,196.635 113.616,188.15 C113.616,188.15 106.185,217.642 104.611,223.337 C101.897,233.206 96.585,243.07 91.728,250.758 C103.24,254.156 115.401,256.007 128.005,256.007 C198.689,256.007 256.001,198.698 256.001,128.002 C256.001,57.309 198.689,0 128.005,0 C57.314,0 0,57.309 0,128.002 Z" fill="#e60023"></path>
+    </g>
+</svg></a><a href="https://max.ru/u/f9LHodD0cOLIr_lYl5w15E3qcAONoGJO6smF7oKU7mBUeeGDVIyLzMbrK94" aria-label="MAX" title="MAX"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="mx7" x1="0%" y1="0%" x2="95%" y2="65%"><stop stop-color="#04dafe"/><stop offset=".52" stop-color="#1265ff"/><stop offset="1" stop-color="#7920f6"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#mx7)"/><path fill="white" fill-rule="evenodd" d="M20 5.2c-8.5 0-15 6.4-15 14.6 0 5 1.5 11 3.2 13.3 1.2 1.6 3.8-.1 6-.1A14.7 14.7 0 1 0 20 5.2Zm0 6.6a8.2 8.2 0 1 1-3.1 15.8c-1.6.1-3.1 1-3.7.3-.9-1.3-1.5-5.3-1.5-8a8.2 8.2 0 0 1 8.3-8.1Z"/></svg></a></nav><a href="#top" aria-label="Наверх">↑</a></div><div class="fine6"><details class="directory"><summary>Услуги и материалы</summary><nav aria-label="Все услуги"><a href="/materials-for-business.html#office-instructions">Инструкции</a><a href="/oformlenie-dlya-vas.html#service-1">Гайды</a><a href="/oformlenie-dlya-vas.html#service-4">Презентации</a><a href="/hr-guides.html#materials">Базы знаний</a><a href="/internal-communications.html">Внутренние коммуникации</a><a href="/hr-guides.html">Адаптация</a><a href="/hr-automation.html">Автоматизация</a><a href="/websites.html">Сайты</a><a href="/personalnye-podarki/">Персональные подарки</a><a href="/oformlenie-dlya-vas.html#directions">Оформление соцсетей</a><a href="/neurophoto.html">Нейрофотосессия</a><a href="/materials-for-business.html">Материалы для бизнеса</a><a href="/oformlenie-dlya-vas.html">Для экспертов</a><a href="/personalnye-podarki/">Подарки</a><a href="/welcome-book.html">Шаблон Welcome Book</a><a href="/assets/hr-prompts-neiroway.pdf">Промпты для HR в PDF</a></nav></details><nav aria-label="Документы">
+                <a href="https://hrneiroway.ru/privacy.html">Политика конфиденциальности</a>
+                <a href="https://hrneiroway.ru/privacy.html#cookies">Использование cookie</a>
               </nav>
               <p>Информация на сайте не является публичной офертой</p>
               <p>© 2026 HRNEIROWAY</p>
-            </div>
-          </div>
+            <p class="legal6">* Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена на территории России</p>
+      </div></div></footer>
 
-          <figure class="main-footer-contact__portrait">
-            <img src="assets/images/optimized/marina-red-dadbf29-960.webp" alt="Марина Голяева, автор HRNEIROWAY" loading="lazy" decoding="async" width="960" height="1280">
-          </figure>
-        </div>
-        <p class="main-footer-contact__meta-note">* Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена на территории России</p>
-      </footer>
-    </main>
 
     <aside class="kasper-helper" aria-label="Каспер — помощник по сайту" data-kasper-helper hidden>
       <div class="kasper-helper__panel" id="kasper-helper-panel" hidden>
@@ -1207,26 +378,60 @@ body .kasper-helper[data-avoid-content] { visibility: hidden; pointer-events: no
           <button class="kasper-helper__close" type="button" aria-label="Закрыть меню Каспера" data-kasper-helper-close>×</button>
         </div>
         <nav aria-labelledby="kasper-helper-title">
-          <a href="/oformlenie-dlya-vas.html#examples">Посмотреть работы <span aria-hidden="true">↗</span></a>
-          <a href="/#services">Выбрать услугу <span aria-hidden="true">↗</span></a>
-          <a href="/personalnye-podarki/">Выбрать подарок <span aria-hidden="true">↗</span></a>
-          <a href="/#useful">Найти полезные материалы <span aria-hidden="true">↗</span></a>
-          <a href="/#contacts">Обсудить задачу <span aria-hidden="true">↗</span></a>
+          <a href="https://hrneiroway.ru/oformlenie-dlya-vas.html#examples">Посмотреть работы <span aria-hidden="true">↗</span></a>
+          <a href="#services">Выбрать услугу <span aria-hidden="true">↗</span></a>
+          <a href="https://hrneiroway.ru/personalnye-podarki/">Выбрать подарок <span aria-hidden="true">↗</span></a>
+          <a href="#useful">Найти полезные материалы <span aria-hidden="true">↗</span></a>
+          <a href="#contacts">Обсудить задачу <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
       <div class="kasper-helper__launcher">
         <button class="kasper-helper__toggle" type="button" aria-label="Каспер — помочь найти раздел сайта" aria-expanded="false" aria-controls="kasper-helper-panel" data-kasper-helper-toggle>
-          <img src="assets/images/optimized/kasper-process-b2a9ce3-1200.webp" alt="" width="1024" height="1536" decoding="async" loading="lazy">
+          <img src="/assets/images/optimized/kasper-process-b2a9ce3-1200.webp" alt="" width="1024" height="1536" decoding="async" loading="lazy">
           <span class="kasper-helper__speech"><small>Каспер на связи</small><span>Помочь найти?</span></span>
         </button>
         <button class="kasper-helper__dismiss" type="button" aria-label="Скрыть помощника Каспера до конца посещения" title="Скрыть помощника" data-kasper-helper-dismiss>×</button>
       </div>
     </aside>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-    <script src="./script.js?v=20261215-home-hero"></script>
-    <script src="/assets/js/site-back-to-top.js?v=20261109" defer></script>
-</body>
-</html>
-
+<dialog aria-labelledby=heading><div class="bar row"><h3 id=heading></h3><button aria-label="Закрыть">×</button></div><div class=list></div><div class=foot><a class=cta></a></div></dialog>
+<script>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],base='https://hrneiroway.ru/',exp='oformlenie-dlya-vas.html',gift='personalnye-podarki/',biz='materials-for-business.html',d=q('dialog'),list=q('.list'),foot=q('.foot a'),preview=q('.sample');
+const menus=[
+['Для бизнеса','Все материалы для бизнеса',biz,[
+['Инструкции и регламенты','Правила и памятки для сотрудников','/assets/images/hr-onepagers/access-rules.webp',biz+'#projects'],
+['Внутренние коммуникации','Рассылки, объявления и новости','/assets/images/optimized/konkurs_idey_longrid-0a207ba-1200.webp','internal-communications.html'],
+['Адаптация сотрудников','От чек-листа до цифрового маршрута','/assets/images/Welcome_Book_Oblozhka_16x9.webp','hr-guides.html'],
+['Автоматизация HR','Боты и конструкторы документов','/assets/images/automation/constructor-cover.webp','hr-automation.html'],
+['Шаблон Welcome Book','26 страниц в PowerPoint','/assets/images/hr-flight/04.webp','welcome-book.html']]],
+['Для экспертов','Все работы',exp+'#examples',[
+['Презентации','Для встреч и выступлений','/assets/images/oformlenie/presentations-architecture.webp',exp+'#service-4'],
+['Гайды и методички','Для курсов и обучения','/assets/images/oformlenie/guides-nutrition.webp',exp+'#service-1'],
+['Чек-листы и памятки','Важные действия по шагам','/assets/images/oformlenie/checklists-self-care.webp',exp+'#service-2'],
+['Прайсы и каталоги','Услуги, товары и цены','/assets/images/oformlenie/catalogs-price-list.webp',exp+'#service-3'],
+['Буклеты и листовки','Для печати и рассылок','/assets/images/oformlenie/booklets-cake.webp',exp+'#service-5'],
+['Визитки и стикеры','Для встреч и мероприятий','/assets/images/oformlenie/stationery-hr-soul.webp',exp+'#service-6'],
+['Сайты на Tilda','От визитки до магазина','/assets/images/projects/gallery/portfolio-legenda-chess-cafe.jpg','websites.html'],
+['Нейрофотосессии','Для сайта и соцсетей','/assets/images/neurophoto/thumbs/8c769d21b4fa6a54.webp','neurophoto.html']]],
+['Для близких','Все подарки',gift,[
+['Фотокалендарь','Ваши фотографии в календаре для печати','/assets/images/personal-gifts/photocalendar/home-360.webp','fotokalendar'],
+['Персональная газета','Герой праздника на первой полосе','/gift-demos/personalnaya-gazeta/previews/na-pervoy-polose.webp','personalnye-gazety'],
+['История для двоих','Личное послание и мини-квест','/assets/images/personal-gifts/love-new-light.jpg','istoriya-dlya-dvoih'],
+['Год в воспоминаниях','Альбом из ваших общих историй','/assets/images/personal-gifts/year-memories-preview.webp','god-v-vospominaniyah'],
+['Открытка в конверте','Письмо, которое открывается на экране','/assets/images/personal-gifts/mom-card-light.jpg','otkrytka-v-konverte'],
+['Квест для подарка','Подсказки на пути к сюрпризу','/assets/images/personal-gifts/quest-light.jpg','kvest-dlya-podarka'],
+['Игра для ребёнка','Путешествие в маленькую сказку','/assets/home-studio/game.jpg','detskaya-igra']].map(([t,s,p,u])=>[t,s,p,gift+'#'+u])],
+['Меню','Написать в Telegram','https://t.me/Marina_x6',[['До и после','','','#magic'],['Услуги','','','#services'],['Обо мне','','','#about'],['Отзывы','','',exp+'#reviews'],['Подход','','','#approach'],['Бесплатная диагностика','','','#diagnostic'],['Этапы работы','','','#process'],['Полезное','','','#useful'],['Частые вопросы','','','#faq'],['Контакты','','','#contacts']]]];
+const url=u=>u.startsWith('#')||u.startsWith('https:')?u:base+u;
+const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="#660810" stroke-width="1.5" aria-hidden="true"><path d="M3 17 17 3M5 3H17V15"/></svg>';
+function show(title,label,link){q('#heading').textContent=title;foot.textContent=label+' ↗︎';foot.href=url(link);d.showModal();d.scrollTop=0}
+all('[data-menu]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.onclick=()=>{const [title,label,link,rows]=menus[b.dataset.menu];list.innerHTML=rows.map(([t,sub,p,u])=>'<a class=entry href="'+url(u)+'">'+(p?'<span class=thumb><img alt="" src="'+p+'"></span>':'')+'<span>'+t+(sub?'<i>'+sub+'</i>':'')+'</span>'+arrow+'</a>').join('');show(title,label,link)}});
+q('.bar button').onclick=()=>d.close();list.onclick=e=>{if(e.target.closest('a'))d.close()};d.onclick=e=>{if(e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()};
+let start;q('.bar').onpointerup=e=>{if(e.clientY-start>54)d.close()};q('.bar').onpointerdown=e=>{if(e.target.closest('button')){start=e.clientY;return}start=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)};
+q('.toggle').onclick=e=>e.currentTarget.setAttribute('aria-checked',preview.classList.toggle('after'));
+preview.onclick=q('.enlarge').onclick=()=>{const after=preview.classList.contains('after');list.innerHTML=after?'<img class=full src="/assets/images/hr-onepagers/access-rules.webp" alt="Памятка о пропускном режиме">':'<div style="width:min(97%,410px);margin:18px auto 44px;position:relative;container-type:inline-size;aspect-ratio:4/5">'+q('.doc').outerHTML+'</div>';show(after?'Памятка':'Пример положения','Другие материалы',biz)};
+const story=["Я пришла к тому, чем занимаюсь сейчас, не за один день У меня 17+ лет опыта в HR. И большую часть этого времени рядом со мной были кадровые документы, таблицы, регламенты и большой объём информации.", "Мне всегда нравились задачи, где можно было что-то придумать Написать понятный текст для сотрудников, собрать презентацию, оформить инструкцию, придумать внутренний проект или найти способ рассказать о важном так, чтобы это действительно захотелось прочитать.", "Интерес к визуальному был со мной всегда Для близких и друзей я делала видеоролики, памятные альбомы, газеты и другие истории, к которым можно возвращаться спустя годы. Осваивала графические программы, пробовала новые инструменты и училась в процессе. Мне нравилось не только создавать, но и видеть эмоции людей, для которых я это делала.", "Так появился HRNEIROWAY Когда появились AI и новые digital-инструменты, для меня словно соединились части одного пазла. Теперь я объединяю то, что знаю о людях и процессах из HR, с тем, что всегда любила: тексты, визуальную подачу, технологии и создание нового. Всё, что я делаю сейчас, выросло из одного простого желания — чтобы человеку по другую сторону инструкции, сайта или сообщения было легче понять, что происходит и что делать дальше."];
+const tabs=all('.tabs button');tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));q('.bio p').textContent=story[i]});tabs[0].click();
+q('.cover').onclick=e=>{const hidden=q('#bio').hidden=!q('#bio').hidden;e.currentTarget.setAttribute('aria-expanded',!hidden);q('.hint').textContent=hidden?'Открыть дело ↓':'Закрыть дело ↑';if(!hidden)q('#bio').scrollIntoView({block:'nearest'})};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const stage=q('.stage'),move=(x,y)=>{stage.style.setProperty('--dx',x+'px');stage.style.setProperty('--dy',y+'px')};q('.hero').onpointermove=e=>{if(e.pointerType==='mouse')move((e.clientX/innerWidth-.5)*28,(e.clientY/innerHeight-.5)*20)};q('.hero').onpointerleave=()=>move(0,0);addEventListener('scroll',()=>{if(scrollY<innerHeight)move(0,Math.min(27,scrollY*.06))},{passive:true})}
+</script><script src="/assets/home-studio/home.js"></script></body></html>
