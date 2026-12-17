@@ -125,7 +125,5 @@ viewer.addEventListener('click',e=>{if(e.target===viewer){const r=viewer.getBoun
 viewer.addEventListener('close',()=>{document.body.style.overflow='';large.removeAttribute('src');photoOpener?.focus({preventScroll:true});});
 document.addEventListener('keydown',e=>{if(!viewer.open)return;if(e.key==='ArrowRight'){e.preventDefault();movePhoto(1);}if(e.key==='ArrowLeft'){e.preventDefault();movePhoto(-1);}});
 
-;(()=>{const pics=[...document.querySelectorAll('.np-shot')],main=document.querySelector('.np-canvas'),source=document.querySelector('.np-original');let active=0,original=false;
-function set(){main.setAttribute('viewBox',original?source.dataset.original:pics[active].dataset.crop);main.setAttribute('aria-label',original?'Исходное фото':'Образ '+(active+1));source.setAttribute('aria-pressed',String(original));source.textContent=original?'Вернуться к образу':'Показать исходник';pics.forEach((v,i)=>v.setAttribute('aria-pressed',String(i===active&&!original)))}
-pics.forEach((v,i)=>v.addEventListener('click',()=>{active=i;original=false;set()}));source.addEventListener('click',()=>{original=!original;set()});})();
-
+;
+(()=>{const prints=[...document.querySelectorAll('.ed-print')], buttons=[...document.querySelectorAll('[data-frame]')];function set(active){prints.forEach((v,i)=>{const slot=(i-active+prints.length)%prints.length;v.style.setProperty('--slot',slot);v.setAttribute('aria-hidden',String(slot!==0))});buttons.forEach((v,i)=>v.setAttribute('aria-pressed',String(i===active)))}buttons.forEach((v,i)=>v.addEventListener('click',()=>set(i)));set(0)})();
