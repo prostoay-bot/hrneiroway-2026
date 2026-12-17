@@ -158,9 +158,29 @@ dialog[open]{animation:rise .43s cubic-bezier(.17,.8,.25,1)}@keyframes rise{from
 .fine6 .credits p{margin:0}
 .fine6 .credits .legal6{flex-basis:100%}
 @media(max-width:760px){.fine6 .directory summary{margin:auto}.fine6 .directory nav{grid-template-columns:1fr;padding-inline:5%}.fine6 .directory a{padding:9px 0}.fine6 .credits,.fine6 nav[aria-label="Документы"]{justify-content:center}.fine6 .credits{font-size:11px}.fine6 .credits .legal6{order:1}.fine6 .credits .copy{order:2}}
+</style><style>
+#top{position:relative;z-index:10;gap:1vw;font-size:clamp(14px,1.06vw,18px)}
+#top nav{gap:clamp(12px,1.45vw,26px);white-space:nowrap;font-size:inherit}
+#top>a:first-child img{width:clamp(154px,14vw,236px)}
+#top [data-drop]{min-height:44px}
+#top [data-drop]:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-3px) rotate(45deg);margin-left:9px}
+#top [aria-expanded=true]{color:#660810}
+#top [aria-expanded=true]:after{transform:rotate(225deg)}
+.diagnostic{white-space:nowrap;background:#dce7d7;border-radius:40px;padding:14px 1.25vw}
+.diagnostic:hover{background:#0a3428;color:white}
+#top .catalog{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(100%,950px);max-height:72vh;overflow:auto;background:#fffdf9;white-space:normal;border:1px solid #70866a59;box-shadow:0 24px 54px #0a34281c;border-radius:0 0 26px 26px;padding:18px}
+.catalog:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#top .catalog a{display:flex;align-items:center;gap:16px;padding:12px;border-radius:14px;font-size:17px}
+#top .catalog a:is(:hover,:focus-visible){background:#edf2e9}
+#top .catalog img{width:76px;height:66px;object-fit:contain;background:#f5f2eb;border-radius:8px}
+.catalog small{display:block;color:#47594f;margin-top:4px;font-size:14px;line-height:1.4;text-wrap:pretty}
+.catalog svg{width:15px;flex:none;margin-left:auto}
+#top .catalog a:last-child{grid-column:1/-1;color:#660810;border-top:1px solid #70866a59;border-radius:0;margin-top:6px;padding-top:18px}
+@media(max-width:1149px){#top nav,#top .diagnostic{display:none}#top .burger{display:grid;place-items:center;width:44px;height:44px;font-size:25px}}
+@media(max-width:760px){#top>a:first-child img{width:39vw}#top .burger{height:38px}}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0" aria-hidden=true><defs><symbol id=paperclip viewBox="0 0 40 95"><path d="M7 64V19C7 0 34 0 34 19V73C34 94 3 94 3 73V26M15 22V67C15 80 25 80 25 67V24" fill="none" stroke="#996728" stroke-width="4"/><path d="M7 64V19C7 0 34 0 34 19V73C34 94 3 94 3 73V26M15 22V67C15 80 25 80 25 67V24" fill="none" stroke="#ffdfad" stroke-width="1.6"/></symbol></defs></svg>
-<header id=top class=wrap><a href="#top"><img src="/assets/images/brand/hrneiroway-logo.png" alt=HRNEIROWAY></a><nav><a href="#magic">До и после</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#useful">Полезное</a><a href="https://hrneiroway.ru/oformlenie-dlya-vas.html#reviews">Отзывы</a></nav><a class=pill href="https://t.me/Marina_x6">Написать ↗︎</a><button class=burger aria-label="Меню" data-menu=3><i class=bars></i></button></header>
+<header id=top class=wrap><a href="#top"><img src="/assets/images/brand/hrneiroway-logo.png" alt=HRNEIROWAY></a><nav aria-label="Основное меню"><div><button data-drop="0" aria-controls="cat0" aria-expanded="false">Для бизнеса</button><div class="catalog" id="cat0" hidden></div></div><div><button data-drop="1" aria-controls="cat1" aria-expanded="false">Для экспертов</button><div class="catalog" id="cat1" hidden></div></div><div><button data-drop="2" aria-controls="cat2" aria-expanded="false">Персональные подарки</button><div class="catalog" id="cat2" hidden></div></div><a href="#about">Обо мне</a><a href="#useful">Полезное</a><a href="https://hrneiroway.ru/oformlenie-dlya-vas.html#reviews">Отзывы</a></nav><a class="diagnostic" href="#quiz">Бесплатная диагностика</a><button class=burger aria-label="Меню" data-menu=3><i class=bars></i></button></header>
 <main><div class="wrap hero"><div class=text><small>Марина Голяева　/　17+ лет в HR</small><h1 id=hero-title>Делаю сложное<br><em>понятным.</em></h1><p>Создаю презентации, гайды, <span class="keep-word">чек-листы</span><br>и сайты для бизнеса и экспертов.</p><a class=cta href="#magic">Посмотреть работы ↓</a></div>
 <div class=stage><svg class=orbit viewBox="0 0 570 500" aria-hidden=true><path d="M90 350C-95 451 308 528 495 358S465 50 402 144C322 230 270 18 120 80"/></svg><svg class=clip viewBox="0 0 40 95"><use href="#paperclip"/></svg>
 <img class=portrait src="/assets/images/optimized/marina-portrait-6dc0e23-960.webp" alt="Марина Голяева"><div class="prop pc"><i class=sprite></i></div><div class="prop folder"><i class=sprite></i></div><div class="prop plane"><i class=sprite></i></div></div><a class="cta start" href="#magic">Посмотреть работы ↓</a></div>
@@ -343,6 +363,22 @@ const menus=[
 ];
 const url=u=>u.startsWith('#')||u.startsWith('https:')?u:base+u;
 const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="#660810" stroke-width="1.5" aria-hidden="true"><path d="M3 17 17 3M5 3H17V15"/></svg>';
+{
+const header=q('#top'),buttons=all('#top [data-drop]');
+function closeDrops(){buttons.forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true})}
+buttons.forEach((b,i)=>{
+ const panel=b.nextElementSibling,[,label,link,rows]=menus[i];
+ b.onclick=()=>{
+ const opening=panel.hidden;closeDrops();if(!opening)return;
+ if(!panel.children.length)panel.innerHTML=rows.map(([t,sub,p,u])=>'<a href="'+url(u)+'">'+(p?'<img alt="" src="'+p+'">':'')+'<span>'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+arrow+'</a>').join('')+'<a href="'+url(link)+'">'+label+arrow+'</a>';
+ panel.hidden=false;panel.scrollTop=0;b.setAttribute('aria-expanded','true')
+ };
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#top [data-drop]'))closeDrops()});
+document.addEventListener('focusin',e=>{if(!e.target.closest('#top [data-drop],#top .catalog'))closeDrops()});
+header.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=buttons.find(x=>!x.nextElementSibling.hidden);if(b){closeDrops();b.focus()}}});
+matchMedia('(max-width:1149px)').addEventListener('change',closeDrops)
+}
 const closer=q('.bar button'),back=document.createElement('button');
 back.hidden=true;back.setAttribute('aria-label','Назад в меню');back.textContent='←';q('.bar').prepend(back);
 function show(title,label,link,mode=''){
