@@ -170,7 +170,7 @@
 .ed .process-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
 .ed .process-step{display:grid;grid-template-columns:1fr;gap:13px;align-content:start;margin:0;padding:16px;border:1px solid #70866a66;background:#fffdf9}
 .ed .process-step .step-num{font:400 28px/1 Forum,serif;color:#660810}
-.ed .lifehack-block{background:#70866a18;align-self:stretch}
+.ed .lifehack-block{background:#70866a18;align-self:stretch;color:#0a3428}.ed .lifehack-block .lifehack-badge{color:#660810}
 .ed .ps-section{background:#e8ede3;color:#0a3428;text-align:center;padding:clamp(36px,6vw,78px) clamp(18px,7vw,100px)}
 .ed .ps-author{font:500 11px/1.4 Onest,sans-serif;letter-spacing:.16em;color:#660810}
 .ed .ed-quote{position:relative;isolation:isolate;width:min(100%,900px);margin:24px auto 28px;border:1px solid #70866a80;padding:clamp(35px,8vw,95px) clamp(17px,8vw,94px) clamp(26px,5vw,60px);background:#fffdf980;text-align:left}
