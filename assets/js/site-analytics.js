@@ -71,7 +71,7 @@
   }
 
   const giftAnchors = Object.freeze({
-    [giftCatalogPath]: ['main', 'vybrat-podarok', 'gift-examples', ...Object.keys(giftProducts), 'pc-examples', 'works',
+    [giftCatalogPath]: ['main', 'vybrat-podarok', 'gift-examples', ...Object.keys(giftProducts), 'pc-examples', 'pc-title', 'scratch-gifts', 'calculator', 'works',
       'year-memories-title', 'individualnye-podarki', 'ideas', 'gift-process-title', 'gift-facts-title', 'contact'],
     '/gift-demos/love-story/': ['story', 'gallery', 'reasons', 'letter'],
     '/gift-demos/nash-god/': ['calendar', 'memories', 'stats', 'wishes', 'finale'],
@@ -81,12 +81,31 @@
   const giftVersions = new Set(['20261207-contact-wide', '20261207-gift-conditions', '20261207-visual-polish',
     '20261207-gift-buyer-terms', '20261207-gift-events', '20261207-seo-stage-one']);
   const newspaperDesigns = new Set(['na-pervoy-polose', 'sobytie-dnya', 'glavnaya-geroinya', 'malenkaya-bolshaya-zvezda']);
+  // Only accept the fixed public routes the catalog generates. Do not send hashes to analytics.
+  const catalogVariants = Object.freeze({
+    'personalnye-gazety': ['na-pervoy-polose', 'sobytie-dnya', 'glavnaya-geroinya', 'malenkaya-bolshaya-zvezda'],
+    'fotokalendar': ['timofey', 'snow-girl', 'egor', 'home', 'together', 'christmas'],
+    'scratch-gifts': ['concert', 'grandma', 'dinner']
+  });
+  const isCatalogProduct = slug => Object.hasOwn(giftProducts, slug) || slug === 'scratch-gifts';
+  function approvedCatalogRoute(anchor) {
+    const parts = anchor.split('/');
+    const [slug, mode, example] = parts;
+    if (!isCatalogProduct(slug) || parts.length < 2 || parts.length > 3) return false;
+    if (mode === 'info') return parts.length === 2;
+    const examples = Object.hasOwn(catalogVariants, slug) && catalogVariants[slug];
+    if (!examples) return false;
+    if (mode === 'examples' || mode === 'variants') return parts.length === 2 || examples.includes(example);
+    return slug === 'fotokalendar' && (mode === 'photo' || mode === 'calendar') &&
+      parts.length === 3 && examples.includes(example);
+  }
+
   function reviewedGiftLocation(url, campaign) {
     if (!publicGiftSurface() || url.search.length > 1024 || url.hash.length > 128) return false;
     if (url.hash) {
       let anchor;
       try { anchor = decodeURIComponent(url.hash.slice(1)); } catch (_) { return false; }
-      if (!(giftAnchors[giftPath] || []).includes(anchor)) return false;
+      if (!(giftAnchors[giftPath] || []).includes(anchor) && !(onGiftCatalog && approvedCatalogRoute(anchor))) return false;
     }
     for (const [key, value] of url.searchParams) {
       if (url.searchParams.getAll(key).length !== 1) return false;
@@ -250,6 +269,12 @@
 
   function giftForTarget(target) {
     if (demoGift) return demoGift;
+    const catalog = document.getElementById('shop-view');
+    if (catalog && target.getRootNode() === catalog.shadowRoot) {
+      let slug;
+      try { slug = decodeURIComponent(location.hash.slice(1)).split('/')[0]; } catch (_) { return 'custom_gift'; }
+      return Object.hasOwn(giftProducts, slug) ? giftProducts[slug] : 'custom_gift';
+    }
     if (target.closest('#gift-order-dialog')) return 'love_story';
     for (const [id, gift] of Object.entries(giftProducts)) {
       if (target.closest('#' + id)) return gift;
@@ -265,7 +290,8 @@
     // only observe here, after their default-action decision.
     if (!publicGiftSurface() || event.defaultPrevented ||
         (event.type === 'auxclick' && event.button !== 1)) return;
-    const target = event.target.closest?.('a[href]');
+    // Events from the new catalog are retargeted to its host outside the shadow root.
+    const target = event.composedPath().find(node => node instanceof Element && node.matches('a[href]'));
     if (!target || target.closest('.hr-analytics-panel')) return;
     let url;
     try {url = new URL(target.getAttribute('href'), location.href);} catch (_) {return;}
