@@ -24,11 +24,7 @@ body {
   margin: 0;
   overflow-x: hidden;
   color: var(--green);
-  background:
-    linear-gradient(rgba(7, 63, 49, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(7, 63, 49, 0.045) 1px, transparent 1px),
-    var(--milk);
-  background-size: min(15vw, 250px) min(15vw, 250px);
+  background: #fffdf9;
   font-family: var(--sans);
 }
 
@@ -124,10 +120,7 @@ main section[id], footer[id] { scroll-margin-top: 96px; }
   min-height: 100svh;
   padding: 86px 12px 12px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 10% 18%, rgba(102, 8, 16, .07), transparent 24%),
-    radial-gradient(circle at 88% 78%, rgba(129, 148, 119, .14), transparent 30%),
-    var(--milk);
+  background: #fffdf9;
 }
 
 .hero::before {
@@ -2201,7 +2194,6 @@ footer > div { display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-
 @media (max-width: 720px) {
   html { scroll-padding-top: 82px; }
   main section[id], footer[id] { scroll-margin-top: 0; }
-  body { background-size: 90px 90px; }
   .site-header { top: 12px; width: calc(100% - 24px); min-height: 54px; padding: 7px 12px; border-radius: 16px; overflow: visible; }
   .brand { font-size: clamp(17px, 5vw, 21px); }
   .site-menu-toggle {
