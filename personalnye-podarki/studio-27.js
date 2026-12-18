@@ -50,7 +50,7 @@ function cover(){return '<div class="hero">'+art(i)+'<h2>'+titles[i]+'</h2><em>'
 function detail(){
 route('info')
 const view='<a class="pill outline" href="'+$('#open').href+'" onclick="return window.hrGiftUI.openGift(event,true)">'+$('#open').textContent+'</a>'
-popup(cover()+'<div class="copy"><p>'+data[i][3].join('</p><p>')+'</p>'+(i===3?'<a href="#pc-title">Настроить календарь</a>':i===7?'<a href="#calculator">Рассчитать стоимость</a>':'')+'</div><div class="actions">'+view+order()+'</div>')
+popup(cover()+'<div class="copy"><p>'+data[i][3].join('</p><p>')+'</p>'+(i===7?'<a href="#calculator">Рассчитать стоимость</a>':'')+'</div><div class="actions">'+view+order()+'</div>')
 }
 function openGift(e,back){
 if(data[i][1].length===1)return true
