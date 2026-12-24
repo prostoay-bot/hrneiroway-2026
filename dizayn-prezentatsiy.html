@@ -66,6 +66,32 @@ article:hover .folder img{transform:translateY(-14%) rotate(2deg)}
 article:hover .folder:after{transform:perspective(400px) rotateX(-12deg)}}
 @media(max-width:1050px){.folders{display:block}.folders h2{margin:0 0 34px}.actions{font-size:14px}}
 @media(max-width:760px){.hero.shell{grid-template-columns:100%;gap:32px}.hero-copy .title{font-size:min(13vw,76px)}.deck{width:min(100%,540px);margin:auto}.folders article{width:min(100%,340px);margin:auto}.folders .format-list{gap:42px}.folder h3{font-size:22px}.folders h2,.folders p{text-align:center}.note{font-size:max(11px,2.65cqw)}.actions .cta{padding:12px 15px;gap:8px}.actions{gap:15px}.top{justify-content:center}}
+
+.practice-card{position:relative;isolation:isolate}
+.appointment{position:absolute;z-index:-2;inset:6% 7% 15%;transform:rotate(-5deg);background:#fffaf0;box-shadow:0 2px 8px #0002;text-align:center;padding-top:5%;font-size:clamp(17px,1.6vw,23px);transition:transform .35s}
+.appointment b,.timeline .new{color:var(--wine);border:1px solid;border-radius:50%;padding:0 .28em}
+.appointment s,.timeline del{text-decoration-color:var(--wine)}
+#try-case,#trainer button{font:500 16px var(--sans);cursor:pointer;color:white;background:var(--green);border:none;border-radius:32px;padding:12px 17px}
+#try-case{margin-top:16px;font-size:clamp(14px,1.1vw,16px)}
+#try-case:after{content:"";position:absolute;inset:0;z-index:2}
+#try-case:hover,#trainer button:hover{background:var(--wine)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.practice-card:hover .appointment{transform:translateY(-13%) rotate(2deg)}}
+@media(max-width:760px){.practice-card{text-align:center}}
+html:has(#trainer[open]){overflow:hidden}
+#trainer{border:0;border-radius:18px;width:min(650px,94vw);max-height:90dvh;margin:auto;background:var(--paper);color:var(--green);padding:clamp(16px,4vw,36px);line-height:1.45;overscroll-behavior:contain}
+#trainer::backdrop{background:#071f19aa}
+#trainer form{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;position:sticky;top:0;background:var(--paper);z-index:1}
+#trainer button{flex:none;padding:0;width:44px;height:44px;font-size:26px}
+#trainer h2{margin:14px 0 10px;font-size:clamp(30px,4vw,44px)}
+#trainer .timeline{display:flex;gap:14px;font-size:26px;margin:14px 0}
+#trainer blockquote,#trainer .result{margin:10px 0;padding:12px 16px;background:#f6efdf;border-radius:10px}
+#trainer strong{display:block}
+#trainer .instruction{margin-bottom:12px}
+#trainer details{border-top:1px solid var(--line)}
+#trainer summary{cursor:pointer;padding:13px 4px;font-weight:500}
+#trainer summary:hover{color:var(--wine)}
+#trainer .correct{background:var(--sage)}
+#trainer .wrong{background:#f8e6e4}
 </style>
 </head>
 <body>
@@ -83,13 +109,51 @@ article:hover .folder:after{transform:perspective(400px) rotateX(-12deg)}}
 <span class="note">Здесь могла быть<br>ваша презентация</span>
 <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M21 37Q62 55 76 9M67 14L76 9L78 20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/><path d="M3 2L6 43L15 33L25 51L33 46L22 29L36 28Z" fill="white" stroke="#17221d" stroke-width="3"/></svg>
 </figure></section>
-<section class="formats"><div class="shell section-inner folders"><h2>Что могу оформить</h2><div class="format-list"><article><div class="folder"><img src="/assets/images/oformlenie/presentations-architecture.webp" alt=""><h3>Для бизнеса</h3></div><p>Презентации компании, услуг, проектов и коммерческих предложений.</p></article><article><div class="folder"><img src="/assets/images/presentations/shoe-collection-plan.jpg" alt=""><h3>Для выступлений</h3></div><p>Слайды для конференций, вебинаров, защиты проектов и экспертных докладов.</p></article><article><div class="folder"><img src="/assets/images/oformlenie/portfolio/north-house-cover.webp" alt=""><h3>Для обучения</h3></div><p>Материалы для курсов, тренингов и корпоративного обучения: схемы, примеры и визуальные пояснения.</p></article></div></div></section>
+<section class="formats"><div class="shell section-inner folders"><h2>Что могу оформить</h2><div class="format-list"><article><div class="folder"><img src="/assets/images/oformlenie/presentations-architecture.webp" alt=""><h3>Для бизнеса</h3></div><p>Презентации компании, услуг, проектов и коммерческих предложений.</p></article><article><div class="folder"><img src="/assets/images/presentations/shoe-collection-plan.jpg" alt=""><h3>Для выступлений</h3></div><p>Слайды для конференций, вебинаров, защиты проектов и экспертных докладов.</p></article><article class="practice-card" id="training"><div class="folder"><span class="appointment" aria-hidden="true"><s>14:00</s> → <b>14:25</b></span><h3>Для обучения</h3></div>
+<p>Мастер опаздывает, а клиент уже в пути. Попробуйте себя в роли администратора салона красоты.</p>
+<button type="button" id="try-case" aria-haspopup="dialog" aria-controls="trainer">Попробовать тренажёр →</button></article></div></div></section>
 <section class="shell section-inner" id="works"><div class="section-heading"><h2>Примеры работ</h2><p>Нажмите на изображение, чтобы рассмотреть детали в полном размере.</p></div><div class="work-grid"><figure class="work"><a href="/assets/images/oformlenie/portfolio/north-house.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: NORTH HOUSE"><img src="/assets/images/oformlenie/portfolio/north-house.webp" alt="Коллаж слайдов архитектурной презентации NORTH HOUSE" loading="lazy" decoding="async"></a><figcaption><h3>NORTH HOUSE</h3><p>Архитектурная презентация: композиция слайдов, фотографии, планировка и материалы.</p></figcaption></figure><figure class="work"><a href="/assets/images/oformlenie/presentations-architecture.webp" target="_blank" rel="noopener" aria-label="Открыть изображение: Архитектура для жизни"><img src="/assets/images/oformlenie/presentations-architecture.webp" alt="Дизайн слайда архитектурной презентации «Архитектура для жизни»" loading="lazy" decoding="async"></a><figcaption><h3>Архитектура для жизни</h3><p>Пример визуальной подачи архитектурного проекта.</p></figcaption></figure><figure class="work"><a href="/assets/images/presentations/shoe-collection-plan.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение: Обновление коллекции обуви"><img src="/assets/images/presentations/shoe-collection-plan.jpg" alt="Слайд бизнес-презентации: этапы перехода на новую коллекцию обуви с 2026 по 2030 год" loading="lazy" decoding="async"></a><figcaption><h3>Обновление коллекции обуви</h3><p>Сложный план обновления ассортимента представлен на одном слайде по годам.</p></figcaption></figure></div></section>
 <section class="formats"><div class="shell section-inner process"><h2>Как будем работать</h2><ol><li><strong>Знакомимся с задачей.</strong> Обсуждаем цель, аудиторию и исходные материалы.</li><li><strong>Согласуем структуру и оформление.</strong> Определяем объём, визуальный стиль, сроки и стоимость.</li><li><strong>Готовим материал.</strong> После согласования макета передаю готовые файлы в выбранном формате.</li></ol></div></section>
 <section class="shell section-inner faq"><h2>Частые вопросы</h2><div><article><h3>Можно обратиться с готовой презентацией?</h3><p>Да, могу доработать существующие слайды: выстроить визуальную иерархию и привести оформление к единому стилю.</p></article><article><h3>Можно начать с текста без слайдов?</h3><p>Да. Пришлите текст, черновик или исходные материалы. Обсудим аудиторию, задачу и структуру.</p></article><article><h3>Сколько стоит дизайн презентации?</h3><p>Стоимость зависит от количества слайдов, готовности содержания и сложности графики. Рассчитывается после знакомства с задачей.</p></article></div></section>
 <section class="contact" id="contact"><div class="shell section-inner contact-inner"><div><h2>Обсудим вашу задачу</h2><p>Марина Голяева — дизайнер и HR-специалист. Напишите, какой материал вам нужен, и пришлите исходники, если они уже есть.</p></div><div class="contact-links"><a href="https://t.me/Marina_x6" target="_blank" rel="noopener">Написать в Telegram <span>↗</span></a><a href="mailto:hrneiroway@yandex.ru">Написать на почту <span>↗</span></a></div></div></section>
 <section class="shell related"><h2>Другие направления</h2><nav aria-label="Связанные услуги"><a href="/dizayn-gaydov.html">Оформление PDF-гайдов и методичек <span aria-hidden="true">↗</span></a><a href="/internal-communications.html">Внутренние коммуникации <span aria-hidden="true">↗</span></a><a href="/oformlenie-dlya-vas.html">Все услуги для экспертов <span aria-hidden="true">↗</span></a></nav></section>
+<dialog id="trainer" aria-labelledby="case">
+<form method="dialog"><span>Администратор салона красоты</span><button aria-label="Закрыть тренажёр">×</button></form>
+<aside aria-labelledby="case">
+<h2 id="case" tabindex="-1">Мастер опаздывает</h2>
+<p>Клиент записан на 14:00 и уже в пути. Мастер подтвердил, что освободится к 14:25.</p>
+<div class="timeline" aria-label="Запись с 14:00 переносится на 14:25"><del>14:00</del><span class="arrow" aria-hidden="true">→</span><span class="new">14:25</span></div>
+<blockquote><strong>Сообщение клиента</strong><p>«Я уже еду. Вы меня примете вовремя?»</p></blockquote>
+</aside>
+<section class="practice" aria-labelledby="question">
+<h2 id="question">Что ответить клиенту?</h2>
+<p class="instruction">Выберите ответ, чтобы увидеть разбор.</p>
+<details name="reply">
+<summary>«Да, приезжайте, на месте разберёмся».</summary>
+<p class="result wrong"><strong>Неверно</strong>Клиент рассчитывает, что его примут вовремя. Предупредите о задержке сейчас, чтобы он мог решить, как поступить.</p>
+</details>
+<details name="reply">
+<summary>«Мастер сможет принять вас в 14:25. Вам удобно подождать или мне подобрать другое время?»</summary>
+<p class="result correct"><strong>Верно</strong>Вы назвали точное время и дали клиенту выбор. После его ответа подтвердите договорённость.</p>
+</details>
+<details name="reply">
+<summary>«Мастер сможет принять вас в 14:25. До встречи!»</summary>
+<p class="result partial"><strong>Ответ неполный</strong>Вы предупредили о задержке, но не уточнили, подходит ли клиенту новое время. Предложите подождать или перенести запись.</p>
+</details>
+</section>
+</dialog>
+<script>
+{
+ const modal = document.getElementById('trainer');
+ document.getElementById('try-case').addEventListener('click', () => {
+   modal.querySelectorAll('details').forEach(item => item.open = false);
+   modal.showModal();
+   modal.scrollTop = 0;
+ });
+}
+</script>
 </main>
 <footer class="shell footer"><a href="/" class="logo"><img src="/assets/images/brand/hrneiroway-logo.png" width="1385" height="264" alt="HRNEIROWAY"></a><p>© 2026 · Марина Голяева · самозанятая</p><nav aria-label="Документы"><span data-analytics-settings-slot></span><a href="/privacy.html">Политика конфиденциальности</a><a href="/privacy.html#cookies">Использование cookie</a></nav></footer>
 </body>
 </html>
+
