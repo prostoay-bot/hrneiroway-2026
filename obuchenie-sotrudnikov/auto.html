@@ -1,0 +1,96 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автосалон · Поместится ли коляска?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#171c29;font:17px/1.43 system-ui,sans-serif}
+main{width:min(100% - 32px,980px);margin:auto;padding:20px 0 42px}
+header,.bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;gap:12px}
+header{border-bottom:2px solid;padding-bottom:15px}.bar{color:#2543bb;margin:24px 0 14px}
+h1,h2,h3,p,blockquote{margin:0}h1,h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em;line-height:1.04;margin-bottom:20px}
+.split,.catalog{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.photo{background:url(auto.webp) center center/cover;min-height:320px}
+blockquote{background:#1b3bb6;color:white;font-size:1.25em;padding:18px 22px;border-radius:20px 20px 20px 0;margin:0 12% 18px 0}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label,button{cursor:pointer;display:block}input:focus-visible+label,button:focus-visible{outline:3px solid #e7651e;outline-offset:3px}
+.reply{padding:13px 17px;border-radius:18px 18px 0 18px;background:white;margin:9px 0 0 auto;width:fit-content;max-width:92%;border:1px solid #ccd0d9}
+input:checked+label{box-shadow:inset 0 0 0 3px #2543bb}
+aside{display:none;margin-top:12px;padding:14px 18px;background:#ffe4d5;color:#742909;border-left:4px solid #bf480d}
+aside.good{background:#deefdf;color:#174931;border-color:#20783b}
+aside b{display:block;margin-bottom:4px}
+input:checked+label+aside{display:block}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+nav label,button{background:#1839b8;color:white;border:0;padding:13px 18px;font:inherit;font-weight:650}
+nav .back{background:transparent;color:#25345d;border:1px solid}
+section,.next{display:none}
+#s1:checked~.one,#s2:checked~.two,#s3:checked~.three,#s4:checked~.end,
+#b:checked~nav .next,#city:checked~nav .next,#load:checked~nav .next{display:block}
+.catalog{margin:20px 0;gap:12px}.car{display:flex;flex-direction:column;background:#fff;padding:22px;border-top:6px solid #203db2;height:100%}.car.warm{border-color:#f17532}
+.car strong{font-size:clamp(23px,3.8vw,40px);letter-spacing:-.05em}.car span{margin-top:12px}.car em{font-style:normal;margin-top:auto;padding-top:20px;color:#1839b8;font-weight:700}
+#city:checked~.catalog .city,#roof:checked~.catalog .warm{box-shadow:inset 0 0 0 3px #1839b8}
+#city:checked~.cityText,#roof:checked~.roofText,#load:checked~.loadText,#fold:checked~.foldText,#promise:checked~.promiseText{display:block}
+.wide{min-height:clamp(210px,32vw,350px);background-position:70% 59%;position:relative}
+.wide span{position:absolute;bottom:15px;left:15px;padding:7px 12px;color:#fff;background:#151c2d}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.actions label{background:white;padding:16px;font-weight:650}.actions i{display:block;color:#b24b13;font-style:normal;font-size:13px;margin-bottom:6px}
+#load:checked~.actions [for=load],#fold:checked~.actions [for=fold],#promise:checked~.actions [for=promise]{box-shadow:inset 0 0 0 3px #1839b8}
+.end blockquote{margin:24px 0}
+@media(max-width:680px){.split{display:block}.one .photo{min-height:148px;margin-bottom:15px;background-position:70% 53%}.catalog{gap:7px}.car{padding:12px;font-size:14px}.car strong{font-size:21px}.actions{grid-template-columns:1fr}.actions label{padding:12px}.actions i{display:inline;margin-right:10px}body{font-size:16px}.bar{margin:16px 0}blockquote{padding:13px 15px;font-size:18px}.reply{padding:12px}nav label{padding:12px}}
+</style>
+<main><header><span>HRNEIROWAY</span><span>Менеджер автосалона</span></header>
+<form autocomplete="off">
+<input type="radio" name="stage" id="s1" checked tabindex="-1"><input type="radio" name="stage" id="s2" tabindex="-1"><input type="radio" name="stage" id="s3" tabindex="-1"><input type="radio" name="stage" id="s4" tabindex="-1">
+<section class="one">
+<div class="bar">01 / 03　 Переписка</div>
+<h1>Что спросите у покупателя?</h1>
+<div class="split"><div class="photo" role="img" aria-label="Кроссовер в салоне"></div>
+<div><blockquote>Добрый день! Ищем кроссовер побольше. Что посоветуете?</blockquote>
+<input type="radio" name="chat" id="a"><label class="reply" for="a">Показать самую просторную модель?</label><aside><b>Неверно</b>Пока неизвестно, где семье тесно. Спросите о конкретной поездке.</aside>
+<input type="radio" name="chat" id="b"><label class="reply" for="b">Когда вам обычно не хватает места?</label><aside class="good"><b>Верно. Вот что ответил покупатель</b>«Коляска занимает весь багажник, а пакеты едут в салоне. Снимать колёса не хочется. Мы можем привезти коляску с собой».</aside>
+<input type="radio" name="chat" id="c"><label class="reply" for="c">Какой объём багажника в литрах вам нужен?</label><aside><b>Неверно</b>По литрам трудно понять, что поместится в багажник. Выясните, какие вещи возит семья.</aside>
+<nav><label class="next" for="s2">Сравнить комплектации →</label></nav></div></div></section>
+<section class="two"><div class="bar">02 / 03　 В шоуруме</div>
+<h2>Что покажете первым?</h2>
+<p>«Бюджет до 3 млн ₽. Нужна камера заднего вида. У нас двое детей, задний ряд нужен целиком. За стеклянную крышу доплачивать не хотим».</p>
+<input type="radio" id="city" name="model"><input type="radio" id="roof" name="model">
+<div class="catalog">
+<label class="car city" for="city"><b>ГОРОД</b><strong>2 790 000 ₽</strong><span>Камера заднего вида</span><span>Обычная крыша</span><em>Выбрать →</em></label>
+<label class="car warm" for="roof"><b>ПАНОРАМА</b><strong>2 960 000 ₽</strong><span>Камера заднего вида</span><span>Стеклянная крыша</span><em>Выбрать →</em></label></div>
+<small>Багажники одинаковые. Цены и комплектации учебные.</small>
+<aside class="cityText good"><b>Верно</b>Камера уже есть. Семья экономит 170 000 ₽ и получает такой же багажник.</aside>
+<aside class="roofText"><b>Неверно</b>Доплата 170 000 ₽ идёт за крышу, которую семья не просила. Места в багажнике столько же.</aside>
+<nav><label class="back" for="s1">← Назад</label><label class="next" for="s3">К багажнику →</label></nav></section>
+<section class="three"><div class="bar">03 / 03　 Проверка на месте</div>
+<h2>«А коляска точно влезет?»</h2>
+<div class="photo wide"><span>Семья привезла свою коляску</span></div>
+<input type="radio" id="fold" name="try"><input type="radio" id="load" name="try"><input type="radio" id="promise" name="try">
+<div class="actions">
+<label for="fold"><i>А</i>Сложить задние сиденья</label>
+<label for="load"><i>Б</i>Поставить коляску с колёсами и проверить место для пакетов</label>
+<label for="promise"><i>В</i>Заверить, что места хватит всем</label></div>
+<aside class="foldText"><b>Неверно</b>На заднем ряду поедут дети. Проверяйте багажник с поднятыми сиденьями.</aside>
+<aside class="good loadText"><b>Верно</b>Коляска вошла, колёса остались на месте. Рядом поместились два пакета.</aside>
+<aside class="promiseText"><b>Неверно</b>У семьи своя коляска с собой. Предложите проверить её прямо в салоне.</aside>
+<nav><label class="back" for="s2">← Назад</label><label class="next" for="s4">Итог консультации →</label></nav></section>
+<section class="end"><div class="bar">Итог консультации</div><h2>Пора за руль</h2>
+<p>Вы выяснили, что именно возит семья, подобрали «Город» без доплаты за крышу и проверили загрузку с поднятым задним рядом.</p>
+<blockquote>«С коляской разобрались. Давайте на тест-драйве попробуем припарковаться задним ходом, чтобы вы оценили обзор и камеру?»</blockquote>
+<button type="reset">Пройти заново</button></section>
+</form></main>
+<script>
+const form=document.querySelector('form');
+const stages=[...form.querySelectorAll('section')];
+form.querySelectorAll('nav label').forEach(link=>{
+ link.tabIndex=0;
+ link.setAttribute('role','button');
+ link.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();link.click()}};
+});
+form.onchange=e=>{
+ if(e.target.name==='stage'){window.scrollTo(0,0);return}
+ const scene=e.target.closest('section');
+ for(const later of stages.slice(stages.indexOf(scene)+1)){
+  later.querySelectorAll('input').forEach(option=>option.checked=false);
+ }
+ const answer=[...scene.querySelectorAll('aside')].find(el=>el.offsetHeight);
+ if(answer)answer.scrollIntoView({block:'nearest'});
+};
+form.onreset=()=>window.scrollTo(0,0);
+</script></html>
