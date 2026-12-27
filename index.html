@@ -410,5 +410,5 @@ const story=["Я пришла к тому, чем занимаюсь сейча�
 const tabs=all('.tabs button');tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));q('.bio p').textContent=story[i]});tabs[0].click();
 q('.cover').onclick=e=>{const hidden=q('#bio').hidden=!q('#bio').hidden;e.currentTarget.setAttribute('aria-expanded',!hidden);q('.hint').textContent=hidden?'Открыть дело ↓':'Закрыть дело ↑';if(!hidden)q('#bio').scrollIntoView({block:'nearest'})};
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const stage=q('.stage'),move=(x,y)=>{stage.style.setProperty('--dx',x+'px');stage.style.setProperty('--dy',y+'px')};q('.hero').onpointermove=e=>{if(e.pointerType==='mouse')move((e.clientX/innerWidth-.5)*28,(e.clientY/innerHeight-.5)*20)};q('.hero').onpointerleave=()=>move(0,0);addEventListener('scroll',()=>{if(scrollY<innerHeight)move(0,Math.min(27,scrollY*.06))},{passive:true})}
-</script><script src="/assets/home-studio/home-light.js"></script></body></html>
+</script><script src="/assets/home-studio/home-light.js"></script><script>if(Date.now()<Date.parse('2027-01-15T00:00:00+03:00')){const winterScript=document.createElement('script');winterScript.src='/assets/winter-note-2027.js';document.body.append(winterScript)}</script></body></html>
 
