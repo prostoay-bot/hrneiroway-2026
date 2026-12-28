@@ -57,7 +57,7 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#dashboard" aria-label="На главную">
+      <a class="brand" href="#dashboard" aria-description="На главную">
         <span class="brand-mark">С</span>
         <span>
           <strong>Старт</strong>
@@ -273,12 +273,12 @@
     </main>
   </div>
 
-  <dialog class="modal" id="profileModal">
+  <dialog class="modal" id="profileModal" aria-labelledby="profileModalTitle">
     <form method="dialog" id="profileForm">
       <div class="modal-heading">
         <div>
           <span class="eyebrow">Личные данные</span>
-          <h2>Карточка сотрудника</h2>
+          <h2 id="profileModalTitle">Карточка сотрудника</h2>
         </div>
         <button class="close-button" value="cancel" aria-label="Закрыть">×</button>
       </div>
@@ -293,7 +293,7 @@
     </form>
   </dialog>
 
-  <dialog class="modal" id="contactModal">
+  <dialog class="modal" id="contactModal" aria-labelledby="contactModalTitle">
     <form method="dialog" id="contactForm">
       <div class="modal-heading">
         <div>

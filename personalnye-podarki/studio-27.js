@@ -30,7 +30,7 @@ return items[j].querySelector('svg').outerHTML.replaceAll('crop'+j,tag)
 function popup(html){
 if(i===3&&!html.includes('Обсудить свою идею'))html=html.replace('<div class="actions">','<div class="actions"><div style="display:flex;justify-content:space-between;font-size:14px"><a style="padding:8px" href="#vybrat-podarok" >← Все подарки</a><a style="padding:8px" href="/">На главную ↗</a></div>')
 dlg.style.setProperty('--tone',colors[i]);inside.innerHTML='<div class="scrollArea">'+html.replace('<div class="actions">','</div><div class="actions">')
-if(!dlg.open)dlg.showModal();inside.querySelector('.scrollArea').scrollTop=0
+const dialogTitle=inside.querySelector('h2');if(dialogTitle){dialogTitle.id='giftStudioDialogTitle';dlg.setAttribute('aria-labelledby','giftStudioDialogTitle');dlg.removeAttribute('aria-label')}else{dlg.removeAttribute('aria-labelledby');dlg.setAttribute('aria-label','Персональные подарки')}if(!dlg.open)dlg.showModal();inside.querySelector('.scrollArea').scrollTop=0
 inside.scrollTop=0;$('#close').focus({preventScroll:true})
 }
 const news=['na-pervoy-polose','sobytie-dnya','glavnaya-geroinya','malenkaya-bolshaya-zvezda']

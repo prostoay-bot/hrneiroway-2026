@@ -997,7 +997,7 @@
 
     function renderCards() {
       docGrid.innerHTML = Object.entries(documents).map(([key, doc]) => `
-        <button class="doc-card" type="button" data-doc="${key}" aria-label="Выбрать: ${doc.title}">
+        <button class="doc-card" type="button" data-doc="${key}" aria-description="Выбрать документ">
           <div>
             <div class="doc-icon">${doc.icon}</div>
             <h3 class="doc-title">${doc.title}</h3>

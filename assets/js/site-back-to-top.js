@@ -7,7 +7,7 @@
   button.className = "site-back-to-top";
   button.type = "button";
   button.hidden = true;
-  button.setAttribute("aria-label", "Вернуться к началу страницы");
+  button.setAttribute("aria-label", "Наверх — вернуться к началу страницы");
   button.innerHTML = '<span class="site-back-to-top__arrow" aria-hidden="true">↑</span><span>Наверх</span>';
   document.body.append(button);
 

@@ -307,6 +307,83 @@
     if (linkedGift && path !== giftPath) giftGoal('gift_demo_click', linkedGift);
   }
 
+  // Keep the keyboard-focused control visible without changing consent or telemetry.
+  function keepConsentFocusVisible() {
+    const root = document.documentElement;
+    const space = document.createElement('div');
+    space.className = 'hr-analytics-scroll-space';
+    space.setAttribute('aria-hidden', 'true');
+    space.hidden = true;
+    document.body.append(space);
+    let frame = 0, settle = 0;
+    const resetDock = () => {
+      ['top', 'bottom', 'left', 'right'].forEach(property => panel.style.removeProperty(property));
+    };
+    const activeElement = () => {
+      let element = document.activeElement;
+      while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
+      return element;
+    };
+    const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+      Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    const syncSpace = () => {
+      const shown = !panel.hidden && panel.getClientRects().length > 0;
+      root.toggleAttribute('data-hr-consent-open', shown);
+      space.hidden = !shown;
+      if (shown) {
+        const height = panel.getBoundingClientRect().height + (innerWidth <= 600 ? 26 : 34);
+        root.style.setProperty('--hr-consent-space', Math.ceil(height) + 'px');
+      } else {
+        root.style.removeProperty('--hr-consent-space');
+        resetDock();
+      }
+      return shown;
+    };
+    const ensureVisible = () => {
+      if (!syncSpace()) return;
+      const element = activeElement();
+      if (!element || element === document.body || panel.contains(element) ||
+          element.closest('dialog[open]') || !element.matches(':focus-visible')) return;
+      resetDock();
+      const bounds = element.getBoundingClientRect();
+      if (!overlap(bounds, panel.getBoundingClientRect())) return;
+      element.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
+      const target = element.getBoundingClientRect();
+      if (!overlap(target, panel.getBoundingClientRect())) return;
+      // Fixed/full-screen and shadow-root interfaces may not scroll. In that case
+      // temporarily dock the panel where it covers the least of the focused control.
+      const edge = innerWidth <= 600 ? '14px' : '22px';
+      const docks = [
+        {},
+        {top: edge, bottom: 'auto'},
+        {left: 'auto', right: edge},
+        {top: edge, bottom: 'auto', left: 'auto', right: edge}
+      ];
+      let best = docks[0], least = Infinity;
+      for (const dock of docks) {
+        resetDock();
+        Object.assign(panel.style, dock);
+        const area = overlap(target, panel.getBoundingClientRect());
+        if (area < least) { best = dock; least = area; }
+        if (!area) break;
+      }
+      resetDock();
+      Object.assign(panel.style, best);
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      ensureVisible();
+      frame = requestAnimationFrame(ensureVisible);
+      settle = setTimeout(ensureVisible, 140);
+    };
+    new MutationObserver(schedule).observe(panel, {attributes: true, attributeFilter: ['hidden']});
+    new ResizeObserver(schedule).observe(panel);
+    document.addEventListener('focusin', schedule);
+    window.addEventListener('resize', schedule);
+    schedule();
+  }
+
   function makeInterface() {
     panel = document.createElement('section');
     panel.className = 'hr-analytics-panel';
@@ -326,6 +403,7 @@
     if (settingsSlot) settingsSlot.append(settingsButton);
     else if (main) main.after(settingsButton); else document.body.append(settingsButton);
     document.body.append(panel);
+    keepConsentFocusVisible();
     settingsButton.addEventListener('click', () => {
       returnFocus = settingsButton;
       panel.hidden = !panel.hidden;
