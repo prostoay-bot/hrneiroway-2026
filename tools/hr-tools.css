@@ -40,3 +40,6 @@ button .ui-icon { width:18px; height:18px; margin-right:7px; }
   .preview-toolbar { flex-direction:column;align-items:flex-start; }
   .output-actions { justify-content:flex-start; }
 }
+
+/* Accessible mobile targets; labels and visual treatment stay unchanged. */
+@media(max-width:760px){.top nav a{display:inline-flex;align-items:center;justify-content:flex-end;min-height:24px;min-width:24px}}
