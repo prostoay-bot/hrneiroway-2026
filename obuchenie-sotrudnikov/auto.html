@@ -18,10 +18,10 @@ aside.good{background:#deefdf;color:#174931;border-color:#20783b}
 aside b{display:block;margin-bottom:4px}
 input:checked+label+aside{display:block}
 nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-nav label,button{background:#1839b8;color:white;border:0;padding:13px 18px;font:inherit;font-weight:650}
+nav button,button{background:#1839b8;color:white;border:0;padding:13px 18px;font:inherit;font-weight:650}
 nav .back{background:transparent;color:#25345d;border:1px solid}
 section,.next{display:none}
-#s1:checked~.one,#s2:checked~.two,#s3:checked~.three,#s4:checked~.end,
+form[data-stage="one"] > .one,form[data-stage="two"] > .two,form[data-stage="three"] > .three,form[data-stage="end"] > .end,
 #b:checked~nav .next,#city:checked~nav .next,#load:checked~nav .next{display:block}
 .catalog{margin:20px 0;gap:12px}.car{display:flex;flex-direction:column;background:#fff;padding:22px;border-top:6px solid #203db2;height:100%}.car.warm{border-color:#f17532}
 .car strong{font-size:clamp(23px,3.8vw,40px);letter-spacing:-.05em}.car span{margin-top:12px}.car em{font-style:normal;margin-top:auto;padding-top:20px;color:#1839b8;font-weight:700}
@@ -33,11 +33,11 @@ section,.next{display:none}
 .actions label{background:white;padding:16px;font-weight:650}.actions i{display:block;color:#b24b13;font-style:normal;font-size:13px;margin-bottom:6px}
 #load:checked~.actions [for=load],#fold:checked~.actions [for=fold],#promise:checked~.actions [for=promise]{box-shadow:inset 0 0 0 3px #1839b8}
 .end blockquote{margin:24px 0}
-@media(max-width:680px){.split{display:block}.one .photo{min-height:148px;margin-bottom:15px;background-position:70% 53%}.catalog{gap:7px}.car{padding:12px;font-size:14px}.car strong{font-size:21px}.actions{grid-template-columns:1fr}.actions label{padding:12px}.actions i{display:inline;margin-right:10px}body{font-size:16px}.bar{margin:16px 0}blockquote{padding:13px 15px;font-size:18px}.reply{padding:12px}nav label{padding:12px}}
-</style>
+@media(max-width:680px){.split{display:block}.one .photo{min-height:148px;margin-bottom:15px;background-position:70% 53%}.catalog{gap:7px}.car{padding:12px;font-size:14px}.car strong{font-size:21px}.actions{grid-template-columns:1fr}.actions label{padding:12px}.actions i{display:inline;margin-right:10px}body{font-size:16px}.bar{margin:16px 0}blockquote{padding:13px 15px;font-size:18px}.reply{padding:12px}nav button{padding:12px}}
+nav button{line-height:inherit;text-align:start}#city:focus-visible~.catalog [for=city],#roof:focus-visible~.catalog [for=roof],#fold:focus-visible~.actions [for=fold],#load:focus-visible~.actions [for=load],#promise:focus-visible~.actions [for=promise]{outline:3px solid #1839b8;outline-offset:3px}.sr-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
 <main><header><span><img src="logo.webp" alt="HRNEIROWAY" style="width:min(126px,32vw);height:auto;vertical-align:middle;"></span><span>Менеджер автосалона</span></header>
-<form autocomplete="off">
-<input type="radio" name="stage" id="s1" checked tabindex="-1"><input type="radio" name="stage" id="s2" tabindex="-1"><input type="radio" name="stage" id="s3" tabindex="-1"><input type="radio" name="stage" id="s4" tabindex="-1">
+<form autocomplete="off" data-stage="one">
+
 <section class="one">
 <div class="bar">01 / 03　 Переписка</div>
 <h1>Что спросите у покупателя?</h1>
@@ -46,7 +46,7 @@ section,.next{display:none}
 <input type="radio" name="chat" id="a"><label class="reply" for="a">Показать самую просторную модель?</label><aside><b>Неверно</b>Пока неизвестно, где семье тесно. Спросите о конкретной поездке.</aside>
 <input type="radio" name="chat" id="b"><label class="reply" for="b">Когда вам обычно не хватает места?</label><aside class="good"><b>Верно. Вот что ответил покупатель</b>«Коляска занимает весь багажник, а пакеты едут в салоне. Снимать колёса не хочется. Мы можем привезти коляску с собой».</aside>
 <input type="radio" name="chat" id="c"><label class="reply" for="c">Какой объём багажника в литрах вам нужен?</label><aside><b>Неверно</b>По литрам трудно понять, что поместится в багажник. Выясните, какие вещи возит семья.</aside>
-<nav><label class="next" for="s2">Сравнить комплектации →</label></nav></div></div></section>
+<nav><button type="button" class="next" data-stage-target="2">Сравнить комплектации →</button></nav></div></div></section>
 <section class="two"><div class="bar">02 / 03　 В шоуруме</div>
 <h2>Что покажете первым?</h2>
 <p>«Бюджет до 3 млн ₽. Нужна камера заднего вида. У нас двое детей, задний ряд нужен целиком. За стеклянную крышу доплачивать не хотим».</p>
@@ -57,7 +57,7 @@ section,.next{display:none}
 <small>Багажники одинаковые. Цены и комплектации учебные.</small>
 <aside class="cityText good"><b>Верно</b>Камера уже есть. Семья экономит 170 000 ₽ и получает такой же багажник.</aside>
 <aside class="roofText"><b>Неверно</b>Доплата 170 000 ₽ идёт за крышу, которую семья не просила. Места в багажнике столько же.</aside>
-<nav><label class="back" for="s1">← Назад</label><label class="next" for="s3">К багажнику →</label></nav></section>
+<nav><button type="button" class="back" data-stage-target="1">← Назад</button><button type="button" class="next" data-stage-target="3">К багажнику →</button></nav></section>
 <section class="three"><div class="bar">03 / 03　 Проверка на месте</div>
 <h2>«А коляска точно влезет?»</h2>
 <div class="photo wide"><span>Семья привезла свою коляску</span></div>
@@ -69,28 +69,23 @@ section,.next{display:none}
 <aside class="foldText"><b>Неверно</b>На заднем ряду поедут дети. Проверяйте багажник с поднятыми сиденьями.</aside>
 <aside class="good loadText"><b>Верно</b>Коляска вошла, колёса остались на месте. Рядом поместились два пакета.</aside>
 <aside class="promiseText"><b>Неверно</b>У семьи своя коляска с собой. Предложите проверить её прямо в салоне.</aside>
-<nav><label class="back" for="s2">← Назад</label><label class="next" for="s4">Итог консультации →</label></nav></section>
+<nav><button type="button" class="back" data-stage-target="2">← Назад</button><button type="button" class="next" data-stage-target="4">Итог консультации →</button></nav></section>
 <section class="end"><div class="bar">Итог консультации</div><h2>Пора за руль</h2>
 <p>Вы выяснили, что именно возит семья, подобрали «Город» без доплаты за крышу и проверили загрузку с поднятым задним рядом.</p>
 <blockquote>«С коляской разобрались. Давайте на тест-драйве попробуем припарковаться задним ходом, чтобы вы оценили обзор и камеру?»</blockquote>
 <button type="reset">Пройти заново</button></section>
-</form></main>
+</form><div class="sr-status" role="status"></div></main>
 <script>
 const form=document.querySelector('form');
 const stages=[...form.querySelectorAll('section')];
-form.querySelectorAll('nav label').forEach(link=>{
- link.tabIndex=0;
- link.setAttribute('role','button');
- link.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();link.click()}};
-});
+const status=document.querySelector('.sr-status');function go(n){form.dataset.stage=['one','two','three','end'][n-1];status.textContent='';const heading=stages[n-1].querySelector('h1,h2');heading.tabIndex=-1;window.scrollTo(0,0);heading.focus({preventScroll:true});}form.querySelectorAll('[data-stage-target]').forEach(button=>button.onclick=()=>go(Number(button.dataset.stageTarget)));
 form.onchange=e=>{
- if(e.target.name==='stage'){window.scrollTo(0,0);return}
  const scene=e.target.closest('section');
  for(const later of stages.slice(stages.indexOf(scene)+1)){
   later.querySelectorAll('input').forEach(option=>option.checked=false);
  }
  const answer=[...scene.querySelectorAll('aside')].find(el=>el.offsetHeight);
- if(answer)answer.scrollIntoView({block:'nearest'});
+ if(answer){status.textContent=answer.innerText;answer.scrollIntoView({block:'nearest'});}
 };
-form.onreset=()=>window.scrollTo(0,0);
-</script></html>
+form.onreset=()=>requestAnimationFrame(()=>go(1));
+</script><script>if(parent!==window)addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]'))parent.postMessage('hrneiroway:close-training-demo','*')});</script></html>

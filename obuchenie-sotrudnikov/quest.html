@@ -606,5 +606,5 @@ window.addEventListener('pointercancel', endDrag);
 game.addEventListener('lostpointercapture', endDrag);
 reset(false);
 </script>
-</body>
+<script>if(parent!==window)addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]'))parent.postMessage('hrneiroway:close-training-demo','*')});</script></body>
 </html>
