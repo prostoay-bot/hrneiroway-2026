@@ -71,7 +71,7 @@
   }
 
   const giftAnchors = Object.freeze({
-    [giftCatalogPath]: ['main', 'vybrat-podarok', 'gift-examples', ...Object.keys(giftProducts), 'pc-examples', 'pc-title', 'scratch-gifts', 'calculator', 'works',
+    [giftCatalogPath]: ['main', 'vybrat-podarok', 'gift-examples', 'catalog', '8-marta', ...Object.keys(giftProducts), 'pc-examples', 'pc-title', 'scratch-gifts', 'calculator', 'works',
       'year-memories-title', 'individualnye-podarki', 'ideas', 'gift-process-title', 'gift-facts-title', 'contact'],
     '/gift-demos/love-story/': ['story', 'gallery', 'reasons', 'letter'],
     '/gift-demos/nash-god/': ['calendar', 'memories', 'stats', 'wishes', 'finale'],
@@ -84,7 +84,7 @@
   // Only accept the fixed public routes the catalog generates. Do not send hashes to analytics.
   const catalogVariants = Object.freeze({
     'personalnye-gazety': ['na-pervoy-polose', 'sobytie-dnya', 'glavnaya-geroinya', 'malenkaya-bolshaya-zvezda'],
-    'fotokalendar': ['timofey', 'snow-girl', 'egor', 'home', 'together', 'christmas'],
+    'fotokalendar': ['timofey', 'snow-girl', 'egor', 'home', 'together', 'christmas', 'february-love', 'february-dad', 'march-spring', 'year-map-2026'],
     'scratch-gifts': ['concert', 'grandma', 'dinner']
   });
   const isCatalogProduct = slug => Object.hasOwn(giftProducts, slug) || slug === 'scratch-gifts';
