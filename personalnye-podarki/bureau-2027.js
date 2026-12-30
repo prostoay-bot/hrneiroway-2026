@@ -141,7 +141,25 @@ let current=0,person=0,occasion=1,mood=0;
 function rank(n,who,feel){
 const pref=Object.keys(plans[n]).map(Number),score=(arr,i)=>Math.max(0,4-arr.indexOf(i))*(arr.includes(i)?1:0);
 return gifts.filter(([i,,,,,t])=>!n||t==='*'||t.split(' ').includes(String(n))).filter(([i])=>who==null||i!==7&&(i!==1||[0,5].includes(who))&&(i!==8||who!==2)).map(g=>({g,v:score(pref,g[0])+(who==null?0:score(likes[who],g[0])*2+score(feelings[feel],g[0])*3)})).sort((a,b)=>b.v-a.v).map(x=>x.g)}
-function select(n,personal=false){
+let springPanel;
+function openMarch(){
+ if(!springPanel){
+ springPanel=document.createElement('div');shelf.append(springPanel);
+ const mount=springPanel.attachShadow({mode:'open'});
+ const hide=document.createElement('style');hide.textContent=':host([march]) > :not([data-march]){display:none!important}';shelf.append(hide);
+ springPanel.dataset.march='';
+ springPanel.innerHTML='';
+ mount.textContent='Открываем подборку…';
+ const script=document.createElement('script');script.src='/personalnye-podarki/march-bouquet-2027.js';
+ script.onload=()=>window.mountMarchGifts(mount,n=>{if(location.hash==='#8-marta')history.replaceState(null,'',location.pathname+location.search+'#catalog');select(n);catalog.scrollIntoView()});
+ script.onerror=()=>{springPanel.remove();springPanel=null;select(4,false,true)};
+ document.head.append(script)}
+ bureau.setAttribute('march','');springPanel.hidden=false;springPanel.scrollIntoView()
+}
+window.showMarchGifts=openMarch;
+function select(n,personal=false,fallback=false){
+ if(n===4&&!personal&&!fallback){if(location.hash!=='#8-marta') history.replaceState(null,'',location.pathname+location.search+'#8-marta');openMarch();return}
+ bureau.removeAttribute('march');if(springPanel)springPanel.hidden=true;
 current=n;
 [...filters.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
 const list=personal?rank(n,person,mood).slice(0,3):rank(n);
@@ -189,9 +207,9 @@ shelf.querySelectorAll('a[href="#catalog"]').forEach(a=>a.onclick=e=>{e.preventD
 })();
 function restore(){
 bureau.hidden=true;bureau.style.display='none';
-if(!location.hash||['#vybrat-podarok','#gift-examples','#catalog'].includes(location.hash)){
+if(!location.hash||location.hash==="#8-marta"||['#vybrat-podarok','#gift-examples','#catalog'].includes(location.hash)){
 dlg.close();host.hidden=true;document.body.classList.add('shop-active');bureau.hidden=false;bureau.style.display='block';bureau.style.width='100%';bureau.style.order='-2';
-if(location.hash)shelf.getElementById('catalog').scrollIntoView();else window.scrollTo(0,0);
+if(location.hash==='#8-marta')window.showMarchGifts();else if(location.hash)shelf.getElementById('catalog').scrollIntoView();else window.scrollTo(0,0);
 return
 }
 
